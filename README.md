@@ -42,3 +42,7 @@ Achievements use seven distinct vector badges, queued bottom-right unlock cards,
 
 ## Outdoor wall material
 Outdoor opaque boundary cells render through the same orthogonal masonry wall geometry as service walls. The former dark-green line grid is removed. The entire4×4 wall atlas is cached at128×128 in grayscale, retaining real joints and texture variations instead of repeating a tiny32px source corner. Map cells, collision, door placement and game progress are unchanged.
+
+## Corridor shadow doorway staging
+`shadow-entry.js` follows travel direction and travelled distance through approach, a stationary handle reach, continuous hinge opening, entry behind the jamb and closing after occlusion. Foot baseline is calculated from the drawn door threshold; the reach targets its handle height. Door and handle effects fire once at their corresponding phase. Visual opening does not make the bricked-up historical entrance a player shortcut; the courtyard route and original evidence remain intact. The return-room answer uses knocks and a voice instead of sliding another actor into a wall.
+Validate with `node game/shadow-entry.test.mjs` plus the existing body/story tests. Browser QA uses actual saved-game intro playback, logs live frames and effect calls, and captures walking/reach/open/occlusion/closing on PC and mobile.

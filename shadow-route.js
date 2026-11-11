@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=1d9826df86db';
+import {pickupBlocked} from './body.js?v=a18c13a9bd28';
 
 const remember=(s,id,text)=>{if(!s.notes.some(n=>n.id===id))s.notes.push({id,text});};
 export const SHADOW_ITEMS={
@@ -29,7 +29,7 @@ export function shadowAction(s,o){
  const f=s.flags;
  if(action==='wall'){
   f.shadowWallSeen=true;f.shadowWallExamined=true;
-  const text='그림자가 사라진 자리에 문틀 자국이 있어. 벽돌 색도 달라.\n화재 뒤 폐쇄한 옛 설비 출입구… 벽을 뜯을 수는 없어. 옆 점검도에 건조 마당 쪽 별도 점검계단이 남아 있어. 저 벽 뒤로 돌아갈 수 있겠어.';
+  const text='손잡이를 당겨도 꿈쩍하지 않아. 문 가장자리 틈으로 벽돌이 보여. 방금 열렸을 때는 안쪽이 비어 있었는데…\n화재 뒤 안쪽을 막아 둔 옛 설비 출입구야. 이쪽으로는 못 들어가. 옆 점검도에 건조 마당 쪽 별도 점검계단이 남아 있어. 저 벽 뒤로 돌아갈 수 있겠어.';
   remember(s,'shadow-wall',text);return{line:text,sound:'paper'};
  }
  if(action==='isolate'){
@@ -53,7 +53,7 @@ export function shadowAction(s,o){
 export function finishShadowRoom(s){
  if(!s.bag.includes('serviceCarbon')||!s.flags.shadowCabinetOpen||s.flags.shadowRoomFinished)return false;
  s.flags.shadowRoomFinished=true;
- remember(s,'shadow-room-finished','막힌 출입구 반대편에서23:44 재수신 인수지를 찾았다. 인계함 앞에서 사라진 그림자의 손이 잠깐 문을 두드렸다. 「언니」라는 목소리. 서윤인지 아직 확인할 수 없다.104호 사진과 아파트 테이프를 확보해 중계소 원본의 응답석01·재수신 번호를 확인한다.');return true;
+ remember(s,'shadow-room-finished','막힌 출입구 반대편에서23:44 재수신 인수지를 찾았다. 인수지를 쥐자 막힌 출입구 너머에서 세 번 두드리는 소리가 났다. 「언니」라는 목소리. 서윤인지 아직 확인할 수 없다.104호 사진과 아파트 테이프를 확보해 중계소 원본의 응답석01·재수신 번호를 확인한다.');return true;
 }
 
 export function verifyShadowRecord(s){

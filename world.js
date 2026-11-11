@@ -1,10 +1,10 @@
-import {addShadowSpaces} from './shadow-spaces.js?v=1d9826df86db';
-import {addExploration} from './exploration.js?v=1d9826df86db';
-import {addStorySpaces} from './story-spaces.js?v=1d9826df86db';
-import {MEMENTOS} from './mementos.js?v=1d9826df86db';
-import {applyArchitecture} from './architecture.js?v=1d9826df86db';
-import { STORY } from "./story.js?v=1d9826df86db";
-import { addRelayChapter } from "./chapter-world.js?v=1d9826df86db";
+import {addShadowSpaces} from './shadow-spaces.js?v=a18c13a9bd28';
+import {addExploration} from './exploration.js?v=a18c13a9bd28';
+import {addStorySpaces} from './story-spaces.js?v=a18c13a9bd28';
+import {MEMENTOS} from './mementos.js?v=a18c13a9bd28';
+import {applyArchitecture} from './architecture.js?v=a18c13a9bd28';
+import { STORY } from "./story.js?v=a18c13a9bd28";
+import { addRelayChapter } from "./chapter-world.js?v=a18c13a9bd28";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {

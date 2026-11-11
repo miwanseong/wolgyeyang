@@ -10,7 +10,7 @@ export function addShadowSpaces(M,map,prop,door){
  // The condemned asbestos room remains sealed; the dry service entrance leads
  // only to the decommissioned equipment and handover vestibule on this side.
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
- Object.assign(wall,{name:'그림자가 사라진 옛 출입구',shadowAction:'wall'});delete wall.exploreSealed;
+ Object.assign(wall,{name:'그림자가 사라진 옛 출입구',shadowAction:'wall',shadowEntry:true});delete wall.exploreSealed;
  wall.description='봉쇄된 옛 출입구. 철거 구역 철판 안쪽을 벽돌로 메웠다. 우측 작은 점검도에는 건조 마당의 별도 설비 점검계단이 표시돼 있다.';
  put('shadow-old-opening','detail',5.5,12,'벽돌로 막힌 옛 출입구 반대편',{details:6,mount:true,facing:'east',solid:false,description:'복도에서 보았던 문틀의 반대편. 화재 뒤 메운 벽돌의 이음새가 남았다. 이 벽을 뚫고 복도로 돌아갈 수는 없다.'});
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{regional:6,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
