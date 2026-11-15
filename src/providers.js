@@ -1,3 +1,4 @@
+import { createLocalProvider } from './local.js';
 import { emotions, instructions, persona } from './persona.js';
 export function validateReply(data) {
   if (!data || typeof data.reply !== 'string' || !data.reply.trim() || data.reply.length > 180 ||
@@ -8,6 +9,7 @@ export function validateReply(data) {
 }
 export function createProviders(config) {
   const env = config.env;
+  const local = config.mode === 'local' ? createLocalProvider(config, validateReply) : null;
   async function ai(route, body, signal, audio = false) {
     if (!env.OPENAI_API_KEY || env.OPENAI_API_KEY.startsWith('your_')) throw new Error('OPENAI_API_KEY를 .env에 설정해 주세요.');
     const response = await fetch(`https://api.openai.com/v1/${route}`, {
@@ -25,6 +27,7 @@ export function createProviders(config) {
   let demoIndex = 0;
   return {
     async reply(event, history, signal) {
+      if (local) return local.reply(event, history, signal);
       if (config.mode === 'demo') {
         const lines = [persona.greeting, '흰 눈이 무섭다고? 나는 화면 밝기를 걱정했는데. 조금 낮춰 둘까.',
           '이건 내가 만든 이야기야. 어제 꺼 둔 라디오가 오늘 아침에 혼자 인사를 하더라. 문제는 아직 전원선을 안 샀다는 거야.',
@@ -54,7 +57,7 @@ export function createProviders(config) {
       return result;
     },
     async speech(text, signal) {
-      if (config.mode === 'demo' || config.tts === 'none') return null;
+      if (config.mode === 'local' || config.mode === 'demo' || config.tts === 'none') return null;
       if (config.tts === 'openai') {
         return ai('audio/speech', { model: env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',
           voice: env.OPENAI_TTS_VOICE || 'marin', input: text,

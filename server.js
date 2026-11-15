@@ -81,7 +81,7 @@ export function createApp(config = configFromEnv(), overrides = {}) {
       case 'stop': engine.stop(); break;
       case 'auto': engine.setAuto(req.body.enabled === true); break;
       case 'vts': void vts.connect(); break;
-      case 'chzzk': if (config.mode !== 'live') return res.status(400).json({ error: '실제 채팅 연결은 APP_MODE=live에서 사용할 수 있습니다.' }); void chzzk.connect(); break;
+      case 'chzzk': if (config.mode === 'demo') return res.status(400).json({ error: '실제 채팅 연결은 APP_MODE=local 또는 live에서 사용할 수 있습니다.' }); void chzzk.connect(); break;
       default: return res.status(400).json({ error: '알 수 없는 동작입니다.' });
     }
     res.json({ ok: true });

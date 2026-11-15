@@ -10,8 +10,8 @@ async function post(route, body) {
 }
 function render(s) {
   state = s;
-  $('mode').textContent = s.mode === 'demo' ? 'DEMO · 무료 테스트' : 'LIVE MODE · API 연결';
-  $('notice').textContent = s.mode === 'demo' ? '데모는 정해진 예시 대사와 브라우저 음성을 사용합니다. 실제 AI 응답은 .env에서 live 모드를 선택하세요.' : '실제 AI·음성 API를 사용합니다. 이 화면의 진행 시작은 OBS 송출을 시작하지 않습니다.';
+  $('mode').textContent = s.mode === 'local' ? 'LOCAL · API 요금 0원' : s.mode === 'demo' ? 'DEMO · 무료 테스트' : 'LIVE MODE · API 연결';
+  $('notice').textContent = s.mode === 'local' ? '무료 로컬 AI · 현재 자막 테스트 단계입니다. 음성은 아직 연결되지 않았습니다. 진행 시작은 OBS 송출을 시작하지 않습니다.' : s.mode === 'demo' ? '데모는 정해진 예시 대사와 브라우저 음성을 사용합니다. 실제 AI 응답은 .env에서 live 모드를 선택하세요.' : '실제 AI·음성 API를 사용합니다. 이 화면의 진행 시작은 OBS 송출을 시작하지 않습니다.';
   $('run-state').textContent = s.paused ? '정지' : s.current ? '발화 중' : s.busy ? '생성 중' : '대기 중';
   $('queue').textContent = `대기 ${s.queue}`;
   $('chzzk').textContent = s.chzzk; $('vts').textContent = s.vts;
