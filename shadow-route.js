@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=c4b80ac6e1c6';
+import {pickupBlocked} from './body.js?v=75367425259d';
 
 const remember=(s,id,text)=>{if(!s.notes.some(n=>n.id===id))s.notes.push({id,text});};
 export const SHADOW_ITEMS={

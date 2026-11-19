@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=c4b80ac6e1c6';
+import {pickupBlocked} from './body.js?v=75367425259d';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){

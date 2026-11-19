@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import{rememberTitle,titleMemory,titleTheme}from'./title-memory.js';
+const store=()=>{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+test('latest completed route changes the title while a new run retains the remembered ending',()=>{const s=store();assert.equal(titleMemory(s),'corridor');rememberTitle(s,'relay');assert.equal(titleTheme(titleMemory(s)).scene,'relay');rememberTitle(s,'surrender');assert.equal(titleTheme(titleMemory(s)).scene,'cell');rememberTitle(s,'nonsense');assert.equal(titleMemory(s),'surrender');rememberTitle(s,'answered');assert.equal(titleTheme(titleMemory(s)).scene,'dawn');rememberTitle(s,'unanswered');assert.equal(titleTheme(titleMemory(s)).scene,'haunted');});
+test('old ending history and chapter-two saves migrate without revealing unseen endings',()=>{const s=store();s.setItem('janryu-save-2',JSON.stringify({flags:{chapter2:true}}));assert.equal(titleMemory(s),'relay');s.setItem('janryu-endings',JSON.stringify(['surrender','silence']));assert.equal(titleMemory(s),'silence');});
+test('restricted storage does not prevent starting a game',()=>{assert.equal(titleMemory({getItem(){throw Error('denied')}}),'corridor');assert.doesNotThrow(()=>rememberTitle({setItem(){throw Error('denied')}},'surrender'));});

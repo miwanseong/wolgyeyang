@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#111110" />
     <title>잔류 — 마지막 입주자</title>
-    <link rel="stylesheet" href="style.css?v=c4b80ac6e1c6" />
+    <link rel="stylesheet" href="style.css?v=75367425259d" />
   </head>
-  <body>
+  <body class="at-title">
     <div class="grain"></div>
     <header>
       <a class="wordmark" href="./">잔류<span>殘留</span></a>
@@ -16,33 +16,23 @@
     </header>
     <main>
       <section id="title-screen" class="title-screen">
+        <div class="title-backdrop" aria-hidden="true"></div>
+        <div class="title-haze" aria-hidden="true"></div>
         <div class="title-copy">
-          <p class="eyebrow">A MONOCHROME HORROR STORY</p>
-          <h1>아무도 떠나지<br />않은 집.</h1>
-          <p class="intro">
-            철거까지 남은 시간, 하룻밤.<br />돌아온 집에는 내 이름의 유품이 남아
-            있었다.
-          </p>
-          <button id="new-game" class="primary">
-            문을 열다 <span>↗</span></button
-          ><button id="continue" class="text-button">
-            남겨 둔 기억 불러오기
-          </button>
-          <p class="edition">
-            잔류 — 마지막 입주자 <span>제1장 월계아파트 · 제2장 산북중계소</span>
-          </p>
+          <p class="title-mark">殘 留 <span>JANRYU</span></p>
+          <h1>잔류</h1>
+          <p class="title-subtitle">마지막 입주자</p>
+          <div class="title-rule" aria-hidden="true"></div>
+          <p id="title-line" class="title-line">돌아온 집에는, 내 이름의 유품이 남아 있었다.</p>
+          <nav id="title-menu" class="title-menu" aria-label="시작 메뉴">
+            <button id="new-game"><span class="menu-index">01</span><span>새로운 밤</span><small>처음부터 시작</small><span class="menu-arrow" aria-hidden="true">›</span></button>
+            <button id="continue"><span class="menu-index">02</span><span>남겨진 기억</span><small>불러오기</small><span class="menu-arrow" aria-hidden="true">›</span></button>
+          </nav>
+          <div id="title-load" class="title-load" hidden><h2>남겨진 기억</h2><div id="title-slots"></div><button id="title-load-back">‹ 돌아가기</button></div>
+          <p class="title-audio-note">이어폰 권장 · 어둠 속의 소리에 귀를 기울이세요.</p>
         </div>
-        <div class="title-art">
-          <div class="moon"></div>
-          <div class="building">
-            <div class="roof">月桂 APARTMENT</div>
-            <div class="windows" id="windows"></div>
-            <div class="entry">101</div>
-          </div>
-          <div class="art-caption">
-            2026. 11. 03 <span>월계아파트 · 철거 전야</span>
-          </div>
-        </div>
+        <div class="title-bottom"><p id="title-place">월계아파트 · 철거 전야</p><span>MONOCHROME HORROR STORY</span></div>
+        <div id="windows" hidden></div>
       </section>
       <section id="play-screen" hidden>
         <div class="game-top">
@@ -124,7 +114,7 @@
         <div class="dialog-content">
           <img
             id="portrait"
-            src="assets/seoha.png?v=c4b80ac6e1c6"
+            src="assets/seoha.png?v=75367425259d"
             alt="붉은 눈과 섬세한 속눈썹을 가진 주인공 서하의 초상"
             hidden
           />
@@ -143,7 +133,7 @@
         휴대폰 내려놓기 <kbd>Esc</kbd>
       </button>
       <div class="hand">
-        <img class="hand-back" src="assets/hand.png?v=c4b80ac6e1c6" alt="" />
+        <img class="hand-back" src="assets/hand.png?v=75367425259d" alt="" />
         <div class="phone">
           <div class="island"></div>
           <div class="phone-status"><span>23:41</span><span>••• ▰</span></div>
@@ -270,6 +260,6 @@
     <div id="sanity-loss" role="alert" hidden></div>
     <section id="reasoning-panel" role="dialog" aria-modal="true" aria-labelledby="reasoning-title" hidden></section>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="app.js?v=c4b80ac6e1c6"></script>
+    <script type="module" src="app.js?v=75367425259d"></script>
   </body>
 </html>
