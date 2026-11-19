@@ -1,10 +1,11 @@
-import {addShadowSpaces} from './shadow-spaces.js?v=a18c13a9bd28';
-import {addExploration} from './exploration.js?v=a18c13a9bd28';
-import {addStorySpaces} from './story-spaces.js?v=a18c13a9bd28';
-import {MEMENTOS} from './mementos.js?v=a18c13a9bd28';
-import {applyArchitecture} from './architecture.js?v=a18c13a9bd28';
-import { STORY } from "./story.js?v=a18c13a9bd28";
-import { addRelayChapter } from "./chapter-world.js?v=a18c13a9bd28";
+import {placeBathroomFixtures} from './fixture-rendering.js?v=c4b80ac6e1c6';
+import {addShadowSpaces} from './shadow-spaces.js?v=c4b80ac6e1c6';
+import {addExploration} from './exploration.js?v=c4b80ac6e1c6';
+import {addStorySpaces} from './story-spaces.js?v=c4b80ac6e1c6';
+import {MEMENTOS} from './mementos.js?v=c4b80ac6e1c6';
+import {applyArchitecture} from './architecture.js?v=c4b80ac6e1c6';
+import { STORY } from "./story.js?v=c4b80ac6e1c6";
+import { addRelayChapter } from "./chapter-world.js?v=c4b80ac6e1c6";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -538,6 +539,7 @@ addStorySpaces(M,map,prop,door);
 addExploration(M,map,prop,door);
 addShadowSpaces(M,map,prop,door);
 applyArchitecture(M,prop);
+placeBathroomFixtures(M);
 for(const[id,m]of Object.entries(MEMENTOS)){const o=M[m.map].objects.find(o=>o.id===m.object);if(o&&!m.hidden)o.memento=id;}
 // Every fixture has a single explicit semantic action; plain props remain inspection only.
 for(const m of Object.values(M))for(const o of m.objects){o.fixture??=o.collectible?'document':o.internalDoor?'door':o.hide?'hide':'inspect';}

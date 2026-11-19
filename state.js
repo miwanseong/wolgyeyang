@@ -1,15 +1,15 @@
-import {SHADOW_ITEMS} from './shadow-route.js?v=a18c13a9bd28';
-import {MEMENTOS} from './mementos.js?v=a18c13a9bd28';
-import {canPreserve} from './chapter1-route.js?v=a18c13a9bd28';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=a18c13a9bd28';
-import {validInvestigation} from './investigation.js?v=a18c13a9bd28';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=a18c13a9bd28';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=a18c13a9bd28";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=a18c13a9bd28";
+import {SHADOW_ITEMS} from './shadow-route.js?v=c4b80ac6e1c6';
+import {MEMENTOS} from './mementos.js?v=c4b80ac6e1c6';
+import {canPreserve} from './chapter1-route.js?v=c4b80ac6e1c6';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=c4b80ac6e1c6';
+import {validInvestigation} from './investigation.js?v=c4b80ac6e1c6';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=c4b80ac6e1c6';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=c4b80ac6e1c6";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=c4b80ac6e1c6";
 export const VERSION = 2;
 export const initial = () => ({
   version: VERSION,
-  layout: 19,
+  layout: 20,
   map: "lobby",
   x: 11 * 32,
   y: 20 * 32,
@@ -115,7 +115,7 @@ export function restore(raw) {
   if(s.notes.some(n=>n.id==='104-ledger'))s.notes=s.notes.filter(n=>n.id!=='104-ledger');
   if(oldLayout<8 && s.flags.listened)s.flags.shutterOpen=true;
   if(!canMove(worldFor(s),s.x,s.y)) {
-    if(s.layout===19)throw Error("가구 내부의 저장 위치");
+    if(s.layout===20)throw Error("가구 내부의 저장 위치");
     let best=null;
     const map=worldFor(s);
     for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
@@ -125,7 +125,7 @@ export function restore(raw) {
     if(!best)throw Error("저장 위치 복원 실패");
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
   }
-  return { ...s, layout:19, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
+  return { ...s, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
 }
 export function unlock(s, code) {
   if (code !== "0411") return "wrong";

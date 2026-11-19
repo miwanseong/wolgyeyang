@@ -1,5 +1,5 @@
-import {canMove,findPath,sight} from './world.js?v=a18c13a9bd28';
-import {advanceGait,actorStride} from './gait.js?v=a18c13a9bd28';
+import {canMove,findPath,sight} from './world.js?v=c4b80ac6e1c6';
+import {advanceGait,actorStride} from './gait.js?v=c4b80ac6e1c6';
 // The hunter still has one player target; civilians actively seek cover instead of freezing.
 export function fleeActor(map,s,n,threat,dt){
  n.grabbed=Math.max(0,(n.grabbed||0)-dt);
