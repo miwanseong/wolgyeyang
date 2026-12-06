@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=75367425259d';
+import {pickupBlocked} from './body.js?v=e8c4492f2519';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){
@@ -75,12 +75,12 @@ export function explorationAction(s,o){
 }
 export function explorationBeat(s){prepareExploration(s);const f=s.flags;
  const spec=s.map==='serviceHall'&&!f.shadowWallSeen?['hallKnock','service-condemned','걸음을 멈췄는데도 소리가 났어. 보일러실 안에서… 똑, 똑, 똑. 누가 문을 두드리고 있어.','omenKnock']:
- s.map==='rearCourt'?['courtWindow','court-key-cabinet','시트 사이로 지나간 그림자가 저 열쇠함 앞에서 멈췄어. 바닥에 젖은 자국이 남아 있어.','stepWater0']:
+ s.map==='rearCourt'?['courtWindow','court-key-cabinet','시트 아래 젖은 자국이 저 열쇠함 앞까지 이어져 있어.','stepWater0']:
  s.map==='relayService'&&f.exploreTaken_deckCoupler?['returnShadow','service-danger-door','올 때는 없던 젖은 발자국이 앞서 가고 있어.\n고압실 문 아래에서 끝났어. 따라 들어가면 안 돼.','stepWater0']:
  s.map==='relayWorkshop'&&f.exploreTaken_partsKey?['toolKnock','workshop-tools','공구함 서랍이 안에서 밀렸어. 누가 열쇠를 돌려놓으라는 듯이…\n등 뒤에서 열쇠 고리가 한 번 더 울렸어.','omenKnock']:
  s.map==='relayStore'&&f.exploreTaken_deckCoupler?['crateEyes','parts-crate-23-7','분류함 칸 사이에 눈이 있었어. 내가 들고 있는 부품이 아니라… 내 얼굴을 보고 있었어.\n이걸 데크에 연결하고 원본을 들어야 해.','apparition']:null;
  if(!spec||f['exploreSeen_'+spec[0]])return null;
- return{kind:'explore_'+spec[0],focus:spec[1],line:spec[2],sound:spec[3],eyes:spec[0]==='crateEyes',washer:spec[0]==='washerTurn',shadow:spec[0]==='courtWindow'||spec[0]==='returnShadow'};
+ return{kind:'explore_'+spec[0],focus:spec[1],line:spec[2],sound:spec[3],eyes:spec[0]==='crateEyes',washer:spec[0]==='washerTurn',shadow:spec[0]==='returnShadow'};
 }
 export function explorationObjective(s){
  if(!s.flags.chapter2&&s.flags.listened&&s.bag.includes('tape')&&!s.bag.includes('inspectionPhotos')&&!s.bag.includes('unit104Key'))return s.bag.includes('rearKey')?'후면 건조 마당의 열쇠 인계함에서104호 열쇠를 찾아 사진 원본을 확인한다':s.bag.includes('laundryKey')?'후면 관리 복도 → 공동 세탁실 → 건조 마당의 열쇠 인계함을 확인한다':'104호 열쇠 반납처를 확인한다 · 현관 서쪽 후면 관리 복도의 경비 인계 열쇠판';

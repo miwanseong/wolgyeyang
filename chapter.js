@@ -1,11 +1,11 @@
-import {fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=75367425259d';
-import {prepareExploration,explorationObjective} from './exploration.js?v=75367425259d';
-import {learnFamilyBinding} from './haunt-causality.js?v=75367425259d';
-import {prepareStoryFlow,storyObjective} from './story-flow.js?v=75367425259d';
-import {bodyState,pickupBlocked} from './body.js?v=75367425259d';
-import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=75367425259d";
-import { MAPS, sight, worldFor } from "./world.js?v=75367425259d";
-import { take, note } from "./state.js?v=75367425259d";
+import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=e8c4492f2519';
+import {prepareExploration,explorationObjective} from './exploration.js?v=e8c4492f2519';
+import {learnFamilyBinding} from './haunt-causality.js?v=e8c4492f2519';
+import {prepareStoryFlow,storyObjective} from './story-flow.js?v=e8c4492f2519';
+import {bodyState,pickupBlocked} from './body.js?v=e8c4492f2519';
+import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=e8c4492f2519";
+import { MAPS, sight, worldFor } from "./world.js?v=e8c4492f2519";
+import { take, note } from "./state.js?v=e8c4492f2519";
 export const RELAY_MAPS=['relayYard','relayEntry','relayArchive','relayPlant','relaySignal','relayDrain'];
 export function migrateStorySave(s){
  if(!s.flags.chapter2&&s.ending==='return'&&!canSeekOriginal(s)){s.ending=null;s.flags.denial=false;if(!s.notes.some(n=>n.id==='104-route-needed'))s.notes.push({id:'104-route-needed',text:'원격 기록을 확인하러 가기 전에104호 점검 사진 원본부터 확보한다. 녹음만 제출하고 진술하는 경로는 열려 있다.'});}
@@ -103,7 +103,9 @@ export const records={
 };
 function result(title,text,extra={}){return {title,text,...extra};}
 export function relayAction(s,o,choice=null){
- if(!s.flags.chapter2||!MAPS[s.map]?.objects.includes(o)||!o.chapterAction||Math.hypot(s.x-o.x,s.y-o.y)>=70||!sight(worldFor(s),s,o))return null;
+ const fixture=MAPS[s.map]?.objects.find(candidate=>candidate.id===o?.id);
+ if(!s.flags.chapter2||!fixture?.chapterAction||Math.hypot(s.x-fixture.x,s.y-fixture.y)>=70||!sight(worldFor(s),s,fixture))return null;
+ o=fixture;
  const action=o.chapterAction;if(['register','incoming','compare','wheel','lastVoice','export'].includes(action)&&pickupBlocked(s))return result('서하','남은 손이 비지 않는다. R로 손전등을 내려놓고 집어야 해.');
  if(action==='lastVoice'&&choice==='collectOriginal')return result('원본 데크','테이프만 따로 챙기면 지워진 수신 행과 조작 이력이 빠져. 동쪽 원본 내보내기 콘솔에서 함께 봉인하자.');
  if(action==='erasure'&&!s.bag.includes('relayCopy'))return result('수정 이력 서랍','수정 번호별로 묶인 목록이야. 어떤 줄이 빠졌는지 알려면 먼저 접수·취소·잠금 회신으로 원본 파일 번호를 찾아야 해.');
@@ -112,8 +114,14 @@ export function relayAction(s,o,choice=null){
  if(records[action]){
   const [flag,title,text]=records[action];const first=!s.flags[flag];s.flags[flag]=true;note(s,o.id,text);
   if(action==='register')take(s,'relayBadge');
+  if(action==='dutyNote'&&!s.bag.includes('serviceCarbon')){
+   take(s,'serviceCarbon');
+   note(s,'shadow-carbon',SHADOW_DESCRIPTION);
+   verifyShadowRecord(s);
+   return result(title,text+'\n\n수첩 뒤에 아파트 옛 통신 인계함의 23:44 탄소 인수지 사본이 끼워져 있다. 미정이 인계용으로 따로 챙겨 둔 것이다.',{sound:'paper'});
+  }
   if(action==='incoming'&&first){take(s,'relayAuditKey');}
-  if(action==='erasure')verifyShadowRecord(s);
+  if(action==='erasure'||action==='dutyNote')verifyShadowRecord(s);
   return result(title,text,{sound:['cancel','override','lastVoice'].includes(action)?'scrape':'paper',choices:undefined,haunt:first&&action==='lastVoice'?'이번에는 끝까지 들어':null});
  }
  if(action==='compare'){

@@ -1,9 +1,9 @@
-import {achievementBadge,browserAchievementLedger} from './achievements.js?v=75367425259d';
-import {collectMemento,collectedMementos,MEMENTOS} from './mementos.js?v=75367425259d';
-import {pickupBlocked} from './body.js?v=75367425259d';
+import {achievementBadge,browserAchievementLedger} from './achievements.js?v=e8c4492f2519';
+import {collectMemento,collectedMementos,MEMENTOS} from './mementos.js?v=e8c4492f2519';
+import {pickupBlocked} from './body.js?v=e8c4492f2519';
 export const GOALS=[
  {id:'homeMemory',chapter:1,title:'사건 전의 하루',description:'아파트에 남은 일상 세 조각을 따로 모았다.',test:s=>['memoryMeal','memoryOrange','memoryStitch'].every(id=>s.bag.includes(id))},
- {id:'backOfWall',chapter:1,title:'벽의 반대편',description:'막힌 출입구를 통과하지 않고 그 반대편의 기록을 찾았다.',secret:true,test:s=>!!s.flags.shadowRoomFinished},
+ {id:'backOfWall',chapter:1,title:'사라진 06번 열쇠',description:'열쇠의 반납과 이동을 입증해 정정 기록을 남겼다.',secret:true,test:s=>!!(s.flags.shadowCaseClosed||s.flags.shadowRoomFinished)},
  {id:'unsent',chapter:1,title:'보내지 못한 말',description:'액자 뒤에 남은 편지를 찾았다.',secret:true,test:s=>s.bag.includes('memoryLetter')},
  {id:'crossedOut',chapter:2,title:'지운 줄의 출처',description:'수정 전 수신 행과 그 출처를 확인하고 해린과 다시 이야기했다.',test:s=>!!(s.flags.relayErasure&&s.flags.conversation_haerin_erasure)},
  {id:'measured',chapter:2,title:'찍지 않고 확인한 것',description:'결선도와 고장 기록으로 점검대의 복귀 신호를 직접 확인했다.',test:s=>!!s.flags.contactVerified},

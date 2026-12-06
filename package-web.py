@@ -1,6 +1,8 @@
 from pathlib import Path
-import hashlib,re,shutil
-root=Path(__file__).resolve().parent;out=root/'dist/site';out.mkdir(parents=True,exist_ok=True)
+import hashlib,re,shutil,sys
+root=Path(__file__).resolve().parent
+out=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/'dist/site'
+out.mkdir(parents=True,exist_ok=True)
 files=[p for p in root.iterdir() if p.is_file() and p.suffix in ['.js','.mjs','.py','.md','.html','.css','.json','.txt']]+list((root/'assets').rglob('*'))+list((root/'licenses').glob('*'))
 files=sorted(p for p in files if p.is_file())
 version=hashlib.sha256(b''.join(p.read_bytes() for p in files if p.suffix!='.mp3')).hexdigest()[:12]

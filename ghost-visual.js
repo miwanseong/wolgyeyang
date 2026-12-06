@@ -9,4 +9,4 @@ export function ghostVisualOwner(scene,enemy={}){
  if(scene.omen?.kind==='shadow')return'omen';
  return null;
 }
-export function clearGhostOverlays(scene){for(const key of['echo','omen','thresholdHorror','explorationShadow','storyVerifier'])scene[key]=null;}
+export function clearGhostOverlays(scene){for(const key of['echo','omen','thresholdHorror','explorationShadow','scriptedDoor','storyVerifier'])scene[key]=null;}
