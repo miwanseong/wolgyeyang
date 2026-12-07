@@ -1,4 +1,4 @@
-import {caseMap,caseReturn} from './field-case.js?v=f8248d3450d1';
+import {caseMap,caseReturn} from './field-case.js?v=32197252884d';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'봉인기록 · 두 번째 폐쇄',28,26,'stone',[[9,17,9,6],[6,8,15,10],[5,4,8,5],[15,4,8,5]]);
  archive.chapter=1;archive.utilityWall=true;

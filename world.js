@@ -1,11 +1,11 @@
-import {placeBathroomFixtures} from './fixture-rendering.js?v=f8248d3450d1';
-import {addShadowSpaces} from './shadow-spaces.js?v=f8248d3450d1';
-import {addExploration} from './exploration.js?v=f8248d3450d1';
-import {addStorySpaces} from './story-spaces.js?v=f8248d3450d1';
-import {MEMENTOS} from './mementos.js?v=f8248d3450d1';
-import {applyArchitecture} from './architecture.js?v=f8248d3450d1';
-import { STORY } from "./story.js?v=f8248d3450d1";
-import { addRelayChapter } from "./chapter-world.js?v=f8248d3450d1";
+import {placeBathroomFixtures} from './fixture-rendering.js?v=32197252884d';
+import {addShadowSpaces} from './shadow-spaces.js?v=32197252884d';
+import {addExploration} from './exploration.js?v=32197252884d';
+import {addStorySpaces} from './story-spaces.js?v=32197252884d';
+import {MEMENTOS} from './mementos.js?v=32197252884d';
+import {applyArchitecture} from './architecture.js?v=32197252884d';
+import { STORY } from "./story.js?v=32197252884d";
+import { addRelayChapter } from "./chapter-world.js?v=32197252884d";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
