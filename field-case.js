@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=32197252884d';
+import {phases, records} from './sealed-case-data.js?v=fe4fbd022ec8';
 
 export const caseMap = 'shadowArchive';
 export const caseEntry = [13, 21];
@@ -71,9 +71,9 @@ export function caseObjective(s) {
   if (s.flags.fieldCaseClosed) return '봉인기록 · 비상등 아래 통로로 복도에 돌아간다';
   const stage = caseStage(s.flags);
   return [
-    '봉인기록 · 현장 조사 후 전실의 대조대에 기록을 맞춘다',
-    '봉인기록 · 도현의 소견을 읽고 비상 내선 재생기를 복구한다',
-    '봉인기록 · 서고 끝의 수정 이력을 확인한다',
+    '봉인기록 · 현장 자료를 찾아 기록 인계실의 작업대에서 대조한다',
+    '봉인기록 · 통신 조작실에서 내선을 복구하고 원본 서고의 출입 기록을 확인한다',
+    '봉인기록 · 원본 서고의 철제 서가에서 수정 이력을 확인한다',
     '봉인기록 · 입구의 봉인대로 돌아가 원본을 묶는다',
   ][stage];
 }

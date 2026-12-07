@@ -1,21 +1,36 @@
-import {caseMap,caseReturn} from './field-case.js?v=32197252884d';
+import {caseMap,caseReturn} from './field-case.js?v=fe4fbd022ec8';
 export function addShadowSpaces(M,map,prop,door){
- const archive=M[caseMap]=map(caseMap,'봉인기록 · 두 번째 폐쇄',28,26,'stone',[[9,17,9,6],[6,8,15,10],[5,4,8,5],[15,4,8,5]]);
+ const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
+  [9,17,9,6],[12,5,3,13],
+  [5,4,6,4],[11,6,1,1],[5,10,6,7],[11,13,1,2],
+  [16,4,7,4],[15,6,1,1],[16,10,7,7],[15,13,1,2],
+ ]);
  archive.chapter=1;archive.utilityWall=true;
- archive.rooms=[{x:9,y:17,w:9,h:6,name:'봉인 전실'},{x:6,y:8,w:15,h:9,name:'조작반과 증거 대조대'},{x:5,y:4,w:8,h:5,name:'현장 기록실'},{x:15,y:4,w:8,h:5,name:'보관 서고'}];
- const exhibit=(id,kind,x,y,name,caseAction,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{caseAction,caseArt:{file:0,report:1,door:2,review:3,mijeong:4,log:5,dohyun:6,movement:7,audio:8,switch:9,deletion:7}[caseAction],...extra}));
- archive.objects.push(door('case-return',13,23,'비상등 아래 복도','serviceHall',caseReturn,{stopPursuit:true,doorType:'service'}));
- exhibit('case-file','desk',10,19,'원본 봉인대','file',{standardDesk:true});
- exhibit('case-report','cabinet',17,17,'사고 종결서','report',{roomCabinet:'storage',facing:'north'});
- exhibit('case-door','detail',5.8,12.5,'전실 양면 사진','door',{details:6,mount:true,solid:false,facing:'east'});
- exhibit('case-review','desk',13,13,'증거 대조대','review',{standardDesk:true});
- exhibit('case-mijeong','desk',8,6,'미정의 초동 진술','mijeong',{standardDesk:true});
- exhibit('case-log','monitor',10.8,6,'제어기 원본 출력','log',{regional:1});
- exhibit('case-dohyun','desk',16,15,'도현의 장치 소견','dohyun',{standardDesk:true});
- exhibit('case-movement','cabinet',19,13,'외부 출입 대조표','movement',{roomCabinet:'keys',facing:'north'});
- exhibit('case-audio','player',16.5,7,'비상 내선 R-24','audio',{architecture:6});
- exhibit('case-switch','panel',20,9.5,'내선 회선 선택반','switch',{solid:false});
- exhibit('case-deletion','cabinet',20,6,'종결서 수정 이력','deletion',{roomCabinet:'storage',facing:'north'});
+ archive.rooms=[
+  {x:9,y:18,w:9,h:5,name:'B1 · 폐쇄 설비 전실'},
+  {x:12,y:5,w:3,h:13,name:'B1 · 점검 통로'},
+  {x:5,y:4,w:6,h:4,name:'B1 · 기록 열람실'},
+  {x:5,y:10,w:6,h:7,name:'B1 · 기록 인계실'},
+  {x:16,y:4,w:7,h:4,name:'B1 · 원본 서고'},
+  {x:16,y:10,w:7,h:7,name:'B1 · 통신 조작실'},
+ ];
+ const exhibit=(id,kind,x,y,name,caseAction,caseArt,w,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{
+  caseAction,caseArt,w,back:14,front:6,solid:true,reach:54,caseFacing:'north',...extra,
+ }));
+ archive.objects.push(door('case-return',13,23,'후면 관리 복도로','serviceHall',caseReturn,{stopPursuit:true,doorType:'service'}));
+ exhibit('case-file','desk',10.55,18.5,'봉인 작업대','file',0,23);
+ exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
+ exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
+ exhibit('case-review','desk',8.15,14.3,'증거 대조 작업대','review',3,30);
+ exhibit('case-mijeong','desk',6.5,4.65,'초동 진술 열람대','mijeong',4,22);
+ exhibit('case-log','monitor',17.6,10.7,'조작 기록 출력 단말','log',5,24);
+ exhibit('case-dohyun','desk',20.6,10.7,'설비 소견 파일대','dohyun',6,22);
+ exhibit('case-movement','cabinet',17.55,4.7,'출입 기록 보관장','movement',7,22);
+ exhibit('case-audio','player',20.25,14.2,'비상 내선 재생기 R-24','audio',8,25);
+ exhibit('case-switch','panel',22.65,12.25,'벽면 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
+ exhibit('case-deletion','cabinet',21.05,4.7,'수정 이력 철제 서가','deletion',10,25);
+ exhibit('case-shelf','rack',9.4,4.65,'철제 자료 선반',undefined,11,23,{decorativeOnly:true});
+ exhibit('case-exit-sign','detail',14.35,22.85,'복도 유도등',undefined,12,16,{solid:false,decorativeOnly:true});
  const m=M.oldBoiler=map('oldBoiler','B1 · 퇴역 설비실과 옛 인계 전실',36,29,'concrete',[[5,5,11,11],[14,12,10,4],[22,7,8,13],[24,19,6,6]]);
  m.chapter=1;m.utilityWall=true;m.rooms=[{x:5,y:5,w:11,h:11,name:'퇴역 보일러 · 차단된 설비 구역'},{x:14,y:12,w:10,h:4,name:'옛 통신 인계 전실'},{x:22,y:7,w:8,h:13,name:'후면 점검실'},{x:24,y:19,w:6,h:6,name:'건조 마당 점검계단'}];
  const put=(id,kind,x,y,name,extra={})=>m.objects.push(prop(id,kind,x,y,name,extra));

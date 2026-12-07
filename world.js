@@ -1,11 +1,11 @@
-import {placeBathroomFixtures} from './fixture-rendering.js?v=32197252884d';
-import {addShadowSpaces} from './shadow-spaces.js?v=32197252884d';
-import {addExploration} from './exploration.js?v=32197252884d';
-import {addStorySpaces} from './story-spaces.js?v=32197252884d';
-import {MEMENTOS} from './mementos.js?v=32197252884d';
-import {applyArchitecture} from './architecture.js?v=32197252884d';
-import { STORY } from "./story.js?v=32197252884d";
-import { addRelayChapter } from "./chapter-world.js?v=32197252884d";
+import {placeBathroomFixtures} from './fixture-rendering.js?v=fe4fbd022ec8';
+import {addShadowSpaces} from './shadow-spaces.js?v=fe4fbd022ec8';
+import {addExploration} from './exploration.js?v=fe4fbd022ec8';
+import {addStorySpaces} from './story-spaces.js?v=fe4fbd022ec8';
+import {MEMENTOS} from './mementos.js?v=fe4fbd022ec8';
+import {applyArchitecture} from './architecture.js?v=fe4fbd022ec8';
+import { STORY } from "./story.js?v=fe4fbd022ec8";
+import { addRelayChapter } from "./chapter-world.js?v=fe4fbd022ec8";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -577,9 +577,14 @@ export const ECHO_ZONES={
  upper:{x:38*32,y:20*32,radius:110,at:[36*32,19*32],text:'내 목소리를 지우지 마'}
 };
 export const MAPS = M;
+function caseApproach(o,s){
+ if(o.caseFacing==='north')return s.y>=o.y+(o.mount?3:10);
+ if(o.caseFacing==='west')return s.x<=o.x-10;
+ return true;
+}
 export function nearestObject(map,s){
  const score=o=>Math.hypot(o.x-s.x,o.y-s.y)-(o.chapterAction?10:0);
- return map.objects.filter(o=>!o.partOf&&!o.decorativeOnly&&(!o.visibleWhen||s.flags?.[o.visibleWhen])&&Math.hypot(o.x-s.x,o.y-s.y)<(o.reach||(o.kind==='stairs'?76:70))&&sight(map,s,o)).sort((a,b)=>score(a)-score(b))[0]||null;
+ return map.objects.filter(o=>!o.partOf&&!o.decorativeOnly&&(!o.visibleWhen||s.flags?.[o.visibleWhen])&&Math.hypot(o.x-s.x,o.y-s.y)<(o.reach||(o.kind==='stairs'?76:70))&&caseApproach(o,s)&&sight(map,s,o)).sort((a,b)=>score(a)-score(b))[0]||null;
 }
 export function fixtureVisual(o,s){
  if(o.fixture==='fuse-source')return {sheet:'supply',index:s.flags.fuseTaken||s.flags.power||s.bag.includes('fuse')?2:1};

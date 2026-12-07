@@ -1,11 +1,11 @@
-import {SHADOW_ITEMS} from './shadow-route.js?v=32197252884d';
-import {MEMENTOS} from './mementos.js?v=32197252884d';
-import {canPreserve} from './chapter1-route.js?v=32197252884d';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=32197252884d';
-import {validInvestigation} from './investigation.js?v=32197252884d';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=32197252884d';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=32197252884d";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=32197252884d";
+import {SHADOW_ITEMS} from './shadow-route.js?v=fe4fbd022ec8';
+import {MEMENTOS} from './mementos.js?v=fe4fbd022ec8';
+import {canPreserve} from './chapter1-route.js?v=fe4fbd022ec8';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=fe4fbd022ec8';
+import {validInvestigation} from './investigation.js?v=fe4fbd022ec8';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=fe4fbd022ec8';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=fe4fbd022ec8";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=fe4fbd022ec8";
 export const VERSION = 2;
 export const initial = () => ({
   version: VERSION,
@@ -115,7 +115,7 @@ export function restore(raw) {
   if(s.notes.some(n=>n.id==='104-ledger'))s.notes=s.notes.filter(n=>n.id!=='104-ledger');
   if(oldLayout<8 && s.flags.listened)s.flags.shutterOpen=true;
   if(!canMove(worldFor(s),s.x,s.y)) {
-    if(s.layout===20)throw Error("가구 내부의 저장 위치");
+    if(s.layout===20&&s.map!=='shadowArchive')throw Error("가구 내부의 저장 위치");
     let best=null;
     const map=worldFor(s);
     for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){

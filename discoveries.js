@@ -1,6 +1,6 @@
-import {achievementBadge,browserAchievementLedger} from './achievements.js?v=32197252884d';
-import {collectMemento,collectedMementos,MEMENTOS} from './mementos.js?v=32197252884d';
-import {pickupBlocked} from './body.js?v=32197252884d';
+import {achievementBadge,browserAchievementLedger} from './achievements.js?v=fe4fbd022ec8';
+import {collectMemento,collectedMementos,MEMENTOS} from './mementos.js?v=fe4fbd022ec8';
+import {pickupBlocked} from './body.js?v=fe4fbd022ec8';
 export const GOALS=[
  {id:'homeMemory',chapter:1,title:'사건 전의 하루',description:'아파트에 남은 일상 세 조각을 따로 모았다.',test:s=>['memoryMeal','memoryOrange','memoryStitch'].every(id=>s.bag.includes(id))},
  {id:'backOfWall',chapter:1,title:'사라진 06번 열쇠',description:'열쇠의 반납과 이동을 입증해 정정 기록을 남겼다.',secret:true,test:s=>!!(s.flags.shadowCaseClosed||s.flags.shadowRoomFinished)},

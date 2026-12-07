@@ -50,3 +50,11 @@ Validate with `node game/shadow-entry.test.mjs` plus the existing body/story tes
 Bathroom fixtures attach to their room wall with proportional booth art and separate floor collision. Cached fixture crops remove only exterior-connected dark matte; enclosed recesses remain opaque. Ghost visual ownership prevents scripted shadows, ambient echoes and enemy actors drawing together; background visitors remain NPCs. Verify with `node --test game/fixture-rendering.test.mjs`.
 
 The title now uses three original pixel-art scene backgrounds (corridor, holding cell and relay station), scoped horror menu styling, reduced-motion support and a three-slot load panel. `title-memory.js` persists the most recently completed ending or chapter-two arrival per browser, independently of saves. Existing ending history migrates on first visit; unseen endings remain undisclosed. Surrender selects the cell, chapter two the station, unresolved endings the haunted corridor, and submitted-record endings dawn treatment. The title recalls the last completed main ending independently of the optional November 3 case. Verify routing with `node game/title-memory.test.mjs`.
+
+### 폐쇄 설비 전실 배치
+
+입구의 봉인 작업대는 퇴실 동선 옆에 두고, 중앙 점검 통로에서 기록 인계실·열람실·원본 서고·통신 조작실로 갈라진다. 철제 서가와 파일장은 벽에 붙이고, 증거 대조 작업대와 조작 장비는 읽고 조작하는 면 앞에 통로를 남겼다. 모든 조사 대상은 그 접근면에서 선택되고, 장식용 서가와 유도등은 조사 목록에 들어가지 않는다.
+
+- 서고와 별도 작업 공간의 구분은 [미국 국립문서기록관리청 기록 보관 기준](https://www.archives.gov/records-mgmt/storage-standards-toolkit) 및 [36 CFR Part 1234](https://www.ecfr.gov/current/title-36/chapter-XII/subchapter-B/part-1234)를 참고했다.
+- 문 앞의 움직일 공간과 연속 통로는 [2010 ADA 설계 기준 §403–404의 도면](https://www.ada.gov/law-and-regs/design-standards/2010-stds/)을 참고했다.
+- 받침대와 조작면의 구분은 [OSHA 워크스테이션 책상 지침](https://www.osha.gov/etools/computer-workstations/components/desks)의 작업면 개념을 적용했다.

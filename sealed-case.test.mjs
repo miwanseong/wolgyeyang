@@ -26,7 +26,7 @@ test('all archive exhibits and the return passage are reachable from the route e
   [s.x,s.y]=caseEntry.map(v=>v*32);
   const map=worldFor(s);
   assert(canMove(map,s.x,s.y));
-  for(const o of map.objects){
+  for(const o of map.objects.filter(o=>!o.decorativeOnly)){
     let reachable=false;
     for(let y=o.y-60;y<=o.y+60&&!reachable;y+=6){
       for(let x=o.x-60;x<=o.x+60&&!reachable;x+=6){
@@ -38,6 +38,21 @@ test('all archive exhibits and the return passage are reachable from the route e
   const exit=map.objects.find(o=>o.to==='serviceHall');
   const main=worldFor({...s,map:exit.to});
   assert(canMove(main,...exit.spawn.map(v=>v*32)));
+});
+
+test('archive controls can be used from their working side and legacy coordinates recover', () => {
+  const s=initial();
+  s.map=caseMap;
+  const map=worldFor(s);
+  const review=map.objects.find(o=>o.id==='case-review');
+  const control=map.objects.find(o=>o.id==='case-switch');
+  assert.equal(nearestObject(map,{...s,x:review.x,y:review.y+26})?.id,review.id);
+  assert.notEqual(nearestObject(map,{...s,x:review.x,y:review.y-25})?.id,review.id);
+  assert.equal(nearestObject(map,{...s,x:control.x-27,y:control.y})?.id,control.id);
+  assert.notEqual(nearestObject(map,{...s,x:control.x+10,y:control.y})?.id,control.id);
+  const restored=restore(JSON.stringify({...s,x:11.5*32,y:11.5*32,flags:{fieldCaseSolved0:true}}));
+  assert(canMove(worldFor(restored),restored.x,restored.y));
+  assert(restored.flags.fieldCaseSolved0);
 });
 
 test('the three deductions require their exhibits and advance to a persisted case ending', () => {
