@@ -1,24 +1,24 @@
-import {transparentFixture,showerGeometry} from './fixture-rendering.js?v=b06ab6c59d68';
-import {ghostVisualOwner} from './ghost-visual.js?v=b06ab6c59d68';
-import {drawShadowReach} from './shadow-entry.js?v=b06ab6c59d68';
-import {walkInjuryPose,makeInjuryFrame} from './walk-injury.js?v=b06ab6c59d68';
-import {crawlPose,crawlMotion,CRAWL_STRIDE,CRAWL_SCALE,crawlShadow} from './crawl-animation.js?v=b06ab6c59d68';
-import {CRAWL_RECTS,PURSUER_RECTS,WRAP_RECTS,onFloor,wrapStage} from './grounding.js?v=b06ab6c59d68';
-import {CABINET_RECTS,cabinetFrame,cabinetGeometry,utilityWallRects} from './utility-art.js?v=b06ab6c59d68';
-import {washerFrame,shadowWalkFrame} from './exploration.js?v=b06ab6c59d68';
-import {drawThresholdShadow} from './threshold-horror.js?v=b06ab6c59d68';
-import {drawCorruptHead,drawNpcReaction} from './resident-corruption.js?v=b06ab6c59d68';
-import {drawDistortion} from './distortion.js?v=b06ab6c59d68';
-import {isRelayGhost,relayPose,drawRelay} from './relay-ghosts.js?v=b06ab6c59d68';
-import {WATCHER_POSES,watcherPose} from './watcher-art.js?v=b06ab6c59d68';
-import {bodyState,injuryRow,injuryDirection,canHoldLight,activeHandLight,handLightRadius} from './body.js?v=b06ab6c59d68';
-import {INJURY_POSES,HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=b06ab6c59d68';
-import {drawFloorOmen,omenOpacity,OMEN_ART} from './haunting.js?v=b06ab6c59d68';
-import {advanceGait,drawSide,sideGrip,actorStride} from './gait.js?v=b06ab6c59d68';
-import {PLAYER_POSES,playerHand} from './player-art.js?v=b06ab6c59d68';
-import {LAMPS,lampStrength,PUDDLES} from './facility.js?v=b06ab6c59d68';
-import {facilityArt} from './facility-art.js?v=b06ab6c59d68';
-import { sight, opaque, closedDoorAt, doorOpen, fixtureVisual, wallAnchor, clearSegment } from "./world.js?v=b06ab6c59d68";
+import {transparentFixture,showerGeometry} from './fixture-rendering.js?v=646bfeadd1a6';
+import {ghostVisualOwner} from './ghost-visual.js?v=646bfeadd1a6';
+import {drawShadowReach} from './shadow-entry.js?v=646bfeadd1a6';
+import {walkInjuryPose,makeInjuryFrame} from './walk-injury.js?v=646bfeadd1a6';
+import {crawlPose,crawlMotion,CRAWL_STRIDE,CRAWL_SCALE,crawlShadow} from './crawl-animation.js?v=646bfeadd1a6';
+import {CRAWL_RECTS,PURSUER_RECTS,WRAP_RECTS,onFloor,wrapStage} from './grounding.js?v=646bfeadd1a6';
+import {CABINET_RECTS,cabinetFrame,cabinetGeometry,utilityWallRects} from './utility-art.js?v=646bfeadd1a6';
+import {washerFrame,shadowWalkFrame} from './exploration.js?v=646bfeadd1a6';
+import {drawThresholdShadow} from './threshold-horror.js?v=646bfeadd1a6';
+import {drawCorruptHead,drawNpcReaction} from './resident-corruption.js?v=646bfeadd1a6';
+import {drawDistortion} from './distortion.js?v=646bfeadd1a6';
+import {isRelayGhost,relayPose,drawRelay} from './relay-ghosts.js?v=646bfeadd1a6';
+import {WATCHER_POSES,watcherPose} from './watcher-art.js?v=646bfeadd1a6';
+import {bodyState,injuryRow,injuryDirection,canHoldLight,activeHandLight,handLightRadius} from './body.js?v=646bfeadd1a6';
+import {INJURY_POSES,HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=646bfeadd1a6';
+import {drawFloorOmen,omenOpacity,OMEN_ART} from './haunting.js?v=646bfeadd1a6';
+import {advanceGait,drawSide,sideGrip,actorStride} from './gait.js?v=646bfeadd1a6';
+import {PLAYER_POSES,playerHand} from './player-art.js?v=646bfeadd1a6';
+import {LAMPS,lampStrength,PUDDLES} from './facility.js?v=646bfeadd1a6';
+import {facilityArt} from './facility-art.js?v=646bfeadd1a6';
+import { sight, opaque, closedDoorAt, doorOpen, fixtureVisual, wallAnchor, clearSegment } from "./world.js?v=646bfeadd1a6";
 export const PROP_TYPES = [
   "desk",
   "locker",
@@ -176,63 +176,63 @@ export class Scene {
     this.facilityTiles=facilityArt();this.npcs=[];
     this.assets = Promise.all(
       [
-        "assets/props-support.png?v=b06ab6c59d68",
-        "assets/seoha-walk.png?v=b06ab6c59d68",
-        "assets/props-painted.png?v=b06ab6c59d68",
-        "assets/floors-painted.png?v=b06ab6c59d68",
-        "assets/jeongwoo-motions.png?v=b06ab6c59d68",
-        "assets/seoha-diagonal.png?v=b06ab6c59d68",
-        "assets/shoe-cabinet.png?v=b06ab6c59d68",
-        "assets/chair-turn.png?v=b06ab6c59d68",
-        "assets/room-modules.png?v=b06ab6c59d68",
-        "assets/dining-table.png?v=b06ab6c59d68",
-        "assets/regional-props.png?v=b06ab6c59d68",
-        "assets/wall-side.png?v=b06ab6c59d68",
-        "assets/architecture.png?v=b06ab6c59d68",
-        "assets/technical-kit.png?v=b06ab6c59d68",
-        "assets/technical-doors.png?v=b06ab6c59d68",
-        "assets/kitchen-kit.png?v=b06ab6c59d68",
-        "assets/decor-kit.png?v=b06ab6c59d68",
-        "assets/supply-kit.png?v=b06ab6c59d68",
-        "assets/room-details.png?v=b06ab6c59d68",
-        "assets/seoyun-echo.png?v=b06ab6c59d68",
-        "assets/relay-floors.png?v=b06ab6c59d68",
-        "assets/haunted-portraits.png?v=b06ab6c59d68",
-        "assets/reception-parking.png?v=b06ab6c59d68",
-        "assets/resident-walk.png?v=b06ab6c59d68",
-        "assets/seoha-adult-walk.png?v=b06ab6c59d68",
-        "assets/player-side-walk.png?v=b06ab6c59d68",
-        "assets/resident-side-walk.png?v=b06ab6c59d68",
-        "assets/relay-furniture.png?v=b06ab6c59d68",
-        "assets/room-omens.png?v=b06ab6c59d68",
-        "assets/injury-walk.png?v=b06ab6c59d68",
-        "assets/severe-walk.png?v=b06ab6c59d68",
-        "assets/crawl-walk.png?v=b06ab6c59d68",
-        "assets/watcher-sprites.png?v=b06ab6c59d68",
-        "assets/chapter1-fixtures.png?v=b06ab6c59d68",
-        "assets/hollow-hunter.png?v=b06ab6c59d68",
-        "assets/relay-ghosts.png?v=b06ab6c59d68",
-        "assets/lost-property.png?v=b06ab6c59d68",
-        "assets/resident-corrupt-heads.png?v=b06ab6c59d68",
-        "assets/relay-walk.png?v=b06ab6c59d68",
-        "assets/relay-back-walk.png?v=b06ab6c59d68",
-        "assets/vent-hatch.png?v=b06ab6c59d68",
-        "assets/sanitary-desks.png?v=b06ab6c59d68",
-        "assets/wetroom-fixtures.png?v=b06ab6c59d68",
-        "assets/drain-story-kit.png?v=b06ab6c59d68",
-        "assets/exploration-kit.png?v=b06ab6c59d68",
-        "assets/urinal-side.png?v=b06ab6c59d68",
-        "assets/laundry-room-kit.png?v=b06ab6c59d68",
-        "assets/washer-animation.png?v=b06ab6c59d68",
-        "assets/utility-cabinets-2d.png?v=b06ab6c59d68",
-        "assets/utility-wall-flat.png?v=b06ab6c59d68",
-        "assets/rolling-head.png?v=b06ab6c59d68",
-        "assets/relay-purpose-kit.png?v=b06ab6c59d68",
-        "assets/equipment-icons.png?v=b06ab6c59d68",
-        "assets/thread-wrapping.png?v=b06ab6c59d68",
-        "assets/crawl-arms.png?v=b06ab6c59d68",
-        "assets/crawl-arms-side.png?v=b06ab6c59d68",
-        "assets/crawl-single-arm.png?v=b06ab6c59d68",
+        "assets/props-support.png?v=646bfeadd1a6",
+        "assets/seoha-walk.png?v=646bfeadd1a6",
+        "assets/props-painted.png?v=646bfeadd1a6",
+        "assets/floors-painted.png?v=646bfeadd1a6",
+        "assets/jeongwoo-motions.png?v=646bfeadd1a6",
+        "assets/seoha-diagonal.png?v=646bfeadd1a6",
+        "assets/shoe-cabinet.png?v=646bfeadd1a6",
+        "assets/chair-turn.png?v=646bfeadd1a6",
+        "assets/room-modules.png?v=646bfeadd1a6",
+        "assets/dining-table.png?v=646bfeadd1a6",
+        "assets/regional-props.png?v=646bfeadd1a6",
+        "assets/wall-side.png?v=646bfeadd1a6",
+        "assets/architecture.png?v=646bfeadd1a6",
+        "assets/technical-kit.png?v=646bfeadd1a6",
+        "assets/technical-doors.png?v=646bfeadd1a6",
+        "assets/kitchen-kit.png?v=646bfeadd1a6",
+        "assets/decor-kit.png?v=646bfeadd1a6",
+        "assets/supply-kit.png?v=646bfeadd1a6",
+        "assets/room-details.png?v=646bfeadd1a6",
+        "assets/seoyun-echo.png?v=646bfeadd1a6",
+        "assets/relay-floors.png?v=646bfeadd1a6",
+        "assets/haunted-portraits.png?v=646bfeadd1a6",
+        "assets/reception-parking.png?v=646bfeadd1a6",
+        "assets/resident-walk.png?v=646bfeadd1a6",
+        "assets/seoha-adult-walk.png?v=646bfeadd1a6",
+        "assets/player-side-walk.png?v=646bfeadd1a6",
+        "assets/resident-side-walk.png?v=646bfeadd1a6",
+        "assets/relay-furniture.png?v=646bfeadd1a6",
+        "assets/room-omens.png?v=646bfeadd1a6",
+        "assets/injury-walk.png?v=646bfeadd1a6",
+        "assets/severe-walk.png?v=646bfeadd1a6",
+        "assets/crawl-walk.png?v=646bfeadd1a6",
+        "assets/watcher-sprites.png?v=646bfeadd1a6",
+        "assets/chapter1-fixtures.png?v=646bfeadd1a6",
+        "assets/hollow-hunter.png?v=646bfeadd1a6",
+        "assets/relay-ghosts.png?v=646bfeadd1a6",
+        "assets/lost-property.png?v=646bfeadd1a6",
+        "assets/resident-corrupt-heads.png?v=646bfeadd1a6",
+        "assets/relay-walk.png?v=646bfeadd1a6",
+        "assets/relay-back-walk.png?v=646bfeadd1a6",
+        "assets/vent-hatch.png?v=646bfeadd1a6",
+        "assets/sanitary-desks.png?v=646bfeadd1a6",
+        "assets/wetroom-fixtures.png?v=646bfeadd1a6",
+        "assets/drain-story-kit.png?v=646bfeadd1a6",
+        "assets/exploration-kit.png?v=646bfeadd1a6",
+        "assets/urinal-side.png?v=646bfeadd1a6",
+        "assets/laundry-room-kit.png?v=646bfeadd1a6",
+        "assets/washer-animation.png?v=646bfeadd1a6",
+        "assets/utility-cabinets-2d.png?v=646bfeadd1a6",
+        "assets/utility-wall-flat.png?v=646bfeadd1a6",
+        "assets/rolling-head.png?v=646bfeadd1a6",
+        "assets/relay-purpose-kit.png?v=646bfeadd1a6",
+        "assets/equipment-icons.png?v=646bfeadd1a6",
+        "assets/thread-wrapping.png?v=646bfeadd1a6",
+        "assets/crawl-arms.png?v=646bfeadd1a6",
+        "assets/crawl-arms-side.png?v=646bfeadd1a6",
+        "assets/crawl-single-arm.png?v=646bfeadd1a6",
       ].map(load),
     ).then(([props, actor, painted, floors, monster, diagonal, shoeCabinet, chairSheet, roomModules, diningTable, regionalProps, wallSide, architecture, technicalKit, technicalDoors, kitchenKit, decorKit, supplyKit, roomDetails, seoyunEcho, relayFloors, hauntedPortraits, receptionParking, residentWalk, playerWalk, playerSideWalk, residentSideWalk, relayFurniture, omenAtlas, injuryWalk, severeWalk, crawlWalk, watcherArt, chapterFixtures, hollowHunter, relayGhosts, lostProperty, corruptHeads, relayWalk, relayBackWalk, ventHatch, sanitaryDesks, wetroomFixtures, drainStoryKit, explorationKit, urinalSide, laundryRoomKit, washerAnimation, utilityCabinets, utilityWall, rollingHead, relayPurpose, equipmentIcons, threadWrapping, armCrawl, sideCrawl, singleCrawl]) => {
       this.residentBounds=[];
@@ -272,6 +272,7 @@ export class Scene {
       this.technicalTiles=cacheFrames(technicalKit,[[80,10,250,374],[397,10,250,374],[778,10,258,374],[1123,10,253,374],[45,405,280,307],[367,405,325,310],[710,470,440,220],[1162,398,235,318],[85,710,212,370],[404,732,255,348],[774,710,280,370],[1182,729,200,339]]);
       this.technicalDoorTiles=cacheFrames(technicalDoors,[[244,0,200,508],[666,0,200,508],[1065,0,270,508],[243,510,200,514],[665,510,200,514],[1065,510,270,514]]);
       for(const group of[this.wallTiles,this.architectureTiles,this.technicalDoorTiles,this.residentialDoors])for(const tile of group)transparentFixture(tile);
+      for(const tile of [...this.purposeTiles.slice(0,2),...this.technicalTiles.slice(0,4),...this.drainStoryTiles.slice(3,5)])transparentFixture(tile);
       transparentFixture(this.wetroomTiles[2]);this.showerTile=transparentFixture(cacheFrames(chapterFixtures,[[1124,0,322,511]])[0]);
       this.kitchenTiles=cacheFrames(kitchenKit,[[92,75,360,389],[590,75,366,389],[1090,35,370,429],[80,540,380,452],[655,520,237,482],[1090,590,380,333]]);
       this.decorTiles=cacheFrames(decorKit,[[27,25,357,490],[420,25,384,490],[852,80,285,430],[1170,158,340,367],[27,535,403,455],[475,585,310,395],[812,570,347,403],[1215,600,266,290]]);
@@ -314,8 +315,14 @@ export class Scene {
   residentialDoor(c,o,g,frame,dt,art=null){
     const tile=art||(g.side?this.wallTiles[6]:this.residentialDoors[0]),p=fitDoorArt(g,tile.width,tile.height),key='door:'+o.id;
     let amount=this.scriptedDoor?.id===o.id?this.scriptedDoor.openness:this.objectStates.get(key)??frame;if(this.scriptedDoor?.id!==o.id)amount+= (frame-amount)*(this.reduced?1:1-Math.exp(-dt*8));this.objectStates.set(key,amount);
-    c.drawImage(tile,p.x,p.y,p.w,p.h);
-    if(amount>.005){const x=p.x+p.w*.12,y=p.y+p.h*.09,w=p.w*.76,h=p.h*.82;c.fillStyle='#080809';c.fillRect(x,y,w,h);c.save();c.translate(x,y);c.transform(Math.cos(amount*1.2),Math.sin(amount*1.2)*.18,0,1,0,0);c.drawImage(tile,tile.width*.12,tile.height*.09,tile.width*.76,tile.height*.82,0,0,w,h);c.restore();}
+    if(amount<=.005)c.drawImage(tile,p.x,p.y,p.w,p.h);
+    else{
+      const x=p.x+p.w*.12,y=p.y+p.h*.09,w=p.w*.76,h=p.h*.82;
+      c.save();c.beginPath();c.rect(p.x,p.y,p.w,p.h);c.rect(x,y,w,h);c.clip('evenodd');
+      c.drawImage(tile,p.x,p.y,p.w,p.h);c.restore();
+      c.save();c.translate(x,y);c.transform(Math.cos(amount*1.2),Math.sin(amount*1.2)*.18,0,1,0,0);
+      c.drawImage(tile,tile.width*.12,tile.height*.09,tile.width*.76,tile.height*.82,0,0,w,h);c.restore();
+    }
     const unit=o.hidden104?'104':o.routeAction?.match(/^entry(10[123])$/)?.[1]||(/101/.test(o.name)?'101':null);if(unit){c.save();c.fillStyle='#18191b';c.fillRect(p.x+p.w*.21,p.y+p.h*.12,p.w*.58,11);c.fillStyle='#e5e2d8';c.font='bold 9px sans-serif';c.textAlign='center';c.fillText(unit,p.x+p.w*.5,p.y+p.h*.12+9);c.restore();}
     if(o.sealed){c.save();c.strokeStyle='#b9b7b0';c.lineWidth=2.3;c.beginPath();c.moveTo(p.x+p.w*.12,p.y+p.h*.22);c.lineTo(p.x+p.w*.86,p.y+p.h*.67);c.moveTo(p.x+p.w*.86,p.y+p.h*.22);c.lineTo(p.x+p.w*.12,p.y+p.h*.67);c.stroke();c.restore();}
   }
@@ -599,7 +606,6 @@ export class Scene {
       c.save();
       const anchor=portalAnchor(this.map,o);
       c.translate(anchor.x, anchor.y);
-      if(o.kind!=="stairs"){const g=doorGeometry(this.map,o);c.fillStyle="#101010";c.fillRect(g.dx+3,g.dy+3,g.width-6,g.height-6);}
       if (o.kind === "stairs") {
         c.fillStyle = "#131313";
         c.fillRect(-43, -68, 86, 96);

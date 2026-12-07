@@ -1,4 +1,4 @@
-import {incidentSequence, phases, records, restoreCase, reviewCase} from './sealed-case-data.js?v=b06ab6c59d68';
+import {incidentSequence, phases, records, restoreCase, reviewCase} from './sealed-case-data.js?v=646bfeadd1a6';
 
 const get = id => document.getElementById(id);
 const key = 'janryu-sealed-case-r24';

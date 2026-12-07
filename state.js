@@ -1,11 +1,11 @@
-import {SHADOW_ITEMS} from './shadow-route.js?v=b06ab6c59d68';
-import {MEMENTOS} from './mementos.js?v=b06ab6c59d68';
-import {canPreserve} from './chapter1-route.js?v=b06ab6c59d68';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=b06ab6c59d68';
-import {validInvestigation} from './investigation.js?v=b06ab6c59d68';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=b06ab6c59d68';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=b06ab6c59d68";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=b06ab6c59d68";
+import {SHADOW_ITEMS} from './shadow-route.js?v=646bfeadd1a6';
+import {MEMENTOS} from './mementos.js?v=646bfeadd1a6';
+import {canPreserve} from './chapter1-route.js?v=646bfeadd1a6';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=646bfeadd1a6';
+import {validInvestigation} from './investigation.js?v=646bfeadd1a6';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=646bfeadd1a6';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=646bfeadd1a6";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=646bfeadd1a6";
 export const VERSION = 2;
 export const initial = () => ({
   version: VERSION,
