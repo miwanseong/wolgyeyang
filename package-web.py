@@ -12,7 +12,7 @@ for p in files:
   s=p.read_text();s=re.sub(r'\?v=[a-f0-9]{12}', '',s)
   s=re.sub(r"(from\s*[\"'])(\./[^\"']+\.js)([\"'])",lambda m:m[1]+m[2]+'?v='+version+m[3],s)
   s=re.sub(r"([\"'(])(assets/[^\"')]+\.(?:png|svg))([\"')])",lambda m:m[1]+m[2]+'?v='+version+m[3],s)
-  if p.suffix=='.html':s=re.sub(r'((?:src|href)=\")((?:app\.js|style\.css|sealed-case\.(?:js|css)))(\")',lambda m:m[1]+m[2]+'?v='+version+m[3],s)
+  if p.suffix=='.html':s=re.sub(r'((?:src|href)=\")((?:app\.js|style\.css))(\")',lambda m:m[1]+m[2]+'?v='+version+m[3],s)
   dest.write_text(s)
  else:shutil.copyfile(p,dest)
 (out/'.nojekyll').write_text('');shutil.copyfile(root/'_headers',out/'_headers');print('Packaged',len(files),'files; version',version)

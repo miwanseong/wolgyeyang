@@ -28,6 +28,7 @@ export const EFFECTS = {
   scream:"user_female_scream.mp3",whisper:"user_ghost_whisper.wav",lighter:"user_lighter.mp3",screamAlt:"user_female_scream_alt.mp3",crowdNormal:"crowd_murmur.wav",
   mirrorLaugh:"cc0_cackle.wav",
   bloodDrip: "cc0_step_water_1.wav",
+  shadowKnock: "cc0_knock.wav",
   omenKnock: "cc0_three_knocks.wav",
   hallucination: "cc0_ghost_breath.wav",
   checkSuccess: "fx_check_success.wav",
@@ -92,7 +93,7 @@ export class AudioDirector {
     this.enabled = true;
     this.apply();
     this.play(cue);
-    for(const name of ["threadWrap","threadTie","headRoll","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
+    for(const name of ["threadWrap","threadTie","headRoll","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
     if(!this.enabled)this.stopMotionLoops();

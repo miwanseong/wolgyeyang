@@ -1,0 +1,65 @@
+import {phases, records} from './sealed-case-data.js?v=9ac7f4b8c107';
+
+export const caseMap = 'shadowArchive';
+export const caseEntry = [13, 21];
+export const caseReturn = [7.75, 11.5];
+
+export function nearShadowDoor(s, door, distance) {
+  return s.map === 'serviceHall' && !s.flags.chapter2 && !s.flags.fieldCaseClosed
+    && !s.hidden && Math.hypot(s.x - door.x, s.y - door.y) <= distance;
+}
+
+export function followsDoor(s, door, dx, dy) {
+  return s.flags.shadowTrailSeen && nearShadowDoor(s, door, 50)
+    && dx * (door.x - s.x) + dy * (door.y - s.y) > 0;
+}
+
+export function caseStage(flags) {
+  const solved = phases.findIndex((_, i) => !flags['fieldCaseSolved' + i]);
+  return solved === -1 ? phases.length : solved;
+}
+
+export function fieldCaseAction(s, action, choice) {
+  if (s.map !== caseMap) return null;
+  const flags = s.flags, stage = caseStage(flags);
+  if (action === 'file') {
+    if (flags.fieldCaseClosed) return {line:'R-24 원본과 대조 기록을 봉투에 담았다. 비상등이 켜진 통로로 돌아가자.'};
+    if (stage < phases.length) return {line:'원본을 묶기에는 아직 빠진 부분이 있다. 현장, 내선, 수정 이력을 차례로 대조하자.'};
+    if (choice !== 'seal') return {line:'정우가 발견된 곳은 처음 기록과 같다. 그 문을 누가 닫았고 무엇을 지웠는지까지 이제 따로 적을 수 있다.', choices:[['R-24 원본을 봉인한다','seal']]};
+    flags.fieldCaseClosed = true;
+    return {line:'서하: “2024년 11월 4일. 정우는 피난문 화재와 별개의 사건으로 숨졌다. 구조를 요청한 뒤에도 전실 문은 열리지 않았다.”\n\n봉투를 닫자 전실 안쪽에서 나던 금속음이 멎었다. 빗장이 풀리는 소리가 이번에는 돌아갈 통로에서 났다.', closed:true};
+  }
+  const index = phases.findIndex(phase => phase.evidence.includes(action));
+  if (index !== -1) {
+    if (index > stage) return {line:'자료가 봉인돼 있다. 앞선 기록에서 이어지는 번호를 먼저 확인하자.'};
+    flags['fieldCaseRead_' + action] = true;
+    return {title:records[action].title, line:records[action].text, note:'field-case-' + action};
+  }
+  if (action !== 'review') return null;
+  if (stage >= phases.length) return {line:'세 기록의 대조를 끝냈다. 전실 입구의 봉인대에서 원본을 묶자.'};
+  const phase = phases[stage];
+  if (phase.evidence.some(id => !flags['fieldCaseRead_' + id])) return {line:'아직 읽지 않은 자료가 있다. ' + phase.evidence.filter(id => !flags['fieldCaseRead_' + id]).map(id => records[id].title).join(', ') + '부터 확인하자.'};
+  if (choice?.proof) {
+    if (choice.claim !== phase.answer[0] || choice.proof !== phase.answer[1]) {
+      return {line:phase.hint, choices:phase.claims.map(([claim,label])=>[label,{claim}])};
+    }
+    flags['fieldCaseSolved' + stage] = true;
+    return {line:phase.result, note:'field-case-deduction-' + stage};
+  }
+  if (choice?.claim) {
+    const available = phases.slice(0,stage+1).flatMap(item=>item.evidence);
+    return {line:'그 판단을 직접 입증하는 자료는 무엇인가?', choices:available.map(proof=>[records[proof].title,{claim:choice.claim,proof}])};
+  }
+  return {line:phase.prompt, choices:phase.claims.map(([claim,label])=>[label,{claim}])};
+}
+
+export function caseObjective(s) {
+  if (s.flags.fieldCaseClosed) return '봉인기록 · 비상등 아래 통로로 복도에 돌아간다';
+  const stage = caseStage(s.flags);
+  return [
+    '봉인기록 · 현장 조사 후 전실의 대조대에 기록을 맞춘다',
+    '봉인기록 · 안쪽에서 출입 기록과 비상 내선을 찾는다',
+    '봉인기록 · 서고 끝의 수정 이력을 확인한다',
+    '봉인기록 · 입구의 봉인대로 돌아가 원본을 묶는다',
+  ][stage];
+}

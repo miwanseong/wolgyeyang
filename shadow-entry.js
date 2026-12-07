@@ -14,10 +14,5 @@ export function shadowEntryPose(door,time){
  const openness=t<2.65?0:t<3.4?smooth((t-2.65)/.75):t<5.35?1:1-smooth((t-5.35)/.85);
  return{x:door.x+normal[0]*forward+tangent[0]*side,y:door.y+normal[1]*forward+tangent[1]*side,
   dx,dy,direction:Math.atan2(dy,dx),moving,distance,openness,entering:t>=3.4,hidden:t>=5.1,
-  reach:clamp((t-2.2)/.45),reaching:t>=2.2&&t<3.4,normal,door,opacity:t>=5.1?0:Math.min(1,t*5),done:t>=SHADOW_ENTRY_DURATION};
-}
-
-export function drawShadowReach(c,p){
- if(!p.reaching)return;const n=p.normal,u=p.reach,a={x:p.x-n[0]*2,y:p.y-34},b={x:p.x-n[0]*8,y:p.y-23},target={x:p.door.x+n[0]*10,y:p.door.y-23+n[1]*12},hand={x:b.x+(target.x-b.x)*u,y:b.y+(target.y-b.y)*u};
- c.fillStyle='#000';for(const [start,end]of[[a,b],[b,hand]]){const steps=Math.max(1,Math.ceil(Math.hypot(end.x-start.x,end.y-start.y)));for(let i=0;i<=steps;i++)c.fillRect(Math.round(start.x+(end.x-start.x)*i/steps)-1,Math.round(start.y+(end.y-start.y)*i/steps)-1,3,3);}
+  normal,door,opacity:t>=5.1?0:Math.min(1,t*5),done:t>=SHADOW_ENTRY_DURATION};
 }

@@ -1,34 +1,64 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {caseUnlocked, unlockCase} from './case-access.js';
-import {freshCase, phases, restoreCase, reviewCase} from './sealed-case-data.js';
+import {initial, restore} from './state.js';
+import {canMove, findPath, nearestObject, worldFor} from './world.js';
+import {caseEntry, caseMap, caseObjective, caseStage, fieldCaseAction, followsDoor, nearShadowDoor} from './field-case.js';
+import {phases} from './sealed-case-data.js';
 
-test('the sealed file unlocks separately and old discovery saves retain access', () => {
-  const content = new Map();
-  const storage = {getItem: key => content.get(key), setItem: (key, value) => content.set(key, value)};
-  assert(!caseUnlocked(storage));
-  content.set('janryu-save-1', 'damaged');
-  content.set('janryu-save-2', JSON.stringify({flags: {shadowWallExamined: true}}));
-  assert(caseUnlocked(storage));
-  content.delete('janryu-save-2');
-  assert(unlockCase(storage));
-  assert(caseUnlocked(storage));
-  assert(!unlockCase({setItem() { throw Error('blocked'); }}));
+test('the shadow can be followed by walking toward it and walking away preserves the main route', () => {
+  const s=initial();
+  s.map='serviceHall';
+  const door=worldFor(s).objects.find(o=>o.shadowEntry);
+  Object.assign(s,{x:door.x+40,y:door.y});
+  assert(nearShadowDoor(s,door,190));
+  assert(!followsDoor(s,door,-1,0));
+  s.flags.shadowTrailSeen=true;
+  assert(!followsDoor(s,door,0,0));
+  assert(!followsDoor(s,door,1,0));
+  assert(followsDoor(s,door,-1,0));
+  s.flags.fieldCaseClosed=true;
+  assert(!followsDoor(s,door,-1,0));
 });
 
-test('the case requires read evidence, chronology, and the correct proof for all three deductions', () => {
-  const state = freshCase();
-  const order = ['alarm', 'confirm', 'close', 'rescue'];
-  assert(!reviewCase(state, 'manual', 'log', order).ok);
-  for (const phase of phases) {
-    state.read.push(...phase.evidence);
-    if (state.phase === 0) assert(!reviewCase(state, 'manual', 'log', [...order].reverse()).ok);
-    assert(!reviewCase(state, phase.answer[0], 'door', order).ok);
-    assert(reviewCase(state, ...phase.answer, order).ok);
-    state.phase++;
-    assert.deepEqual(restoreCase(JSON.stringify(state)), state);
+test('all archive exhibits and the return passage are reachable from the route entrance', () => {
+  const s=initial();
+  s.map=caseMap;
+  [s.x,s.y]=caseEntry.map(v=>v*32);
+  const map=worldFor(s);
+  assert(canMove(map,s.x,s.y));
+  for(const o of map.objects){
+    let reachable=false;
+    for(let y=o.y-60;y<=o.y+60&&!reachable;y+=6){
+      for(let x=o.x-60;x<=o.x+60&&!reachable;x+=6){
+        if(canMove(map,x,y)&&nearestObject(map,{...s,x,y})?.id===o.id&&findPath(map,s,{x,y}).length)reachable=true;
+      }
+    }
+    assert(reachable,o.id);
   }
-  state.filed = true;
-  assert.deepEqual(restoreCase(JSON.stringify(state)), state);
-  assert.deepEqual(restoreCase('{"phase":3,"read":[],"filed":true}'), freshCase());
+  const exit=map.objects.find(o=>o.to==='serviceHall');
+  const main=worldFor({...s,map:exit.to});
+  assert(canMove(main,...exit.spawn.map(v=>v*32)));
+});
+
+test('the three deductions require their exhibits and advance to a persisted case ending', () => {
+  let s=initial();
+  assert.equal(fieldCaseAction(s,'report'),null);
+  s.map=caseMap;
+  assert.match(fieldCaseAction(s,'review').line,/아직 읽지/);
+  assert.match(fieldCaseAction(s,'deletion').line,/봉인/);
+  for(const [index,phase] of phases.entries()){
+    for(const exhibit of phase.evidence)assert(fieldCaseAction(s,exhibit).note);
+    assert.equal(fieldCaseAction(s,'review').choices.length,3);
+    const [claim,proof]=phase.answer;
+    assert(fieldCaseAction(s,'review',{claim}).choices.some(([,choice])=>choice.proof===proof));
+    assert(fieldCaseAction(s,'review',{claim,proof:'report'}).choices);
+    assert.equal(caseStage(s.flags),index);
+    assert(fieldCaseAction(s,'review',{claim,proof}).note);
+    s=restore(JSON.stringify(s));
+  }
+  assert.match(caseObjective(s),/봉인대/);
+  assert(!fieldCaseAction(s,'file').closed);
+  assert(fieldCaseAction(s,'file','seal').closed);
+  assert(restore(JSON.stringify(s)).flags.fieldCaseClosed);
+  assert.equal(s.ending,null);
 });

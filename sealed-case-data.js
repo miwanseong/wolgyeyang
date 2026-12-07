@@ -33,13 +33,6 @@ export const records = {
   },
 };
 
-export const incidentSequence = [
-  ['close', '바깥 조작반의 수동 폐쇄'],
-  ['rescue', '구조대의 강제 개방'],
-  ['confirm', '바깥 조작반에서 경보 확인'],
-  ['alarm', '연기 경보 수신'],
-];
-
 export const phases = [
   {
     title: '닫힘의 순서',
@@ -81,31 +74,3 @@ export const phases = [
     result: '이튿날 해린은 공개본에서 자기 조작을 자동 폐쇄로 바꾸고, 구조 요청과 답변이 담긴 녹취를 뺐다.',
   },
 ];
-
-export function freshCase() {
-  return {phase: 0, read: [], filed: false};
-}
-
-export function restoreCase(raw) {
-  try {
-    const saved = JSON.parse(raw);
-    if (!Number.isInteger(saved.phase) || saved.phase < 0 || saved.phase > phases.length
-      || !Array.isArray(saved.read) || saved.read.some(id => !Object.hasOwn(records, id))) return freshCase();
-    const available = phases.slice(0, saved.phase + 1).flatMap(phase => phase.evidence);
-    const read = [...new Set(saved.read.filter(id => available.includes(id)))];
-    if (phases.slice(0, saved.phase).some(phase => phase.evidence.some(id => !read.includes(id)))) return freshCase();
-    return {phase: saved.phase, read, filed: saved.phase === phases.length && saved.filed === true};
-  } catch {
-    return freshCase();
-  }
-}
-
-export function reviewCase(state, claim, exhibit, sequence = []) {
-  const phase = phases[state.phase];
-  if (!phase || phase.evidence.some(id => !state.read.includes(id))) return {ok: false, message: '이번 단계의 자료를 먼저 모두 열람하세요.'};
-  if (state.phase === 0 && sequence.join(',') !== 'alarm,confirm,close,rescue') {
-    return {ok: false, message: '경보 수신부터 구조대가 문을 열 때까지, 네 사건을 일어난 순서대로 놓아 보세요.'};
-  }
-  if (claim !== phase.answer[0] || exhibit !== phase.answer[1]) return {ok: false, message: phase.hint};
-  return {ok: true, message: phase.result};
-}
