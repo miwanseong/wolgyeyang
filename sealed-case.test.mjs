@@ -47,7 +47,18 @@ test('the three deductions require their exhibits and advance to a persisted cas
   assert.match(fieldCaseAction(s,'review').line,/아직 읽지/);
   assert.match(fieldCaseAction(s,'deletion').line,/봉인/);
   for(const [index,phase] of phases.entries()){
-    for(const exhibit of phase.evidence)assert(fieldCaseAction(s,exhibit).note);
+    for(const exhibit of phase.evidence){
+      if(exhibit==='audio'){
+        assert(!fieldCaseAction(s,'audio').replay);
+        assert(fieldCaseAction(s,'switch').choices);
+        assert(!fieldCaseAction(s,'switch','public').sound);
+        assert(fieldCaseAction(s,'switch','archive').sound);
+        assert(fieldCaseAction(s,'audio').replay);
+        assert(!s.flags.fieldCaseRead_audio);
+        s.flags.fieldCasePlayed=true;
+      }
+      assert(fieldCaseAction(s,exhibit).note);
+    }
     assert.equal(fieldCaseAction(s,'review').choices.length,3);
     const [claim,proof]=phase.answer;
     assert(fieldCaseAction(s,'review',{claim}).choices.some(([,choice])=>choice.proof===proof));

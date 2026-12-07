@@ -1,5 +1,6 @@
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
+  shadowArchive: "case-archive-loop.wav",
   main: "user_creepy_soundscape.mp3",
   lobby: "user_creepy_soundscape.mp3",
   home: "user_creepy_soundscape.mp3",
@@ -20,6 +21,7 @@ export const TRACKS = {
 };
 export const FOOTSTEP_GROUPS={wood:['stepWood0','stepWood1','stepWood2','stepWood3'],carpet:['stepCarpet0','stepCarpet1','stepCarpet2','stepCarpet3'],water:['stepWater0','stepWater1'],concrete:['stepConcrete0','stepConcrete1','stepConcrete2','stepConcrete3']};
 export const EFFECTS = {
+  caseSwitch: "case-switch.wav", caseReplay: "case-replay.wav", caseSeal: "case-seal.wav",
  threadWrap:'action_thread_wrap.wav',threadTie:'action_thread_tie.wav',headRoll:'action_head_roll.wav',
  rain:'cc0_rain_loop.ogg',shutter:'cc0_shutter.wav',wardrobe:'cc0_wardrobe.wav',ventCover:'cc0_vent_cover.wav',clothHide:'cc0_cloth.wav',valve:'cc0_vent_cover.wav',
   doorClose:'cc0_door_close.wav',fireDoor:'cc0_latch.wav',fireDoorClose:'cc0_metal_hit.wav',heartbeat:'cc0_heartbeat.wav',

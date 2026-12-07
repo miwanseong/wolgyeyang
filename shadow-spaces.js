@@ -1,9 +1,9 @@
-import {caseMap,caseReturn} from './field-case.js?v=9ac7f4b8c107';
+import {caseMap,caseReturn} from './field-case.js?v=f8248d3450d1';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'봉인기록 · 두 번째 폐쇄',28,26,'stone',[[9,17,9,6],[6,8,15,10],[5,4,8,5],[15,4,8,5]]);
  archive.chapter=1;archive.utilityWall=true;
  archive.rooms=[{x:9,y:17,w:9,h:6,name:'봉인 전실'},{x:6,y:8,w:15,h:9,name:'조작반과 증거 대조대'},{x:5,y:4,w:8,h:5,name:'현장 기록실'},{x:15,y:4,w:8,h:5,name:'보관 서고'}];
- const exhibit=(id,kind,x,y,name,caseAction,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{caseAction,...extra}));
+ const exhibit=(id,kind,x,y,name,caseAction,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{caseAction,caseArt:{file:0,report:1,door:2,review:3,mijeong:4,log:5,dohyun:6,movement:7,audio:8,switch:9,deletion:7}[caseAction],...extra}));
  archive.objects.push(door('case-return',13,23,'비상등 아래 복도','serviceHall',caseReturn,{stopPursuit:true,doorType:'service'}));
  exhibit('case-file','desk',10,19,'원본 봉인대','file',{standardDesk:true});
  exhibit('case-report','cabinet',17,17,'사고 종결서','report',{roomCabinet:'storage',facing:'north'});
@@ -14,6 +14,7 @@ export function addShadowSpaces(M,map,prop,door){
  exhibit('case-dohyun','desk',16,15,'도현의 장치 소견','dohyun',{standardDesk:true});
  exhibit('case-movement','cabinet',19,13,'외부 출입 대조표','movement',{roomCabinet:'keys',facing:'north'});
  exhibit('case-audio','player',16.5,7,'비상 내선 R-24','audio',{architecture:6});
+ exhibit('case-switch','panel',20,9.5,'내선 회선 선택반','switch',{solid:false});
  exhibit('case-deletion','cabinet',20,6,'종결서 수정 이력','deletion',{roomCabinet:'storage',facing:'north'});
  const m=M.oldBoiler=map('oldBoiler','B1 · 퇴역 설비실과 옛 인계 전실',36,29,'concrete',[[5,5,11,11],[14,12,10,4],[22,7,8,13],[24,19,6,6]]);
  m.chapter=1;m.utilityWall=true;m.rooms=[{x:5,y:5,w:11,h:11,name:'퇴역 보일러 · 차단된 설비 구역'},{x:14,y:12,w:10,h:4,name:'옛 통신 인계 전실'},{x:22,y:7,w:8,h:13,name:'후면 점검실'},{x:24,y:19,w:6,h:6,name:'건조 마당 점검계단'}];

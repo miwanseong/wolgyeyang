@@ -46,3 +46,4 @@ https://opengameart.org/sites/default/files/evil_cackle_laugh_1.ogg
 Action-specific mixes: action_thread_wrap/tie from Kenney RPG Audio cloth4; action_head_roll from Kenney Impact Sounds impactWood_heavy_001 + Kenney RPG Audio cloth4 + Peludo Water Splash splash2. All source recordings CC0; filtered, layered and timed for in-game actions. Original uploaded audio unchanged.
 
 
+R-24 · 두 번째 폐쇄: case-archive-loop, case-switch, case-replay, case-seal are original synthesized audio for this route.

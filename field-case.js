@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=9ac7f4b8c107';
+import {phases, records} from './sealed-case-data.js?v=f8248d3450d1';
 
 export const caseMap = 'shadowArchive';
 export const caseEntry = [13, 21];
@@ -22,16 +22,30 @@ export function caseStage(flags) {
 export function fieldCaseAction(s, action, choice) {
   if (s.map !== caseMap) return null;
   const flags = s.flags, stage = caseStage(flags);
+  if (action === 'switch') {
+    if (!flags.fieldCaseSolved0 || !flags.fieldCaseRead_dohyun) return {line:'두 회선의 표기가 지워져 있다. 도현의 장치 소견을 먼저 확인하자.'};
+    if (flags.fieldCaseLine) return {line:'내선 재생용 보존 회선의 표시등이 켜져 있다.'};
+    if (choice === 'public') return {line:'건물 조작 기록은 열람 전용이다. 조작반을 움직일 필요는 없다. 도현이 남긴 내선 재생 지시를 다시 보자.'};
+    if (choice === 'archive') {
+      flags.fieldCaseLine = true;
+      return {line:'보존 회선을 선택하자 서고의 비상 내선 재생기에 표시등이 켜졌다.', sound:'caseSwitch'};
+    }
+    return {line:'보존 회선과 건물 본선 중 어느 쪽이 내선 재생기에 연결돼 있을까?', choices:[['보존 회선을 연결한다','archive'],['건물 본선을 연결한다','public']]};
+  }
   if (action === 'file') {
     if (flags.fieldCaseClosed) return {line:'R-24 원본과 대조 기록을 봉투에 담았다. 비상등이 켜진 통로로 돌아가자.'};
     if (stage < phases.length) return {line:'원본을 묶기에는 아직 빠진 부분이 있다. 현장, 내선, 수정 이력을 차례로 대조하자.'};
     if (choice !== 'seal') return {line:'정우가 발견된 곳은 처음 기록과 같다. 그 문을 누가 닫았고 무엇을 지웠는지까지 이제 따로 적을 수 있다.', choices:[['R-24 원본을 봉인한다','seal']]};
     flags.fieldCaseClosed = true;
-    return {line:'서하: “2024년 11월 4일. 정우는 피난문 화재와 별개의 사건으로 숨졌다. 구조를 요청한 뒤에도 전실 문은 열리지 않았다.”\n\n봉투를 닫자 전실 안쪽에서 나던 금속음이 멎었다. 빗장이 풀리는 소리가 이번에는 돌아갈 통로에서 났다.', closed:true};
+    return {line:'“2024년 11월 4일. 정우는 피난문 화재와 별개의 사건으로 숨졌다. 구조를 요청한 뒤에도 전실 문은 열리지 않았다.”\n\n봉투를 닫자 전실 안쪽에서 나던 금속음이 멎었다. 빗장이 풀리는 소리가 이번에는 돌아갈 통로에서 났다.', closed:true};
   }
   const index = phases.findIndex(phase => phase.evidence.includes(action));
   if (index !== -1) {
     if (index > stage) return {line:'자료가 봉인돼 있다. 앞선 기록에서 이어지는 번호를 먼저 확인하자.'};
+    if (action === 'audio' && !flags.fieldCaseRead_audio && !flags.fieldCasePlayed) {
+      if (!flags.fieldCaseLine) return {line:'재생기가 켜지지 않는다. 도현의 장치 소견과 벽의 회선 선택반을 확인하자.'};
+      return {replay:true};
+    }
     flags['fieldCaseRead_' + action] = true;
     return {title:records[action].title, line:records[action].text, note:'field-case-' + action};
   }
@@ -58,7 +72,7 @@ export function caseObjective(s) {
   const stage = caseStage(s.flags);
   return [
     '봉인기록 · 현장 조사 후 전실의 대조대에 기록을 맞춘다',
-    '봉인기록 · 안쪽에서 출입 기록과 비상 내선을 찾는다',
+    '봉인기록 · 도현의 소견을 읽고 비상 내선 재생기를 복구한다',
     '봉인기록 · 서고 끝의 수정 이력을 확인한다',
     '봉인기록 · 입구의 봉인대로 돌아가 원본을 묶는다',
   ][stage];
