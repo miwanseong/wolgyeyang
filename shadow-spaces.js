@@ -1,4 +1,4 @@
-import {caseMap,caseReturn} from './field-case.js?v=02b2ddcbb047';
+import {caseMap,caseReturn} from './field-case.js?v=78e388f1d80c';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -50,7 +50,7 @@ export function addShadowSpaces(M,map,prop,door){
  put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});
  put('shadow-circuit','panel',14,10,'열쇠 인계함 저전압 분리 스위치',{technical:7,w:12,back:17,front:8});
  put('shadow-latch','panel',13.5,14,'인계함 수동 걸쇠 손잡이',{technical:7,w:10,back:15,front:7});
- put('shadow-carbon-cabinet','cabinet',10,14,'옛 열쇠 인계함',{roomCabinet:'keys',facing:'north',w:18,back:20,front:8});
+ put('shadow-carbon-cabinet','cabinet',10,14,'옛 열쇠 인계함',{roomCabinet:'keys',facing:'north',w:18,back:20,front:8,description:'봉인 전 마지막 점검표. 지하 설비 전실 격리문은 바깥쪽 조작반에서만 복귀할 수 있었다. 현관 셔터와는 별도 회로라고 붉은 줄이 그어져 있다.'});
  put('shadow-workbench','desk',26,8,'철거 설비 점검 작업대',{standardDesk:true,w:28,back:20,front:10,description:'분리한 접점과 피복을 벗긴 통신선을 작은 트레이에 나눠 두었다. 보일러 부품과 서류는 섞여 있지 않다.'});
  put('shadow-toolcart','rack',28.5,12,'봉인함 B',{shadowAction:'proof',exploreArt:2,w:17,back:20,front:8,description:'투명 확인창이 달린 소형 비품 봉인함. 안은 비어 있다.'});
  put('shadow-folded-cloth','detail',25,17,'기름 묻은 정비 천',{laundryTile:5,solid:false,decorativeOnly:true,floorCloth:true});

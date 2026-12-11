@@ -1,10 +1,10 @@
-import {crawlSpeed} from './crawl-animation.js?v=02b2ddcbb047';
-import {hauntEligible} from './haunt-causality.js?v=02b2ddcbb047';
-import {hollowStage} from './hollow-art.js?v=02b2ddcbb047';
-import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=02b2ddcbb047';
-import {redLightUpdate} from './encounters.js?v=02b2ddcbb047';
-import {bodyState} from './body.js?v=02b2ddcbb047';
-import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=02b2ddcbb047";
+import {crawlSpeed} from './crawl-animation.js?v=78e388f1d80c';
+import {hauntEligible} from './haunt-causality.js?v=78e388f1d80c';
+import {hollowStage} from './hollow-art.js?v=78e388f1d80c';
+import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=78e388f1d80c';
+import {redLightUpdate} from './encounters.js?v=78e388f1d80c';
+import {bodyState} from './body.js?v=78e388f1d80c';
+import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=78e388f1d80c";
 export class StillnessHaunt {
   constructor(){this.reset();}
   reset(){this.map=null;this.still=0;this.cooldown=0;this.warned=false;this.active=0;this.origin=null;}
@@ -63,7 +63,7 @@ export class Pursuer {
   }
   reset() {
     this.active = false;
-    this.rollDistance=0;this.walkDistance=0;this.walking=false;this.hollowStage=0;this.hiddenTime=0;this.kind="jeongwoo";this.arena=null;this.intro=false;this.hollowTime=0;this.doorWait=null;this.doorEvent=null;this.phaseTime=0;this.signal=null;this.punish=0;this.lastPlayer=null;
+    this.rollDistance=0;this.walkDistance=0;this.walking=false;this.hollowStage=0;this.hiddenTime=0;this.kind="jeongwoo";this.arena=null;this.intro=false;this.hollowTime=0;this.doorWait=null;this.doorPlan=null;this.doorProbeAt=0;this.doorEvent=null;this.phaseTime=0;this.signal=null;this.punish=0;this.lastPlayer=null;
     this.x = 0;
     this.y = 0;
     this.path = [];
@@ -140,12 +140,24 @@ export class Pursuer {
       if(this.doorWait.time>=this.doorWait.delay){s.flags['open_'+d.id]=true;map.openDoors?.add(d.id);this.doorEvent={id:d.id,opened:true};this.doorWait=null;this.repath=0;}
       return true;
     }
-    if(findPath(map,this,this.target).length)return false;
-    const closed=map.objects.filter(o=>o.internalDoor&&!doorOpen(map,o));if(!closed.length)return false;
-    const open={...map,openDoors:new Set(map.objects.filter(o=>o.internalDoor).map(o=>o.id))},route=findPath(open,this,this.target);if(!route.length)return false;
-    let from=this,approach=this,door=null;
-    outer:for(const p of route){const distance=Math.hypot(p.x-from.x,p.y-from.y),steps=Math.max(1,Math.ceil(distance/4)),start={x:from.x,y:from.y};for(let i=1;i<=steps;i++){const q={x:start.x+(p.x-start.x)*i/steps,y:start.y+(p.y-start.y)*i/steps};if(!clearSegment(map,approach,q)){door=closed.find(o=>Math.abs(q.x-o.x)<o.w+17&&Math.abs(q.y-o.y)<o.h+17);break outer;}approach=q;}from=p;}
-    if(!door)return false;
+    const closed=map.objects.filter(o=>o.internalDoor&&!doorOpen(map,o));
+    if(!closed.length){this.doorPlan=null;return false;}
+    const signature=closed.map(o=>o.id).join('|');
+    if(this.doorPlan?.signature!==signature)this.doorPlan=null;
+    if(this.age>=this.doorProbeAt||this.doorSignature!==signature){
+      this.doorProbeAt=this.age+.4;
+      this.doorSignature=signature;
+      this.doorPlan=null;
+      if(clearSegment(map,this,this.target)||findPath(map,this,this.target).length)return false;
+      const open={...map,openDoors:new Set(map.objects.filter(o=>o.internalDoor).map(o=>o.id))};
+      const route=findPath(open,this,this.target);
+      if(!route.length)return false;
+      let from=this,approach=this,door=null;
+      outer:for(const p of route){const distance=Math.hypot(p.x-from.x,p.y-from.y),steps=Math.max(1,Math.ceil(distance/4)),start={x:from.x,y:from.y};for(let i=1;i<=steps;i++){const q={x:start.x+(p.x-start.x)*i/steps,y:start.y+(p.y-start.y)*i/steps};if(!clearSegment(map,approach,q)){door=closed.find(o=>Math.abs(q.x-o.x)<o.w+17&&Math.abs(q.y-o.y)<o.h+17);break outer;}approach=q;}from=p;}
+      if(door)this.doorPlan={signature,door,approach:{x:approach.x,y:approach.y}};
+    }
+    if(!this.doorPlan)return false;
+    const {door,approach}=this.doorPlan;
     if(Math.hypot(this.x-approach.x,this.y-approach.y)>4)this.navigate(map,approach,dt,this.kind==='hollow'?100:95);
     else {this.doorWait={id:door.id,time:0,delay:door.doorType==='fire'?5.5:3.5};this.doorEvent={id:door.id,opened:false};}
     return true;

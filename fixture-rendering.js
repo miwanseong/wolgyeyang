@@ -20,6 +20,6 @@ export function placeBathroomFixtures(M){
   const r=map.rooms.find(r=>/욕실/.test(r.name)&&o.x>=r.x*32&&o.x<(r.x+r.w)*32&&o.y>=r.y*32&&o.y<(r.y+r.h)*32);if(!r)continue;
   Object.assign(o,{x:r.x*32+28,y:r.y*32+8,wallBacked:true,facing:'north',w:24,back:8,front:8,routeArt:2,solid:true});delete o.technical;
   const sink=map.objects.find(p=>p.id==='bath-sink'||p.id===map.id+'-basin'),toilet=map.objects.find(p=>p.id==='bath-toilet'||p.id===map.id+'-toilet');
-  if(sink)Object.assign(sink,{x:(r.x+3)*32,y:(r.y+1)*32});if(toilet)Object.assign(toilet,{x:(r.x+5)*32,y:(r.y+1)*32});
+  if(sink)Object.assign(sink,{x:(r.x+3.4)*32,y:r.y*32+8,basinWall:true,mount:true,facing:'north',solid:true,w:15,back:8,front:8});if(toilet)Object.assign(toilet,{x:(r.x+5)*32,y:(r.y+1)*32});
  }
 }

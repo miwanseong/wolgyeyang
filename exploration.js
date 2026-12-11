@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=02b2ddcbb047';
+import {pickupBlocked} from './body.js?v=78e388f1d80c';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){
@@ -31,13 +31,13 @@ export function addExploration(M,map,prop,door){
  for(const [i,id]of ['washer-7','washer-9','washer-11','washer-13','washer-15'].entries())put('laundry',id,'rack',6+i*1.2,8,'공동 세탁기 '+(i+1),{washer:true,exploreArt:0,w:17,back:18,front:8,description:'기계 옆면이 이어지도록 설치된 전면 투입식 세탁기. 뒤쪽 급수관과 배수관이 같은 벽을 따라간다.'});
  put('laundry','laundry-cart','rack',5.5,14,'젖은 세탁물 운반 카트',{exploreArt:1,w:19,back:18,front:8,description:'흰 시트 아래에서 물이 떨어진다. 세탁실 밖으로 옮길 때 쓰던 바퀴 달린 카트.'});
  put('laundry','laundry-valve','rack',20.8,10,'배수 우회 밸브',{regional:6,exploreAction:'laundryDrain',w:12,back:15,front:8});
- put('laundry','laundry-lost-property','bench',22,13,'젖은 분실물 인계 상자',{exploreArt:5,exploreAction:'rearKey',w:23,back:14,front:8});
+ put('laundry','laundry-lost-property','bench',22,13,'물이 찬 분실물 인계 상자',{exploreArt:5,floodBox:true,exploreAction:'rearKey',w:23,back:14,front:8});
  put('laundry','laundry-hide','desk',15.5,14,'작업대 아래',{standardDesk:true,hide:true,hideKind:'desk',w:24,back:20,front:10,description:'아래 가림판 뒤로 몸을 낮출 수 있다.'});
  put('laundry','laundry-folding','desk',17.5,8,'세탁물 개는 작업대',{laundryFolding:true,w:39,back:18,front:9,description:'기계에서 꺼낸 옷을 접는 작업대. 세제와 마른 수건을 구분해 놓았다.'});
  for(const [i,x,y]of [[0,9,12],[1,18,13],[2,8,18],[3,24,19]])put('laundry','laundry-floor-'+i,'detail',x,y,'바닥에 떨어진 세탁물',{laundryTile:5,floorCloth:true,solid:false,decorativeOnly:true});
  for(const [i,x,y]of [[0,5,11],[1,24,17]])put('laundry','laundry-basket-'+i,'rack',x,y,'세탁 바구니',{laundryTile:6,w:12,back:11,front:7,description:'젖은 옷이 든 낮은 바구니. 통로 가장자리로 밀어 놓았다.'});
  for(const [i,x,y]of [[0,10,11],[1,19,14],[2,11,18]])put('rearCourt','court-drying-'+i,'rack',x,y,'시트가 걸린 건조대',{laundryTile:4,w:36,back:25,front:12,description:'펼쳐 놓은 금속 건조대. 집게 자국이 남은 흰 시트가 걸려 있다.'});
- put('rearCourt','court-key-cabinet','cabinet',24,5.5,'철거 준비 열쇠 인계함',{technical:2,exploreAction:'unit104Key',w:12,back:20,front:8,description:'철거 준비 때 각 방 비품 열쇠를 통합 인계한 잠금함. 관리인 공용 열쇠로 연다.'});
+ put('rearCourt','court-key-cabinet','detail',24,6,'바닥에 떨어진 열쇠',{scatteredKeys:true,exploreAction:'unit104Key',solid:false,description:'점검실과 임시 문서실 표찰을 단 열쇠가 몇 개 떨어져 있다.'});
  put('rearCourt','court-planter','rack',23,7,'갈라진 화단',{exploreArt:7,w:24,back:18,front:8,description:'오래된 뿌리가 배수 방향으로 뻗었다. 화단 아래에 얕은 배수로가 있다.'});
  put('rearCourt','court-bench','bench',7,7,'접힌 우비를 둔 벤치',{exploreArt:5,w:25,back:12,front:8,exploreAction:'courtMemory'});
  put('rearCourt','court-pump-door','door',27.5,12,'침하로 폐쇄된 펌프실',{doorType:'fire',exploreSealed:'문틀 아래가 가라앉고 봉인 볼트가 박혀 있어. 안쪽은 침하 조사 구역이다. 힘으로 열면 무너질 수 있어.'});
@@ -67,14 +67,13 @@ export function explorationGate(s,o){if(!o.exploreGate)return null;return s.bag.
 export function explorationAction(s,o){
  const a=o.exploreAction;if(!a)return null;if(a!=='laundryDrain'&&pickupBlocked(s))return{line:'남은 손에 손전등을 쥐고 있어. R로 내려놓고 집어야 해.'};
  if(a==='partsKey'&&s.bag.includes('partsKey'))return{line:'도현 씨에게 받은 열쇠의 비품 인수표야. 정비동 동쪽 밀봉 부품실이라고 적혀 있어.'};
- if(a==='laundryDrain'){if(s.flags.laundryDrained)return{line:'배수관을 따라 물이 빠지고 있다.'};s.flags.laundryDrained=true;return{line:'밸브를 열자 분실물 선반 아래까지 차 있던 물이 내려갔다.\n세탁기는 꺼져 있는데… 뒤에서 한 바퀴 돌아가는 소리가 났어.',sound:'valve'};}
- if(a==='rearKey'&&!s.flags.laundryDrained)return{line:'선반 아래에 배수가 역류했어. 전선이 물에 잠겨 있어… 먼저 벽의 우회 밸브로 물을 빼야 해.'};
- if(a==='unit104Key'&&!s.bag.includes('serviceKey'))return{line:'공용 관리 열쇠로 여는 인계함이야. 관리실 비품 열쇠부터 챙겨야겠어.'};
- const supply={unit104Key:['unit104Key','104호 임시 문서실 표찰. 철거 준비로103호에서 이곳에 옮겨 놓은 열쇠야. 인수표에는 서윤이 점검 사진을 정리했다고 적혀 있어. 이제104호 안을 확인할 수 있어.'],laundryKey:['laundryKey','경비 인계 열쇠판의 반납 고리. 세탁실 표찰이 달린 열쇠가 있어.'],rearKey:['rearKey','분실물 상자 옆 인계 고리에 걸린 후면 현관 열쇠. 누가 마지막으로 퇴근했는지 이름만 지워졌어.'],partsKey:['partsKey','계측기 옆 비품 인수 봉투의 열쇠. 동쪽 밀봉 부품실용이야.'],deckCoupler:['deckCoupler','봉인 포장의 모델 번호가 원본 데크와 같아. 부식된 회선 어댑터를 이걸로 교체할 수 있어.'],storeThread:['knotThreadService','폐기 예정 천 주머니 안에서 매듭실이 따라 나왔다. 손에 감기던 그 느낌이야… 하나만 남아 있어.'],courtMemory:['courtSlip','젖지 않게 접힌 세탁 인수표. 「11월3일, 서윤: 사진 보관 주머니와 근무복 인수」. 서류를 숨기러 온 게 아니라 근무를 마치고 돌아갈 준비를 했던 거야.']};
+ if(a==='laundryDrain'){if(s.flags.laundryDrained)return{line:'배수관은 비어 있다.'};s.flags.laundryDrained=true;return{line:'물이 빠졌어. 상자 밑 고리, 이제 손이 닿겠다.',drain:true};}
+ if(a==='rearKey'&&!s.flags.laundryDrained)return{line:'상자 밑에 열쇠가 잠겼어. 저 옆 밸브로 물부터 빼야겠어.'};
+ const supply={unit104Key:['unit104Key','104호 임시 문서실 표찰. 철거 준비로103호에서 이곳에 옮겨 놓은 열쇠야. 인수표에는 서윤이 점검 사진을 정리했다고 적혀 있어. 이제104호 안을 확인할 수 있어.'],laundryKey:['laundryKey','세탁실이라고 적혀 있어. 맞다, 경비실에 이 열쇠를 걸어 뒀었지.'],rearKey:['rearKey','분실물 상자 옆 인계 고리에 걸린 후면 현관 열쇠. 누가 마지막으로 퇴근했는지 이름만 지워졌어.'],partsKey:['partsKey','계측기 옆 비품 인수 봉투의 열쇠. 동쪽 밀봉 부품실용이야.'],deckCoupler:['deckCoupler','봉인 포장의 모델 번호가 원본 데크와 같아. 부식된 회선 어댑터를 이걸로 교체할 수 있어.'],storeThread:['knotThreadService','폐기 예정 천 주머니 안에서 매듭실이 따라 나왔다. 손에 감기던 그 느낌이야… 하나만 남아 있어.'],courtMemory:['courtSlip','젖지 않게 접힌 세탁 인수표. 「11월3일, 서윤: 사진 보관 주머니와 근무복 인수」. 서류를 숨기러 온 게 아니라 근무를 마치고 돌아갈 준비를 했던 거야.']};
  const [item,line]=supply[a]||[];if(!item)return null;const flag='exploreTaken_'+a;if(s.flags[flag])return{line:'비어 있는 인수 자리와 떼어 낸 봉인만 남았다.'};s.flags[flag]=true;return{item,line,sound:'paper'};
 }
 export function explorationBeat(s){prepareExploration(s);const f=s.flags;
- const spec=s.map==='rearCourt'?['courtWindow','court-key-cabinet','시트 아래 젖은 자국이 저 열쇠함 앞까지 이어져 있어.','stepWater0']:
+ const spec=s.map==='rearCourt'?['courtWindow','court-key-cabinet','시트 아래 젖은 자국이 바닥에 떨어진 열쇠까지 이어져 있어.','stepWater0']:
  s.map==='relayService'&&f.exploreTaken_deckCoupler?['returnShadow','service-danger-door','올 때는 없던 젖은 발자국이 앞서 가고 있어.\n고압실 문 아래에서 끝났어. 따라 들어가면 안 돼.','stepWater0']:
  s.map==='relayWorkshop'&&f.exploreTaken_partsKey?['toolKnock','workshop-tools','공구함 서랍이 안에서 밀렸어. 누가 열쇠를 돌려놓으라는 듯이…\n등 뒤에서 열쇠 고리가 한 번 더 울렸어.','omenKnock']:
  s.map==='relayStore'&&f.exploreTaken_deckCoupler?['crateEyes','parts-crate-23-7','분류함 칸 사이에 눈이 있었어. 내가 들고 있는 부품이 아니라… 내 얼굴을 보고 있었어.\n이걸 데크에 연결하고 원본을 들어야 해.','apparition']:null;

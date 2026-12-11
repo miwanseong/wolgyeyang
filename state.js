@@ -1,12 +1,12 @@
-import {chooseLockerDate,lockerDate} from './locker-date.js?v=02b2ddcbb047';
-import {SHADOW_ITEMS} from './shadow-route.js?v=02b2ddcbb047';
-import {MEMENTOS} from './mementos.js?v=02b2ddcbb047';
-import {canPreserve} from './chapter1-route.js?v=02b2ddcbb047';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=02b2ddcbb047';
-import {validInvestigation} from './investigation.js?v=02b2ddcbb047';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=02b2ddcbb047';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=02b2ddcbb047";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=02b2ddcbb047";
+import {chooseLockerDate,lockerDate} from './locker-date.js?v=78e388f1d80c';
+import {SHADOW_ITEMS} from './shadow-route.js?v=78e388f1d80c';
+import {MEMENTOS} from './mementos.js?v=78e388f1d80c';
+import {canPreserve} from './chapter1-route.js?v=78e388f1d80c';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=78e388f1d80c';
+import {validInvestigation} from './investigation.js?v=78e388f1d80c';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=78e388f1d80c';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=78e388f1d80c";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=78e388f1d80c";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -118,7 +118,7 @@ export function restore(raw) {
   if(s.notes.some(n=>n.id==='104-ledger'))s.notes=s.notes.filter(n=>n.id!=='104-ledger');
   if(oldLayout<8 && s.flags.listened)s.flags.shutterOpen=true;
   if(!canMove(worldFor(s),s.x,s.y)) {
-    if(s.layout===20&&s.map!=='shadowArchive')throw Error("가구 내부의 저장 위치");
+    if(s.layout===20&&!['shadowArchive','apartment','unit102','unit103','unit104'].includes(s.map))throw Error("가구 내부의 저장 위치");
     let best=null;
     const map=worldFor(s);
     for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){

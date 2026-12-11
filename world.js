@@ -1,11 +1,11 @@
-import {placeBathroomFixtures} from './fixture-rendering.js?v=02b2ddcbb047';
-import {addShadowSpaces} from './shadow-spaces.js?v=02b2ddcbb047';
-import {addExploration} from './exploration.js?v=02b2ddcbb047';
-import {addStorySpaces} from './story-spaces.js?v=02b2ddcbb047';
-import {MEMENTOS} from './mementos.js?v=02b2ddcbb047';
-import {applyArchitecture} from './architecture.js?v=02b2ddcbb047';
-import { STORY } from "./story.js?v=02b2ddcbb047";
-import { addRelayChapter } from "./chapter-world.js?v=02b2ddcbb047";
+import {placeBathroomFixtures} from './fixture-rendering.js?v=78e388f1d80c';
+import {addShadowSpaces} from './shadow-spaces.js?v=78e388f1d80c';
+import {addExploration} from './exploration.js?v=78e388f1d80c';
+import {addStorySpaces} from './story-spaces.js?v=78e388f1d80c';
+import {MEMENTOS} from './mementos.js?v=78e388f1d80c';
+import {applyArchitecture} from './architecture.js?v=78e388f1d80c';
+import { STORY } from "./story.js?v=78e388f1d80c";
+import { addRelayChapter } from "./chapter-world.js?v=78e388f1d80c";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -474,7 +474,7 @@ M.unit104.objects.push(
  prop('104-bedroom-door','door',10,12,'침실 미닫이문',{internalDoor:true,cells:[[10,12]],defaultOpen:false,facing:'north',w:20,h:12,solid:true}),
  prop('104-bed','bed',8,8,'비워진 침대',{w:28,back:40,front:25,description:'매트리스에 사람 한 명의 자국만 남았다. 이불은 침대 끝에 접혀 있다.'}),
  prop('104-curtain','curtain',10,4.5,'닫힌 커튼',{mount:true,solid:false,facing:'north',fixture:'curtain',decor:1,description:'바깥빛이 들어오지 않는다. 옆집에서 녹음한 소리만 벽을 타고 전해진다.'}),
- prop('104-sofa','bench',8,16,'벽에 붙인 긴 의자',{w:36,back:22,front:10,description:'벽을 향해 밀어 놓은 의자. 그 아래에는 누군가 떨어뜨린 봉인 표찰이 있다.'}),
+ prop('104-sofa','bench',7.7,13.1,'벽에 붙인 긴 의자',{w:36,back:22,front:10,description:'벽을 향해 밀어 놓은 의자. 그 아래에는 누군가 떨어뜨린 봉인 표찰이 있다.'}),
  prop('104-table','desk',15,15,'수선용 작업 책상',{w:28,back:24,front:12,hiddenClue:'thread',description:'작은 실패와 접힌 수선 일지. 매듭실 두 타래가 유리 접시 안에 들어 있다.'}),
  prop('104-lamp','detail',14.5,15,'수선 책상의 건전지 스탠드',{details:8,solid:false,partOf:'104-table',description:'남은 건전지로 실패가 놓인 자리만 희미하게 밝힌다.'}),
  prop('104-note','cabinet',23,9,'서윤의 잠긴 봉투 보관함',{w:25,back:25,front:12,routeAction:'cabinet',routeArt:5,description:'서윤이 사진 원본을 보관하던 열쇠식 금속함. 인수표에는 2023년11월3일 반입이라고 적혀 있다. 사고 다음날인11월4일 이후의 통화 기록은 들어 있지 않다.'}),
