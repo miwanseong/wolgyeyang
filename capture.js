@@ -1,7 +1,7 @@
-import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=17c421e891b7';
-import {WATCHER_POSES} from './watcher-art.js?v=17c421e891b7';
-import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=17c421e891b7';
-import { restore } from './state.js?v=17c421e891b7';
+import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=8105eee06901';
+import {WATCHER_POSES} from './watcher-art.js?v=8105eee06901';
+import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=8105eee06901';
+import { restore } from './state.js?v=8105eee06901';
 
 // Validate before ranking: a damaged newer slot must not hide a usable checkpoint.
 export function checkpoints(read) {
@@ -25,11 +25,11 @@ export function capturePose(seconds) {
 export class CaptureAnimation {
   constructor(canvas){
     this.canvas=canvas;this.ctx=canvas.getContext('2d');this.time=0;
-    this.head=new Image();this.head.src='assets/rolling-head.png?v=17c421e891b7';
-    this.image=new Image();this.image.src='assets/capture-sequence.png?v=17c421e891b7';
-    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=17c421e891b7';
-    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=17c421e891b7';
-    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=17c421e891b7';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
+    this.head=new Image();this.head.src='assets/rolling-head.png?v=8105eee06901';
+    this.image=new Image();this.image.src='assets/capture-sequence.png?v=8105eee06901';
+    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=8105eee06901';
+    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=8105eee06901';
+    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=8105eee06901';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
   }
   reset(kind="jeongwoo",stage=0){this.time=0;this.kind=kind;this.stage=stage;}
   draw(dt,reduced=false){

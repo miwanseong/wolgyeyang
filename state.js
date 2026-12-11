@@ -1,13 +1,15 @@
-import {SHADOW_ITEMS} from './shadow-route.js?v=17c421e891b7';
-import {MEMENTOS} from './mementos.js?v=17c421e891b7';
-import {canPreserve} from './chapter1-route.js?v=17c421e891b7';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=17c421e891b7';
-import {validInvestigation} from './investigation.js?v=17c421e891b7';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=17c421e891b7';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=17c421e891b7";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=17c421e891b7";
+import {chooseLockerDate,lockerDate} from './locker-date.js?v=8105eee06901';
+import {SHADOW_ITEMS} from './shadow-route.js?v=8105eee06901';
+import {MEMENTOS} from './mementos.js?v=8105eee06901';
+import {canPreserve} from './chapter1-route.js?v=8105eee06901';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=8105eee06901';
+import {validInvestigation} from './investigation.js?v=8105eee06901';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=8105eee06901';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=8105eee06901";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=8105eee06901";
 export const VERSION = 2;
-export const initial = () => ({
+export const initial = (previousLockerDate) => ({
+  lockerDate: chooseLockerDate(previousLockerDate),
   version: VERSION,
   layout: 20,
   map: "lobby",
@@ -81,6 +83,7 @@ export function restore(raw) {
   if (s.version === 1) {
     s = {
       ...initial(),
+      lockerDate: lockerDate(s).code,
       bag: s.bag,
       notes: s.notes,
       flags: { ...s.flags, migrated: true },
@@ -125,10 +128,10 @@ export function restore(raw) {
     if(!best)throw Error("저장 위치 복원 실패");
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
   }
-  return { ...s, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
+  return { ...s, lockerDate:lockerDate(s).code, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
 }
 export function unlock(s, code) {
-  if (code !== "0411") return "wrong";
+  if (code !== lockerDate(s).code) return "wrong";
   if (!s.flags.power) return "power";
   s.flags.locker = true;
   take(s, "tape");

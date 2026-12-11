@@ -1,9 +1,9 @@
-import {discoveryEnding} from './discoveries.js?v=17c421e891b7';
-import {hasOriginals} from './story.js?v=17c421e891b7';
-import {residentOutcome} from './npc-threat.js?v=17c421e891b7';
-import {familyEnding} from './haunt-causality.js?v=17c421e891b7';
-import {stormEndingBeat} from './story-flow.js?v=17c421e891b7';
-import {lowerLightForPickup} from './body.js?v=17c421e891b7';
+import {discoveryEnding} from './discoveries.js?v=8105eee06901';
+import {hasOriginals} from './story.js?v=8105eee06901';
+import {residentOutcome} from './npc-threat.js?v=8105eee06901';
+import {familyEnding} from './haunt-causality.js?v=8105eee06901';
+import {stormEndingBeat} from './story-flow.js?v=8105eee06901';
+import {lowerLightForPickup} from './body.js?v=8105eee06901';
 export const TRAP_DOORS=['relay-quiet-inner-door','relay-booth-door'];
 export function chooseRecordRoute(s,route){
  if(!s.bag.includes('relayCopy')||s.bag.includes('relayExport'))return false;
