@@ -47,3 +47,4 @@ Action-specific mixes: action_thread_wrap/tie from Kenney RPG Audio cloth4; acti
 
 
 R-24 · 두 번째 폐쇄: case-archive-loop, case-switch, case-replay, case-seal are original synthesized audio for this route.
+Chapter 1 character voices and the R-24 intercom narration: Fish Audio Drama 3, using original designed voice references. R-24 also uses the credited door-close effect.

@@ -20,7 +20,12 @@ export const TRACKS = {
   reliefAlt: "bgm_relief_alt.mp3",
 };
 export const FOOTSTEP_GROUPS={wood:['stepWood0','stepWood1','stepWood2','stepWood3'],carpet:['stepCarpet0','stepCarpet1','stepCarpet2','stepCarpet3'],water:['stepWater0','stepWater1'],concrete:['stepConcrete0','stepConcrete1','stepConcrete2','stepConcrete3']};
+const voiceFiles = Object.fromEntries([
+  'tape-seoyun','tape-jeongwoo','tape-seoha','intercom-first','intercom-question',
+  'intercom-reply','surrender','preserve','denial','washer-startle','r24-intercom',
+].map(id=>['voice-'+id,'voice/'+id+'.ogg']));
 export const EFFECTS = {
+  ...voiceFiles,
   caseSwitch: "case-switch.wav", caseReplay: "case-replay.wav", caseSeal: "case-seal.wav",
  threadWrap:'action_thread_wrap.wav',threadTie:'action_thread_tie.wav',headRoll:'action_head_roll.wav',
  rain:'cc0_rain_loop.ogg',shutter:'cc0_shutter.wav',wardrobe:'cc0_wardrobe.wav',ventCover:'cc0_vent_cover.wav',clothHide:'cc0_cloth.wav',valve:'cc0_vent_cover.wav',
@@ -98,7 +103,7 @@ export class AudioDirector {
     for(const name of ["threadWrap","threadTie","headRoll","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
-    if(!this.enabled)this.stopMotionLoops();
+    if(!this.enabled){this.stopMotionLoops();this.stopVoice();}
     if (this.master)
       this.master.gain.setTargetAtTime(
         this.enabled ? this.volume : 0,
@@ -200,6 +205,35 @@ export class AudioDirector {
       const source=this.ctx.createBufferSource(),gain=this.ctx.createGain(),stereo=this.ctx.createStereoPanner?.();source.buffer=buffer;source.loop=true;source.playbackRate.value=Math.max(.8,Math.min(1.2,entry.rate));gain.gain.value=0;gain.gain.setTargetAtTime(entry.level,this.ctx.currentTime,.025);source.connect(gain);if(stereo){stereo.pan.value=Math.max(-.85,Math.min(.85,entry.pan));gain.connect(stereo).connect(this.fxBus);}else gain.connect(this.fxBus);
       Object.assign(entry,{source,gain,stereo});this.ducks.set(entry,.55);this.musicBus?.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),this.ctx.currentTime,.05);source.onended=()=>{source.disconnect();gain.disconnect();stereo?.disconnect();};source.start();this.playedEffects++;
     }).catch(()=>{if(this.motionLoops.get(name)===entry)this.motionLoops.delete(name);this.error('동작 효과음을 불러오지 못했습니다: '+name);});
+  }
+  stopVoice() {
+    this.voiceRequest = (this.voiceRequest || 0) + 1;
+    this.voiceSource?.stop();
+    this.voiceSource = null;
+  }
+  async playVoice(id) {
+    this.stopVoice();
+    if (!id || !this.ctx || !this.enabled || !voiceFiles['voice-'+id]) return;
+    const request = this.voiceRequest;
+    try {
+      const buffer = await this.loadEffect('voice-'+id);
+      if (request !== this.voiceRequest || !this.enabled) return;
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.fxBus);
+      this.voiceSource = source;
+      this.ducks.set(source,.36);
+      this.musicBus.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),this.ctx.currentTime,.05);
+      source.onended = () => {
+        if(this.voiceSource===source)this.voiceSource=null;
+        this.ducks.delete(source);
+        this.musicBus.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),this.ctx.currentTime,.12);
+        source.disconnect();
+      };
+      source.start();
+    } catch {
+      // The subtitle remains available when a voice file cannot be played.
+    }
   }
   async effect(name, level=1,pan=0) {
     if (!this.ctx || !this.enabled || !EFFECTS[name]) return;
