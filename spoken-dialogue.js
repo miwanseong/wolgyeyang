@@ -1,5 +1,6 @@
 // Only spoken dialogue belongs here. Props, records and interface messages stay silent.
 const lines = [
+  ["서하", "열쇠 구멍에 세탁실 비품 표찰이 걸려 있어. 경비 인계함에 반납하던 열쇠였지.", "laundry-locked"],
   ["서하", "3년이나 됐네. 서윤이랑 살던 집은 그대로인데… 날 밝으면 여기도 다 없어진대.", "intro-home"],
   ["서하", "그날 화면에 문이 열렸다고 떴어. 그래서 출동을 취소했지. 내가 직접 내려가 본 것도 아닌데.", "intro-guilt"],
   ["서하", "정우 씨가 숨겨 둔 기록이랑 서윤이 녹음, 둘 다 찾아야 해. 셔터가 내려갔으니 전기부터 살리자. 일단 접수대 손전등부터.", "intro-search"],

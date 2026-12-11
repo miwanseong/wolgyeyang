@@ -1,4 +1,4 @@
-import{bodyState,injuryDirection}from'./body.js?v=e36084f61f8b';
+import{bodyState,injuryDirection}from'./body.js?v=02b2ddcbb047';
 // The front head is 198 source pixels wide versus 45 in the standing atlas.
 // At .074 it draws at14.65 world px, matching standing45*61/178=15.42.
 // One uniform scale preserves the artwork's proportions throughout the cycle.

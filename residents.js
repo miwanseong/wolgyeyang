@@ -1,7 +1,7 @@
-import {fleeActor} from './npc-threat.js?v=e36084f61f8b';
-import {npcCorruption,corruptionReply,FEAR_LINES} from './resident-corruption.js?v=e36084f61f8b';
-import {advanceGait,actorStride} from './gait.js?v=e36084f61f8b';
-import {canMove,findPath,sight} from './world.js?v=e36084f61f8b';
+import {fleeActor} from './npc-threat.js?v=02b2ddcbb047';
+import {npcCorruption,corruptionReply,FEAR_LINES} from './resident-corruption.js?v=02b2ddcbb047';
+import {advanceGait,actorStride} from './gait.js?v=02b2ddcbb047';
+import {canMove,findPath,sight} from './world.js?v=02b2ddcbb047';
 export const RESIDENTS=[
  {id:'haerin',name:'해린',column:0,map:'relayEntry',route:[[13,10],[16,10]],outside:[[18,22],[19,22]]},
  {id:'mijeong',name:'미정',column:1,map:'relayEntry',route:[[35,16],[37,16]],outside:[[22,23],[24,23]]},

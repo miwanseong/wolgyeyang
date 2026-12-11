@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=e36084f61f8b';
+import {pickupBlocked} from './body.js?v=02b2ddcbb047';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){
@@ -33,7 +33,7 @@ export function addExploration(M,map,prop,door){
  put('laundry','laundry-valve','rack',20.8,10,'배수 우회 밸브',{regional:6,exploreAction:'laundryDrain',w:12,back:15,front:8});
  put('laundry','laundry-lost-property','bench',22,13,'젖은 분실물 인계 상자',{exploreArt:5,exploreAction:'rearKey',w:23,back:14,front:8});
  put('laundry','laundry-hide','desk',15.5,14,'작업대 아래',{standardDesk:true,hide:true,hideKind:'desk',w:24,back:20,front:10,description:'아래 가림판 뒤로 몸을 낮출 수 있다.'});
- put('laundry','laundry-folding','desk',17.5,8,'세탁물 개는 작업대',{laundryTile:7,w:39,back:18,front:9,description:'기계에서 꺼낸 옷을 접는 작업대. 세제와 마른 수건을 구분해 놓았다.'});
+ put('laundry','laundry-folding','desk',17.5,8,'세탁물 개는 작업대',{laundryFolding:true,w:39,back:18,front:9,description:'기계에서 꺼낸 옷을 접는 작업대. 세제와 마른 수건을 구분해 놓았다.'});
  for(const [i,x,y]of [[0,9,12],[1,18,13],[2,8,18],[3,24,19]])put('laundry','laundry-floor-'+i,'detail',x,y,'바닥에 떨어진 세탁물',{laundryTile:5,floorCloth:true,solid:false,decorativeOnly:true});
  for(const [i,x,y]of [[0,5,11],[1,24,17]])put('laundry','laundry-basket-'+i,'rack',x,y,'세탁 바구니',{laundryTile:6,w:12,back:11,front:7,description:'젖은 옷이 든 낮은 바구니. 통로 가장자리로 밀어 놓았다.'});
  for(const [i,x,y]of [[0,10,11],[1,19,14],[2,11,18]])put('rearCourt','court-drying-'+i,'rack',x,y,'시트가 걸린 건조대',{laundryTile:4,w:36,back:25,front:12,description:'펼쳐 놓은 금속 건조대. 집게 자국이 남은 흰 시트가 걸려 있다.'});

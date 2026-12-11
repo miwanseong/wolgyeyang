@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=e36084f61f8b';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=02b2ddcbb047';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowArchive: "case-archive-loop.wav",
@@ -225,13 +225,16 @@ export class AudioDirector {
       this.voiceSource = source;
       this.ducks.set(source,.36);
       this.musicBus.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),this.ctx.currentTime,.05);
-      source.onended = () => {
+      return await new Promise(resolve=>{
+       source.onended = () => {
         if(this.voiceSource===source)this.voiceSource=null;
         this.ducks.delete(source);
         this.musicBus.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),this.ctx.currentTime,.12);
         source.disconnect();
-      };
-      source.start();
+        resolve();
+       };
+       source.start();
+      });
     } catch {
       // The subtitle remains available when a voice file cannot be played.
     }
