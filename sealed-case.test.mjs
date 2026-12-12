@@ -18,7 +18,9 @@ test('the shadow points to the laundry and the stairs lead to the archive throug
   assert.equal(worldFor({...s,map:'rearCourt'}).objects.find(o=>o.id==='court-shadow-stair').to,'oldBoiler');
   const entrance=worldFor({...s,map:'oldBoiler'}).objects.find(o=>o.id==='shadow-archive-access');
   assert.equal(entrance.to,caseMap);
-  assert.equal(entrance.exploreGate,'caseArchiveKey');
+  assert.equal(entrance.exploreGate,undefined);
+  assert.equal(worldFor({...s,map:'rearCourt'}).objects.find(o=>o.id==='court-shadow-stair').exploreGate,undefined);
+  assert.equal(worldFor({...s,map:caseMap}).objects.find(o=>o.id==='case-hall-return').to,'serviceHall');
 });
 
 test('all archive exhibits and the return passage are reachable from the route entrance', () => {
@@ -59,11 +61,8 @@ test('archive controls can be used from their working side and legacy coordinate
 test('physical evidence advances the story without a quiz and leads to a persisted case ending', () => {
   let s=initial();
   assert.equal(fieldCaseAction(s,'report'),null);
-  s.map='oldBoiler';
-  assert(!fieldCaseAction(s,'cassette').item);
-  s.bag.push(fieldCaseAction(s,'archiveKey').item);
-  s.bag.push(fieldCaseAction(s,'cassette').item);
   s.map=caseMap;
+  s.bag.push(fieldCaseAction(s,'cassette').item);
   assert.match(fieldCaseAction(s,'review').line,/확인하지 못했다/);
   assert.match(fieldCaseAction(s,'deletion').line,/봉인/);
   for(const [index,phase] of phases.entries()){
@@ -84,9 +83,8 @@ test('physical evidence advances the story without a quiz and leads to a persist
   assert.match(caseObjective(s),/집터/);
   assert(fieldCaseAction(s,'oldSite').note);
   assert.match(caseObjective(s),/문턱/);
-  assert(!fieldCaseAction(s,'file','seal').closed);
   assert(!fieldCaseAction(s,'threshold','answer').release);
-  s.bag.push('caseNameplate',fieldCaseAction(s,'whiteThread').item);
+  s.bag.push(fieldCaseAction(s,'nameplate').item,fieldCaseAction(s,'whiteThread').item);
   assert(!fieldCaseAction(s,'threshold','answer').release);
   fieldCaseAction(s,'threshold','hang');
   assert(!fieldCaseAction(s,'threshold','answer').release);
@@ -95,21 +93,9 @@ test('physical evidence advances the story without a quiz and leads to a persist
   s.flags.shadowHouseEscaped=true;
   assert(fieldCaseAction(s,'threshold','answer').release);
   s.flags.shadowReleased=true; // Set by the completed in-game sequence.
-  assert.match(caseObjective(s),/봉투/);
-  assert(!fieldCaseAction(s,'file').closed);
+  assert.match(caseObjective(s),/복도/);
   assert(fieldCaseAction(s,'dispatch').note);
-  const sealed=fieldCaseAction(s,'file','seal');
-  assert(sealed.closed);
-  assert.equal(sealed.item,'casePacket');
-  s.bag=s.bag.filter(id=>id!==sealed.remove);
-  s.bag.push(sealed.item);
-  s.map='serviceHall';
-  const handover=fieldCaseAction(s,'handover');
-  assert(handover.completed);
-  assert.equal(handover.item,'caseReceipt');
-  assert.equal(handover.remove,'casePacket');
-  assert(restore(JSON.stringify(s)).flags.fieldCaseDelivered);
-  assert(restore(JSON.stringify(s)).flags.fieldCaseClosed);
+  assert(!worldFor(s).objects.some(o=>o.caseAction==='file'));
   assert.equal(s.ending,null);
 });
 
@@ -126,9 +112,8 @@ test('the ghost route can close with the house record and R-24 before reading th
  assert(fieldCaseAction(s,'threshold','answer').enterHouse);
  s.flags.shadowHouseEscaped=true;
  assert(fieldCaseAction(s,'threshold','answer').release);
- assert(!fieldCaseAction(s,'file','seal').closed);
  s.flags.shadowReleased=true;
- assert(fieldCaseAction(s,'file','seal').closed);
+ assert.match(caseObjective(s),/복도/);
  assert.equal(caseStage(s.flags),0);
  assert.equal(s.ending,null);
 });

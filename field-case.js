@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=5136c50d7f64';
+import {phases, records} from './sealed-case-data.js?v=794972b1f25e';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -6,9 +6,11 @@ export const houseEntry=[11.5,20];
 export const houseReturn=[16.4,19.8];
 export const caseEntry = [13, 21];
 export const caseReturn = [7.1, 12.2];
+export const caseHallEntry=[10.15,21];
+export const caseHallReturn=[6.5,11.5];
 
 export function nearShadowDoor(s, door, distance) {
-  return s.map === 'serviceHall' && !s.flags.chapter2 && !(s.flags.fieldCaseDelivered&&s.flags.shadowReleased)
+  return s.map === 'serviceHall' && !s.flags.chapter2
     && !s.hidden && Math.hypot(s.x - door.x, s.y - door.y) <= distance;
 }
 
@@ -27,16 +29,11 @@ export const CASE_ITEMS={
 
 export function shadowObjective(s){
  const f=s.flags,has=id=>s.bag.includes(id);
- if(!f.fieldCaseFollowing||(f.fieldCaseDelivered&&f.shadowReleased)||f.chapter2)return null;
- if(f.fieldCaseClosed&&f.shadowReleased)return '후면 관리 복도 · 증거를 인계한다';
- if(s.map==='oldBoiler'){
-  if(!has('caseArchiveKey'))return '옛 인계 전실 · 문을 열고 벽의 열쇠 인계함을 확인한다';
-  if(!has('caseCassette'))return '후면 점검실 · 봉인함 B에서 R-24 카세트를 챙긴다';
-  return '옛 설비실 서쪽 벽 · 그림자가 지나간 문을 반대편에서 연다';
- }
+ if(!f.fieldCaseFollowing||f.shadowReleased||f.chapter2)return null;
+ if(s.map==='oldBoiler')return '퇴역 설비실 · 서쪽 점검문으로 문턱 안쪽에 들어간다';
  if(s.map==='rearCourt')return '건조 마당 · 시트 뒤 점검계단으로 내려간다';
  if(s.map==='laundry')return !f.laundryDrained?'공동 세탁실 · 배수 밸브로 물을 뺀다':has('rearKey')?'공동 세탁실 · 후면 문으로 건조 마당에 나간다':'공동 세탁실 · 상자 밑에서 후면 열쇠를 챙긴다';
- if(s.map==='serviceHall')return has('laundryKey')?'후면 관리 복도 · 공동 세탁실로 들어간다':'후면 관리 복도 · 경비 인계 열쇠판에서 세탁실 열쇠를 찾는다';
+ if(s.map==='serviceHall')return '후면 관리 복도 · 그림자가 열고 들어간 문을 따라간다';
  return null;
 }
 
@@ -48,28 +45,17 @@ export function caseStage(flags) {
 export function fieldCaseAction(s, action, choice) {
   const has=id=>s.bag.includes(id);
   if(action==='foreshadow'&&s.map==='serviceHall'){
-    return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「2024년 11월 4일 00:16 경보. 아직 문 닫히는 소리는 없었음. 00:19 내선 R-24가 끊김. 통화는 후면 점검실 봉인함 B에 따로 남겨 둘 것. 복도 쪽은 막혔으니 세탁실 뒤 마당 계단 이용.」
+    return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「2024년 11월 4일 00:16 경보. 아직 문 닫히는 소리는 없었음. 00:19 내선 R-24가 끊김. 통화는 전실 재생기 옆에 둠. 복도 쪽은 철거 전에 막을 예정. 막힌 뒤에는 세탁실 뒤 마당 계단을 이용.」
 
 쪽지 모서리에는 ‘정우 씨가 아직 안에서 기다림’이라고 적혀 있다. 그 아래로 다른 날짜의 메모가 겹쳐 있다. ‘아주머니가 살던 집도 이 자리였다. 할머니 말로는 그때도 세 번씩 두드렸다고.’`};
   }
   if(s.map==='oldBoiler'){
-    if(action==='archiveKey')return has('caseArchiveKey')?{line:'설비 전실 열쇠를 꺼낸 자리에 「R-24 녹취 원본 → 봉인함 B」라는 표가 남아 있다.'}:{item:'caseArchiveKey',sound:'drawer',note:'field-case-stair-key',line:'옛 배치도에 그려진 설비 전실 열쇠야. 반납표에 「R-24 녹취 원본은 후면 점검실 봉인함 B」라고 적혀 있어.'};
-    if(action==='cassette'){
-      if(!has('caseArchiveKey'))return {line:'봉인함에 번호만 남아 있다. 옛 인계 전실 열쇠판의 반납표를 확인해 보자.'};
-      return has('caseCassette')?{line:'봉인함 B에는 잘라 낸 봉인 띠만 남았다.'}:{item:'caseCassette',sound:'drawer',note:'field-case-tape-origin',line:'테이프에 R-24라고 적혀 있어. 전실에서 걸려 온 구조 요청을 따로 보존한 건가? 서쪽 설비 전실에 있는 재생기로 확인하자.'};
-    }
-    if(action==='nameplate')return has('caseNameplate')?{line:'문패 뒷면을 옮겨 적은 종이만 남았다.'}:{item:'caseNameplate',sound:'drawer',note:'shadow-nameplate',line:'가라앉은 옛집에서 건졌다는 문패야. 「한복례」. 뒷면에는 ‘새 건물 지하에 문턱과 함께 보관’이라고 적혀 있어. 복도에서 본 그림자도 이 문을 찾고 있었나?'};
     if(action==='carbon')return has('serviceCarbon')?{line:'탄소 인수지를 꺼낸 자리다.'}:{item:'serviceCarbon',sound:'paper',note:'field-case-separate-carbon',line:'미정 씨 글씨야. 「2023년 11월 4일, 23:44, 지하 내선 재수신. 응답석 01.」 정우가 숨진 해의 인계 기록과는 다른 봉투야. 취소 뒤에 전화가 한 번 더 왔었다고?'};
-  }
-  if(action==='handover'&&s.map==='serviceHall'&&s.flags.fieldCaseClosed){
-    if(s.flags.fieldCaseDelivered)return {line:'조사 기록을 넣어 둔 접수함이다. 이제 원래 가려던 길로 돌아가자.'};
-    if(!s.flags.shadowReleased)return {line:'봉투를 내려놓으려는데 벽 너머에서 또 세 번 두드리는 소리가 났다. 점검계단 아래 옛 문턱에서 아직 끝낼 일이 있다.'};
-    if(!has('casePacket'))return {line:'인계할 봉투가 없다. 원본을 묶어 둔 전실의 작업대를 확인하자.'};
-    s.flags.fieldCaseDelivered=true;
-    return {completed:true,item:'caseReceipt',remove:'casePacket',note:'field-case-delivered',line:'서하는 인계함에 봉투를 넣었다. 접수증에 옛집과 아파트의 주소를 나란히 적고, 그 아래 복례의 이름을 한 번 더 썼다.'};
   }
   if (s.map !== caseMap) return null;
   const flags = s.flags, stage = caseStage(flags);
+  if(action==='cassette')return has('caseCassette')||flags.fieldCasePlayed?{line:'재생기에 넣으려고 꺼낸 카세트의 케이스다.'}:{item:'caseCassette',note:'field-case-tape-origin',line:'재생기 옆에 R-24 카세트가 놓여 있어. 테이프는 멈춰 있는데… 상자 안에서 누가 세 번 두드렸어.'};
+  if(action==='nameplate')return has('caseNameplate')||flags.shadowNameHung?{line:'문패가 놓여 있던 자리에 물자국만 남았다.'}:{item:'caseNameplate',sound:'paper',note:'shadow-nameplate',line:'헝겊 속에 복례의 문패가 들어 있어. 바깥에서 본 그림자가 손을 댔던 자리와 못 구멍이 맞겠다.'};
   if(action==='oldSite'){
     flags.shadowSiteRead=true;
     return {title:'철거 전 집터 기록과 서윤의 메모',note:'shadow-old-site',line:`1977년 여름, 이 자리는 골목 끝 한복례의 집이었다. 큰물이 마당을 덮던 날, 대피 명부에는 ‘안에 사람 없음’이라고 쓰였다. 이웃은 마지막까지 문 안쪽에서 세 번씩 두드리는 소리를 들었다. 이후 아파트를 지을 때 그 집의 문턱돌과 쇠빗장을 지하 점검문에 다시 썼다.
@@ -84,7 +70,7 @@ export function fieldCaseAction(s, action, choice) {
     }
     if(!flags.shadowSiteRead||!flags.fieldCasePlayed)return {line:'돌 밑에서 세 번 두드리는 소리가 난다. 누구를 기다리는 걸까. 집터 기록과 R-24 내선부터 들어 보자.'};
     if(!flags.shadowNameHung){
-      if(!has('caseNameplate'))return {line:'문 위에 낡은 못 하나만 남아 있다. 거기에 걸렸던 문패가 옛 인계 전실에 있을 거야.'};
+      if(!has('caseNameplate'))return {line:'문 위에 낡은 못 하나만 남아 있다. 사진 옆에 접힌 헝겊이 있었지. 거기부터 살펴보자.'};
       if(choice!=='hang')return {line:'문 위 못의 녹 자국이 복례의 문패와 맞아. 먼저 이름부터 돌려놓자.',choices:[['복례의 문패를 건다','hang']]};
       flags.shadowNameHung=true;
       return {line:'문패가 못에 걸렸다. 문턱 너머에서 세 번, 아주 천천히 두드렸다.',sound:'shadowKnock',remove:'caseNameplate'};
@@ -109,18 +95,11 @@ export function fieldCaseAction(s, action, choice) {
     flags.fieldCaseRead_dispatch=true;
     return {title:records.dispatch.title,line:records.dispatch.text,note:'field-case-dispatch'};
   }
-  if (action === 'file') {
-    if(!flags.shadowReleased)return {line:'전실에서 같은 소리가 계속 난다. 증거를 묶기 전에 옛 문턱에 누가 남아 있는지 확인하자.'};
-    if (flags.fieldCaseClosed) return {line:'R-24 원본과 대조 기록을 봉투에 담았다. 점검계단으로 나가자.',item:!flags.fieldCaseDelivered&&!has('casePacket')?'casePacket':null};
-    if (choice !== 'seal') return {line:'서윤이 남긴 옛집 사진과 R-24 카세트는 같은 문턱을 가리켜. 이 기록이 또 흩어지지 않게 봉투에 같이 넣자.', choices:[['R-24 원본을 봉인한다','seal']]};
-    flags.fieldCaseClosed = true;
-    return {line:'문턱돌의 사진, 서윤의 메모, R-24 원본을 함께 담았다. 겉면에 「벽 너머에서 세 번 두드림. 문패를 돌려놓고 열린 빗장 앞에서 응답. 이후 같은 소리는 들리지 않음」이라고 적었다.',closed:true,item:'casePacket',remove:'caseCassette'};
-  }
   const index = phases.findIndex(phase => phase.evidence.includes(action));
   if (index !== -1) {
     if (action!=='audio'&&index > stage) return {line:'자료가 봉인돼 있다. 앞선 기록에서 이어지는 번호를 먼저 확인하자.'};
     if (action === 'audio' && !flags.fieldCaseRead_audio && !flags.fieldCasePlayed) {
-      if (!has('caseCassette')) return {line:'테이프가 들어갈 자리가 비었다. 계단 아래 후면 점검실의 봉인함 B를 확인하자.'};
+      if (!has('caseCassette')) return {line:'테이프가 들어갈 자리가 비었다. 재생기 옆 케이스를 확인하자.'};
       if (!flags.fieldCaseLine) return {line:'재생기가 켜지지 않는다. 도현의 장치 소견과 벽의 회선 선택반을 확인하자.'};
       return {replay:true};
     }
@@ -140,10 +119,9 @@ export function fieldCaseAction(s, action, choice) {
 }
 
 export function caseObjective(s) {
-  if (s.flags.fieldCaseClosed&&s.flags.shadowReleased) return s.flags.fieldCaseDelivered?'폐쇄 설비 전실 · 점검계단으로 돌아간다':'폐쇄 설비 전실 · 점검계단으로 돌아가 봉투를 복도에 인계한다';
+  if(s.flags.shadowReleased)return '폐쇄 설비 전실 · 그림자가 열어 둔 문으로 복도에 돌아간다';
   if(!s.flags.shadowSiteRead)return '폐쇄 설비 전실 · 아파트 공사 전 집터 기록을 살핀다';
   if(!s.flags.fieldCaseLine)return '통신 조작실 · 내선 보존 회선을 켠다';
-  if(!s.flags.fieldCasePlayed)return '통신 조작실 · R-24 카세트를 재생한다';
-  if(!s.flags.shadowReleased)return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';
-  return '폐쇄 설비 전실 · 옛집의 사진과 녹취를 봉투에 묶는다';
+  if(!s.flags.fieldCasePlayed)return s.bag.includes('caseCassette')?'통신 조작실 · R-24 카세트를 재생한다':'통신 조작실 · 재생기 옆 카세트 케이스를 살핀다';
+  return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';
 }

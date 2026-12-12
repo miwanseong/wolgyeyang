@@ -23,5 +23,5 @@ export const seoyunLetterNote='발신인 미정. 서윤의 유품과 사고 접�
 export const lockerMemo='관리인 메모. 원본 접수증과 녹음은 전자 보관함에 봉인했다. 번호를 바꾼 날 관리실 달력에 표시해 두었다. 예비 퓨즈는 지하 창고 작업대에 있다.';
 export function calendarClue(s){
  const {month,day}=lockerDate(s);
- return `${month}월 달력. ${day}일에만 빨간 펜으로 동그라미가 쳐져 있다.`;
+ return `${month}월 달력. ${day}일에만 빨간 펜으로 동그라미가 쳐져 있다.\n\n달력 모서리에 붙은 서윤의 메모. 「언니, ${swapHint}」`;
 }

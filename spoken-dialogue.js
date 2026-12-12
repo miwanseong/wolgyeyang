@@ -1,5 +1,7 @@
 // Only spoken dialogue belongs here. Props, records and interface messages stay silent.
 const lines = [
+  ["서하", "벽돌이 무너진 소리는 못 들었는데… 문이 그대로 열려 있어. 빛 너머로 젖은 옷자락이 보여.", "shadow-door-open"],
+  ["서하", "문패를 들어 올리니까 문 쪽의 그림자도 고개를 들었어. 저 벽은 움직이지 않는데, 분명 그 뒤로 들어갔어.", "shadow-nameplate-echo"],
   ["서하", "들었어요. 문 열어 놨어요. 이제 나오셔도 돼요.", "shadow-answer"],
   ["서하", "저기 누가 서 있어… 이쪽을 안 보고 있어. 지금 지나가야 하나?", "watcher-first"],
   ["서하", "물이 차오르잖아… 잠깐, 상자 밑에 뭐가 걸려 있는 것 같은데.", "laundry-water-thought"],

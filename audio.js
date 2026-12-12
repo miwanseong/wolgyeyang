@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=5136c50d7f64';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=794972b1f25e';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowArchive: "case-archive-loop.wav",

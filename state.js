@@ -1,15 +1,15 @@
-import {phases as casePhases} from './sealed-case-data.js?v=5136c50d7f64';
-import {CASE_ITEMS} from './field-case.js?v=5136c50d7f64';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=5136c50d7f64';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=5136c50d7f64';
-import {SHADOW_ITEMS} from './shadow-route.js?v=5136c50d7f64';
-import {MEMENTOS} from './mementos.js?v=5136c50d7f64';
-import {canPreserve} from './chapter1-route.js?v=5136c50d7f64';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=5136c50d7f64';
-import {validInvestigation} from './investigation.js?v=5136c50d7f64';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=5136c50d7f64';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=5136c50d7f64";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=5136c50d7f64";
+import {phases as casePhases} from './sealed-case-data.js?v=794972b1f25e';
+import {CASE_ITEMS} from './field-case.js?v=794972b1f25e';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=794972b1f25e';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=794972b1f25e';
+import {SHADOW_ITEMS} from './shadow-route.js?v=794972b1f25e';
+import {MEMENTOS} from './mementos.js?v=794972b1f25e';
+import {canPreserve} from './chapter1-route.js?v=794972b1f25e';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=794972b1f25e';
+import {validInvestigation} from './investigation.js?v=794972b1f25e';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=794972b1f25e';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=794972b1f25e";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=794972b1f25e";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -136,10 +136,6 @@ export function restore(raw) {
   }
   if(s.flags['recovered_basement-crates-b'])s.flags['recovered_basement-crates-a']=true;
   for(const [index,phase] of casePhases.entries())if(phase.evidence.every(id=>s.flags['fieldCaseRead_'+id]))s.flags['fieldCaseSolved'+index]=true;
-  if(s.flags.fieldCaseClosed){
-    const item=s.flags.fieldCaseDelivered?'caseReceipt':'casePacket';
-    if(!s.bag.includes(item))s.bag.push(item);
-  }
   const clueUpdates={'home-desk':seoyunLockerNote,bed:seoyunBedNote,bedside:seoyunBedsideNote,desk:lockerMemo,calendar:calendarClue(s)};
   if(s.bag.includes('notice'))clueUpdates.notice=seoyunLetterNote;
   s.notes=s.notes.map(n=>Object.hasOwn(clueUpdates,n.id)?{...n,text:clueUpdates[n.id]}:n);

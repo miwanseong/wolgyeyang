@@ -34,4 +34,5 @@ test('older copies of the bedroom notes get the same swap instruction as the cur
  assert.deepEqual(loaded.notes.slice(0,4).map(n=>n.text),[seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote]);
  for(const n of loaded.notes.slice(0,4))assert.match(n.text,/월이랑 일의 자리를 바꿔/);
  assert.match(loaded.notes[4].text,/8월 달력.*17일/);
+ assert.match(loaded.notes[4].text,/달력 모서리에 붙은 서윤의 메모/);
 });

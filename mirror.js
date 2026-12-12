@@ -1,4 +1,4 @@
-import {drawScareSprite,SCARE_SHEET} from './scare-sprite.js?v=5136c50d7f64';
+import {drawScareSprite,SCARE_SHEET} from './scare-sprite.js?v=794972b1f25e';
 
 const WIDTH=564,HEIGHT=1024,EDGE=40;
 export const MIRROR_REACTION='흐읏… 내 뒤에 누가 있었어. 방금, 분명히 봤어.';
@@ -22,7 +22,7 @@ export class MirrorView{
   this.ctx=canvas.getContext('2d');
   this.portrait=portrait;
   this.frame=new Image();
-  this.frame.src='assets/mirror-pair.png?v=5136c50d7f64';
+  this.frame.src='assets/mirror-pair.png?v=794972b1f25e';
   this.ghost=new Image();
   this.ghost.src=SCARE_SHEET;
   this.active=false;
