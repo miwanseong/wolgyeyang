@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=e156c7f64f97';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=8eb7a283e20e';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowArchive: "case-archive-loop.wav",
@@ -34,7 +34,7 @@ export const EFFECTS = {
   doorClose:'cc0_door_close.wav',fireDoor:'cc0_latch.wav',fireDoorClose:'cc0_metal_hit.wav',heartbeat:'cc0_heartbeat.wav',
   paperAlt:'cc0_paper_alt.wav',diceAlt1:'cc0_dice_1.wav',diceAlt2:'cc0_dice_2.wav',
   ...Object.fromEntries(Object.entries(FOOTSTEP_GROUPS).flatMap(([surface,keys])=>keys.map((key,i)=>[key,'cc0_step_'+surface+'_'+i+'.wav']))),
-  chaseScream:"user_female_scream_alt.mp3",scream:"user_female_scream.mp3",whisper:"user_ghost_whisper.wav",lighter:"user_lighter.mp3",screamAlt:"user_female_scream_alt.mp3",crowdNormal:"crowd_murmur.wav",
+  mirrorScream:"user_female_scream.mp3",chaseScream:"user_female_scream_alt.mp3",scream:"user_female_scream.mp3",whisper:"user_ghost_whisper.wav",lighter:"user_lighter.mp3",screamAlt:"user_female_scream_alt.mp3",crowdNormal:"crowd_murmur.wav",
   mirrorLaugh:"cc0_cackle.wav",
   bloodDrip: "cc0_step_water_1.wav",
   shadowKnock: "cc0_knock.wav",
@@ -64,7 +64,7 @@ export const EFFECTS = {
   glass: "sfx_glass_breaking.mp3",
 };
 const EFFECT_VARIANTS={paper:['paper','paperAlt'],dice:['dice']};
-export const EFFECT_MIX={chaseScream:{gain:.63,duration:1.25,fade:.14,cooldown:5,duck:.7},shutter:{gain:.8,duration:3.2,fade:.08,cooldown:3},checkSuccess:{gain:1.3,duration:1.5},checkFailure:{gain:1.3,duration:1.5},mirrorLaugh:{gain:.65,duration:1.8,fade:.1,cooldown:15,duck:.6},giggle:{gain:.4,duration:1.1,fade:.1,cooldown:45},doorClose:{gain:.8,duration:1.8,fade:.08},fireDoor:{gain:.7,duration:1,fade:.06},fireDoorClose:{gain:.65,duration:1,fade:.08},heartbeat:{gain:.65,duration:1,cooldown:.95},apparition:{gain:.65,duration:3,fade:.25,cooldown:12,duck:.75},rush:{gain:.7,duration:.7,fade:.06,cooldown:.6},scrape:{gain:.6,duration:.7,fade:.05,cooldown:.25},bloodDrip:{gain:.55,duration:.4,fade:.05,cooldown:.3},scream:{gain:.42,duration:2.4,fade:.2,cooldown:8,duck:.38},screamAlt:{gain:.55,duration:2.4,fade:.2,cooldown:8,duck:.38},whisper:{gain:.38,duration:4.8,fade:.3,cooldown:45,duck:.65},lighter:{gain:.8,duration:.6,cooldown:.65}};
+export const EFFECT_MIX={mirrorScream:{gain:.6,duration:1.25,fade:.18,cooldown:5,duck:.55},chaseScream:{gain:.63,duration:1.25,fade:.14,cooldown:5,duck:.7},shutter:{gain:.8,duration:3.2,fade:.08,cooldown:3},checkSuccess:{gain:1.3,duration:1.5},checkFailure:{gain:1.3,duration:1.5},mirrorLaugh:{gain:.65,duration:1.8,fade:.1,cooldown:15,duck:.6},giggle:{gain:.4,duration:1.1,fade:.1,cooldown:45},doorClose:{gain:.8,duration:1.8,fade:.08},fireDoor:{gain:.7,duration:1,fade:.06},fireDoorClose:{gain:.65,duration:1,fade:.08},heartbeat:{gain:.65,duration:1,cooldown:.95},apparition:{gain:.65,duration:3,fade:.25,cooldown:12,duck:.75},rush:{gain:.7,duration:.7,fade:.06,cooldown:.6},scrape:{gain:.6,duration:.7,fade:.05,cooldown:.25},bloodDrip:{gain:.55,duration:.4,fade:.05,cooldown:.3},scream:{gain:.42,duration:2.4,fade:.2,cooldown:8,duck:.38},screamAlt:{gain:.55,duration:2.4,fade:.2,cooldown:8,duck:.38},whisper:{gain:.38,duration:4.8,fade:.3,cooldown:45,duck:.65},lighter:{gain:.8,duration:.6,cooldown:.65}};
 export class AudioDirector {
   constructor(onError = () => {}) {
     this.ctx = null;
@@ -102,7 +102,7 @@ export class AudioDirector {
     this.enabled = true;
     this.apply();
     this.play(cue);
-    for(const name of ["threadWrap","threadTie","headRoll","chaseScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
+    for(const name of ["threadWrap","threadTie","headRoll","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
     if(!this.enabled){this.stopMotionLoops();this.stopVoice();}

@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=e156c7f64f97';
+import {pickupBlocked} from './body.js?v=8eb7a283e20e';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){
@@ -67,9 +67,9 @@ export function explorationGate(s,o){if(!o.exploreGate)return null;return s.bag.
 export function explorationAction(s,o){
  const a=o.exploreAction;if(!a)return null;if(a!=='laundryDrain'&&pickupBlocked(s))return{line:'남은 손에 손전등을 쥐고 있어. R로 내려놓고 집어야 해.'};
  if(a==='partsKey'&&s.bag.includes('partsKey'))return{line:'도현 씨에게 받은 열쇠의 비품 인수표야. 정비동 동쪽 밀봉 부품실이라고 적혀 있어.'};
- if(a==='laundryDrain'){if(s.flags.laundryDrained)return{line:'배수관은 비어 있다.'};s.flags.laundryDrained=true;return{line:'물이 빠졌어. 상자 밑 고리, 이제 손이 닿겠다.',drain:true};}
- if(a==='rearKey'&&!s.flags.laundryDrained)return{line:'상자 밑에 열쇠가 잠겼어. 저 옆 밸브로 물부터 빼야겠어.'};
- const supply={unit104Key:['unit104Key','104호 임시 문서실 표찰. 철거 준비로103호에서 이곳에 옮겨 놓은 열쇠야. 인수표에는 서윤이 점검 사진을 정리했다고 적혀 있어. 이제104호 안을 확인할 수 있어.'],laundryKey:['laundryKey','세탁실이라고 적혀 있어. 맞다, 경비실에 이 열쇠를 걸어 뒀었지.'],rearKey:['rearKey','분실물 상자 옆 인계 고리에 걸린 후면 현관 열쇠. 누가 마지막으로 퇴근했는지 이름만 지워졌어.'],partsKey:['partsKey','계측기 옆 비품 인수 봉투의 열쇠. 동쪽 밀봉 부품실용이야.'],deckCoupler:['deckCoupler','봉인 포장의 모델 번호가 원본 데크와 같아. 부식된 회선 어댑터를 이걸로 교체할 수 있어.'],storeThread:['knotThreadService','폐기 예정 천 주머니 안에서 매듭실이 따라 나왔다. 손에 감기던 그 느낌이야… 하나만 남아 있어.'],courtMemory:['courtSlip','젖지 않게 접힌 세탁 인수표. 「11월3일, 서윤: 사진 보관 주머니와 근무복 인수」. 서류를 숨기러 온 게 아니라 근무를 마치고 돌아갈 준비를 했던 거야.']};
+ if(a==='laundryDrain'){if(s.flags.laundryDrained)return{line:'배수관은 비어 있다.'};s.flags.laundryDrained=true;return{line:'물이 빠졌어… 저거, 열쇠였구나.',drain:true};}
+ if(a==='rearKey'&&!s.flags.laundryDrained)return{line:'뭔가 있는 것 같은데… 물이 탁해서 안 보여. 옆에 있는 밸브부터 돌려 보자.'};
+ const supply={unit104Key:['unit104Key','104호 임시 문서실 표찰. 철거 준비로103호에서 이곳에 옮겨 놓은 열쇠야. 인수표에는 서윤이 점검 사진을 정리했다고 적혀 있어. 이제104호 안을 확인할 수 있어.'],laundryKey:['laundryKey','세탁실이라고 적혀 있어. 맞다, 경비실에 이 열쇠를 걸어 뒀었지.'],rearKey:['rearKey','후면 현관 열쇠네. 표찰에서 마지막으로 가져간 사람 이름만 지워져 있어.'],partsKey:['partsKey','계측기 옆 비품 인수 봉투의 열쇠. 동쪽 밀봉 부품실용이야.'],deckCoupler:['deckCoupler','봉인 포장의 모델 번호가 원본 데크와 같아. 부식된 회선 어댑터를 이걸로 교체할 수 있어.'],storeThread:['knotThreadService','폐기 예정 천 주머니 안에서 매듭실이 따라 나왔다. 손에 감기던 그 느낌이야… 하나만 남아 있어.'],courtMemory:['courtSlip','젖지 않게 접힌 세탁 인수표. 「11월3일, 서윤: 사진 보관 주머니와 근무복 인수」. 서류를 숨기러 온 게 아니라 근무를 마치고 돌아갈 준비를 했던 거야.']};
  const [item,line]=supply[a]||[];if(!item)return null;const flag='exploreTaken_'+a;if(s.flags[flag])return{line:'비어 있는 인수 자리와 떼어 낸 봉인만 남았다.'};s.flags[flag]=true;return{item,line,sound:'paper'};
 }
 export function explorationBeat(s){prepareExploration(s);const f=s.flags;
