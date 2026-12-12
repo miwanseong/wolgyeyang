@@ -1,5 +1,6 @@
 // Only spoken dialogue belongs here. Props, records and interface messages stay silent.
 const lines = [
+  ["서하", "아, 여기 있었네. 관리실에서 쓰던 내 서랍 열쇠야. 서윤이가 또 잊어버리면 여기 보라고 써 놨네…", "shoe-key"],
   ["서하", "미정 씨가 귤 봉지를 돌려주려고 적어 둔 거구나. 이 스티커는 서윤이 붙였어. 이웃들한테 뭐든 나눠 주더니… 여기에도 남아 있었네.", "memory-orange"],
   ["서하", "서윤 이름표야. 마지막 글자만 두 번 꿰맸네. 매듭이 자꾸 풀린다고 나한테 바늘을 넘겼었지. 이번에는 내가 끝까지 묶어 둘게.", "memory-stitch"],
   ["서하", "나한테 주려다 못 준 편지야. 다음 쉬는 날… 아직 그 날이 올 거라고 생각했겠지. 이것까지 증거 봉투에 넣고 싶지는 않아. 내 쪽에 따로 간직하자.", "memory-letter"],
