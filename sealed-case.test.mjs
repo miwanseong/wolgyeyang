@@ -70,6 +70,8 @@ test('physical evidence advances the story without a quiz and leads to a persist
       if(exhibit==='audio'){
         assert(!fieldCaseAction(s,'audio').replay);
         assert(fieldCaseAction(s,'switch').sound);
+        assert(!fieldCaseAction(s,'audio').replay);
+        fieldCaseAction(s,'chair');
         assert(fieldCaseAction(s,'audio').replay);
         assert(!s.flags.fieldCaseRead_audio);
         s.flags.fieldCasePlayed=true;
@@ -82,6 +84,9 @@ test('physical evidence advances the story without a quiz and leads to a persist
   }
   assert.match(caseObjective(s),/집터/);
   assert(fieldCaseAction(s,'oldSite').note);
+  assert.match(caseObjective(s),/당직실/);
+  assert(!fieldCaseAction(s,'threshold','answer').release);
+  assert(fieldCaseAction(s,'chair').note);
   assert.match(caseObjective(s),/문턱/);
   assert(!fieldCaseAction(s,'threshold','answer').release);
   s.bag.push(fieldCaseAction(s,'nameplate').item,fieldCaseAction(s,'whiteThread').item);
@@ -105,8 +110,11 @@ test('the ghost route can close with the house record and R-24 before reading th
  s.bag.push('caseCassette','caseNameplate','caseWhiteThread');
  assert(fieldCaseAction(s,'oldSite').note);
  assert(fieldCaseAction(s,'switch').sound);
+ assert(!fieldCaseAction(s,'audio').replay);
+ fieldCaseAction(s,'chair');
  assert(fieldCaseAction(s,'audio').replay);
  s.flags.fieldCasePlayed=true;
+ assert(fieldCaseAction(s,'chair').note);
  fieldCaseAction(s,'threshold','hang');
  fieldCaseAction(s,'threshold','tie');
  assert(fieldCaseAction(s,'threshold','answer').enterHouse);
@@ -116,4 +124,14 @@ test('the ghost route can close with the house record and R-24 before reading th
  assert.match(caseObjective(s),/복도/);
  assert.equal(caseStage(s.flags),0);
  assert.equal(s.ending,null);
+});
+
+test('a save from a removed archive room moves to the current corridor with story progress intact',()=>{
+ const s=initial();
+ Object.assign(s,{map:caseMap,x:7*32,y:6*32});
+ s.flags.shadowSiteRead=true;
+ const loaded=restore(JSON.stringify(s));
+ assert(canMove(worldFor(loaded),loaded.x,loaded.y));
+ assert(loaded.flags.relocated);
+ assert(loaded.flags.shadowSiteRead);
 });

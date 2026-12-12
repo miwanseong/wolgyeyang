@@ -1,5 +1,5 @@
-import {MEMENTOS} from './mementos.js?v=794972b1f25e';
-import {bodyState,isRecoveryItem,pickupBlocked,recoverLimb,canHoldLight} from './body.js?v=794972b1f25e';
+import {MEMENTOS} from './mementos.js?v=533982effe0b';
+import {bodyState,isRecoveryItem,pickupBlocked,recoverLimb,canHoldLight} from './body.js?v=533982effe0b';
 export const threadCount=s=>s.bag.filter(isRecoveryItem).length;
 export const itemGroup=id=>isRecoveryItem(id)||['lighter','flashlight','spareLight'].includes(id)?'usable':Object.hasOwn(MEMENTOS,id)?'collectible':'quest';
 const heldDuringWrap=s=>canHoldLight(s)&&(s.bag.includes('flashlight')&&!s.flags.lightStowed||s.flags.temporaryLighter||s.flags.temporaryPhone);

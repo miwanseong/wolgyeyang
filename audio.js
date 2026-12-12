@@ -1,6 +1,10 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=794972b1f25e';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=533982effe0b';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
+  shadowRoutine:'shadow-clock-room.ogg',
+  shadowStill:'shadow-still-room.ogg',
+  shadowRain:'shadow-house-rain.ogg',
+  shadowWrong:'shadow-house-wrong.ogg',
   shadowArchive: "case-archive-loop.wav",
   main: "user_creepy_soundscape.mp3",
   lobby: "user_creepy_soundscape.mp3",
@@ -26,6 +30,7 @@ const voiceFiles = Object.fromEntries([
   'intercom-reply','surrender','preserve','denial','washer-startle','r24-intercom','jeongwoo-intro-seoha',...spokenVoiceIds,
 ].map(id=>['voice-'+id,'voice/'+id+'.ogg']));
 export const EFFECTS = {
+  shadowDryTick:"shadow-dry-tick.ogg",shadowLateTick:"shadow-late-tick.ogg",
   laundryRise:"laundry-rise.wav",laundryDrain:"laundry-drain.wav",
   ...voiceFiles,
   caseSwitch: "case-switch.wav", caseReplay: "case-replay.wav", caseSeal: "case-seal.wav",
@@ -132,7 +137,7 @@ export class AudioDirector {
     const old = this.element,
       oldGain = this.currentGain,
       now = this.ctx.currentTime,
-      fade = ["hunt","chase"].includes(cue) ? 0.12 : 1.2;
+      fade = ["hunt","chase"].includes(cue) ? 0.12 : ["shadowStill","shadowWrong"].includes(cue) ? .32 : 1.2;
     const el = new Audio("assets/audio/" + TRACKS[cue] + new URL(import.meta.url).search);
     el.loop = true;
     el.preload = "auto";

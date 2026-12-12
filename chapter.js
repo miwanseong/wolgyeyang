@@ -1,11 +1,11 @@
-import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=794972b1f25e';
-import {prepareExploration,explorationObjective} from './exploration.js?v=794972b1f25e';
-import {learnFamilyBinding} from './haunt-causality.js?v=794972b1f25e';
-import {prepareStoryFlow,storyObjective} from './story-flow.js?v=794972b1f25e';
-import {bodyState,pickupBlocked} from './body.js?v=794972b1f25e';
-import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=794972b1f25e";
-import { MAPS, sight, worldFor } from "./world.js?v=794972b1f25e";
-import { take, note } from "./state.js?v=794972b1f25e";
+import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=533982effe0b';
+import {prepareExploration,explorationObjective} from './exploration.js?v=533982effe0b';
+import {learnFamilyBinding} from './haunt-causality.js?v=533982effe0b';
+import {prepareStoryFlow,storyObjective} from './story-flow.js?v=533982effe0b';
+import {bodyState,pickupBlocked} from './body.js?v=533982effe0b';
+import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=533982effe0b";
+import { MAPS, sight, worldFor } from "./world.js?v=533982effe0b";
+import { take, note } from "./state.js?v=533982effe0b";
 export const RELAY_MAPS=['relayYard','relayEntry','relayArchive','relayPlant','relaySignal','relayDrain'];
 export function migrateStorySave(s){
  if(!s.flags.chapter2&&s.ending==='return'&&!canSeekOriginal(s)){s.ending=null;s.flags.denial=false;if(!s.notes.some(n=>n.id==='104-route-needed'))s.notes.push({id:'104-route-needed',text:'원격 기록을 확인하러 가기 전에104호 점검 사진 원본부터 확보한다. 녹음만 제출하고 진술하는 경로는 열려 있다.'});}

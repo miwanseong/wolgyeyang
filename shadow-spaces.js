@@ -1,17 +1,15 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=794972b1f25e';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=533982effe0b';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
-  [9,17,9,6],[12,5,3,13],
-  [5,4,6,4],[11,6,1,1],[5,10,6,7],[11,13,1,2],
-  [16,4,7,4],[15,6,1,1],[16,10,7,7],[15,13,1,2],
+  [9,17,9,6],[12,10,3,8],
+  [5,10,6,7],[11,13,1,2],
+  [16,10,7,7],[15,13,1,2],
  ]);
  archive.chapter=1;archive.utilityWall=true;
  archive.rooms=[
   {x:9,y:18,w:9,h:5,name:'B1 · 폐쇄 설비 전실'},
-  {x:12,y:5,w:3,h:13,name:'B1 · 점검 통로'},
-  {x:5,y:4,w:6,h:4,name:'B1 · 기록 열람실'},
-  {x:5,y:10,w:6,h:7,name:'B1 · 기록 인계실'},
-  {x:16,y:4,w:7,h:4,name:'B1 · 원본 서고'},
+  {x:12,y:10,w:3,h:8,name:'B1 · 점검 통로'},
+  {x:5,y:10,w:6,h:7,name:'B1 · 야간 당직실'},
   {x:16,y:10,w:7,h:7,name:'B1 · 통신 조작실'},
  ];
  const exhibit=(id,kind,x,y,name,caseAction,caseArt,w,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{
@@ -25,20 +23,21 @@ export function addShadowSpaces(M,map,prop,door){
  exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-nameplate','detail',10.15,17.9,'헝겊에 싸 둔 옛 문패','nameplate',4,15,{solid:false});
  exhibit('case-cassette','detail',18.2,15.4,'달그락거리는 카세트 케이스','cassette',4,14,{solid:false});
+ exhibit('case-watch-chair','chair',7.6,13.2,'당직실의 나무 의자','chair',3,18,{roomHauntProp:'chair',back:9,front:6,reach:62});
+ exhibit('case-watch-clock','detail',7.6,9.55,'당직실 벽시계','clock',5,11,{roomHauntProp:'clock',mount:true,facing:'north',solid:false});
  exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
  exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
  exhibit('case-review','desk',8.15,14.3,'기록 정리 작업대','review',3,30);
- exhibit('case-mijeong','desk',6.5,4.65,'초동 진술 열람대','mijeong',4,22);
+ exhibit('case-mijeong','desk',5.7,11.4,'초동 진술 열람대','mijeong',4,22);
  exhibit('case-log','monitor',17.6,10.7,'조작 기록 출력 단말','log',5,24);
  exhibit('case-dohyun','desk',20.6,10.7,'설비 소견 파일대','dohyun',6,22);
- exhibit('case-movement','cabinet',17.55,4.7,'출입 기록 보관장','movement',7,22);
+ exhibit('case-movement','cabinet',16.8,10.65,'출입 기록 보관장','movement',7,22);
  exhibit('case-audio','player',20.25,14.2,'비상 내선 재생기 R-24','audio',8,25);
  exhibit('case-switch','panel',22.65,12.25,'벽면 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
- exhibit('case-deletion','cabinet',21.05,4.7,'수정 이력 철제 서가','deletion',10,25);
- exhibit('case-shelf','rack',9.4,4.65,'철제 자료 선반',undefined,11,23,{decorativeOnly:true});
+ exhibit('case-deletion','cabinet',21.8,16.05,'수정 이력 철제 서가','deletion',10,25);
  exhibit('case-exit-sign','detail',14.35,22.85,'복도 유도등',undefined,12,16,{solid:false,decorativeOnly:true});
  const house=M[houseMap]=map(houseMap,'문턱 너머 · 물 잠긴 옛집',34,26,'wood',[
-  [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],[8,15,5,4],
+  [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],
  ]);
  house.chapter=1;
  house.rooms=[
@@ -54,7 +53,8 @@ export function addShadowSpaces(M,map,prop,door){
   prop('house-lantern-gate','detail',16.6,5,'대문 등잔',{houseLamp:true,solid:false,decorativeOnly:true}),
   prop('house-crocks','rack',25.8,13.6,'돌담 아래 장독',{houseCrocks:true,w:10,back:13,front:9,decorativeOnly:true}),
   prop('house-crocks-south','rack',19.8,21.6,'깨진 작은 장독',{houseCrocks:true,w:11,back:10,front:8,decorativeOnly:true}),
-  prop('house-silt','detail',10,16.2,'물 자국이 밴 벽',{caseArt:6,w:15,solid:false,reach:46,description:'눈높이까지 누런 흙이 말라붙었다. 벽 위쪽이 손톱으로 긁혀 있다.'})
+  prop('house-basin','detail',20.8,19.15,'마루 밑 돌확',{houseBasin:true,solid:false,reach:57}),
+  prop('house-paper','detail',18.6,8.75,'마루에 붙은 창호지',{housePaper:true,solid:false,reach:58,mount:true,facing:'north'})
  );
  const m=M.oldBoiler=map('oldBoiler','B1 · 퇴역 설비실과 옛 인계 전실',36,29,'concrete',[[5,5,11,11],[14,12,10,4],[22,7,8,13],[24,19,6,6]]);
  m.chapter=1;m.utilityWall=true;m.rooms=[{x:5,y:5,w:11,h:11,name:'퇴역 보일러 · 차단된 설비 구역'},{x:14,y:12,w:10,h:4,name:'옛 통신 인계 전실'},{x:22,y:7,w:8,h:13,name:'후면 점검실'},{x:24,y:19,w:6,h:6,name:'건조 마당 점검계단'}];

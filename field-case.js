@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=794972b1f25e';
+import {phases, records} from './sealed-case-data.js?v=533982effe0b';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -54,6 +54,16 @@ export function fieldCaseAction(s, action, choice) {
   }
   if (s.map !== caseMap) return null;
   const flags = s.flags, stage = caseStage(flags);
+  if(action==='chair'){
+    if(flags.shadowReleased)return {line:'나무 의자는 빈 자리를 향해 있다. 한동안 앉은 사람이 없었던 것처럼 먼지가 고르게 덮여 있다.'};
+    if(!flags.fieldCasePlayed){
+      flags.shadowRoomObserved=true;
+      return {title:'당직실의 나무 의자',line:'의자는 시계 쪽을 향해 있다. 컵 밑에만 마른 물자국이 남아 있다. 시계는 19분을 지나고 있다.'};
+    }
+    flags.shadowRoomChanged=true;
+    return {title:'당직실의 나무 의자',note:'shadow-room-changed',line:'의자가 벽을 마주 보고 있다. 컵 밑의 고리가 바닥까지 이어져 옆으로 번졌다. 시계 초침은 멎었는데, 벽 뒤에서 한 박자씩 계속 들린다.',sound:'shadowLateTick'};
+  }
+  if(action==='clock')return {title:'당직실 벽시계',line:flags.fieldCasePlayed?'초침이 19분에서 멎었다. 유리 안쪽에 물방울이 맺혀 있다.':'초침이 고르게 움직인다. 의자 옆의 머그컵이 비어 있다.',sound:flags.fieldCasePlayed?'shadowLateTick':'shadowDryTick'};
   if(action==='cassette')return has('caseCassette')||flags.fieldCasePlayed?{line:'재생기에 넣으려고 꺼낸 카세트의 케이스다.'}:{item:'caseCassette',note:'field-case-tape-origin',line:'재생기 옆에 R-24 카세트가 놓여 있어. 테이프는 멈춰 있는데… 상자 안에서 누가 세 번 두드렸어.'};
   if(action==='nameplate')return has('caseNameplate')||flags.shadowNameHung?{line:'문패가 놓여 있던 자리에 물자국만 남았다.'}:{item:'caseNameplate',sound:'paper',note:'shadow-nameplate',line:'헝겊 속에 복례의 문패가 들어 있어. 바깥에서 본 그림자가 손을 댔던 자리와 못 구멍이 맞겠다.'};
   if(action==='oldSite'){
@@ -68,6 +78,7 @@ export function fieldCaseAction(s, action, choice) {
       if(flags.shadowHouseEscaped)return {line:'흰 매듭이 열린 빗장을 잡고 있다. 이제 문 안쪽에서 아무 소리도 나지 않는다.'};
       return choice==='answer'?{enterHouse:true}:{line:'흰 매듭 너머로 비 내리던 옛 마당이 잠깐 비쳤다.',choices:[['문턱 너머 남은 잔상을 본다','answer']]};
     }
+    if(flags.shadowRoomObserved&&!flags.shadowRoomChanged&&flags.fieldCasePlayed)return {line:'문턱에서 들리던 소리가 옆방으로 옮겨 갔다. 들어올 때 봤던 의자 쪽이다.'};
     if(!flags.shadowSiteRead||!flags.fieldCasePlayed)return {line:'돌 밑에서 세 번 두드리는 소리가 난다. 누구를 기다리는 걸까. 집터 기록과 R-24 내선부터 들어 보자.'};
     if(!flags.shadowNameHung){
       if(!has('caseNameplate'))return {line:'문 위에 낡은 못 하나만 남아 있다. 사진 옆에 접힌 헝겊이 있었지. 거기부터 살펴보자.'};
@@ -99,6 +110,7 @@ export function fieldCaseAction(s, action, choice) {
   if (index !== -1) {
     if (action!=='audio'&&index > stage) return {line:'자료가 봉인돼 있다. 앞선 기록에서 이어지는 번호를 먼저 확인하자.'};
     if (action === 'audio' && !flags.fieldCaseRead_audio && !flags.fieldCasePlayed) {
+      if (!flags.shadowRoomObserved)return {line:'재생 버튼 위에 손을 얹자, 옆 당직실에서 초침 소리가 들렸다. 아직 테이프가 돌아가기 전이다.'};
       if (!has('caseCassette')) return {line:'테이프가 들어갈 자리가 비었다. 재생기 옆 케이스를 확인하자.'};
       if (!flags.fieldCaseLine) return {line:'재생기가 켜지지 않는다. 도현의 장치 소견과 벽의 회선 선택반을 확인하자.'};
       return {replay:true};
@@ -122,6 +134,8 @@ export function caseObjective(s) {
   if(s.flags.shadowReleased)return '폐쇄 설비 전실 · 그림자가 열어 둔 문으로 복도에 돌아간다';
   if(!s.flags.shadowSiteRead)return '폐쇄 설비 전실 · 아파트 공사 전 집터 기록을 살핀다';
   if(!s.flags.fieldCaseLine)return '통신 조작실 · 내선 보존 회선을 켠다';
+  if(!s.flags.shadowRoomObserved&&!s.flags.fieldCasePlayed)return '야간 당직실 · 옆방에서 나는 소리의 출처를 확인한다';
   if(!s.flags.fieldCasePlayed)return s.bag.includes('caseCassette')?'통신 조작실 · R-24 카세트를 재생한다':'통신 조작실 · 재생기 옆 카세트 케이스를 살핀다';
+  if(s.flags.shadowRoomObserved&&!s.flags.shadowRoomChanged)return '야간 당직실 · 초침 소리가 나던 곳으로 돌아간다';
   return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';
 }
