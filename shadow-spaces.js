@@ -1,4 +1,4 @@
-import {caseMap,caseReturn} from './field-case.js?v=09dcadc0973d';
+import {caseMap,caseEntry,caseReturn} from './field-case.js?v=0b81372e102e';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -17,7 +17,7 @@ export function addShadowSpaces(M,map,prop,door){
  const exhibit=(id,kind,x,y,name,caseAction,caseArt,w,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{
   caseAction,caseArt,w,back:14,front:6,solid:true,reach:54,caseFacing:'north',...extra,
  }));
- archive.objects.push(door('case-return',13,23,'후면 관리 복도로','serviceHall',caseReturn,{stopPursuit:true,doorType:'service'}));
+ archive.objects.push(door('case-return',13,23,'퇴역 설비실로','oldBoiler',caseReturn,{stopPursuit:true,doorType:'service'}));
  exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-file','desk',10.55,18.5,'봉인 작업대','file',0,23);
  exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
@@ -39,24 +39,29 @@ export function addShadowSpaces(M,map,prop,door){
  for(let y=7;y<=19;y++)m.grid[y][22]=2;m.grid[14][22]=1;
  put('shadow-inner-door','door',22.5,14.5,'옛 인계 전실 문',{internalDoor:true,cells:[[22,14]],facing:'east',doorType:'service',w:13,h:20});
  m.objects.push(door('shadow-court-back',27,25,'점검계단 · 건조 마당으로','rearCourt',[18,7],{kind:'stairs',label:'건조 마당 ↑'}));
- M.rearCourt.objects.push(door('court-shadow-stair',18,4.5,'옛 설비실 점검계단','oldBoiler',[27,23],{exploreGate:'serviceKey',kind:'stairs',label:'옛 설비실 ↓',lockedLine:'건조 마당에서 내려가는 별도 점검계단. 관리인 공용 열쇠로 여는 문이다.'}));
+ M.rearCourt.objects.push(door('court-shadow-stair',18,4.5,'옛 설비실 점검계단','oldBoiler',[27,23],{exploreGate:'serviceKey',kind:'stairs',stopPursuit:true,label:'옛 설비실 ↓',lockedLine:'건조 마당에서 내려가는 별도 점검계단. 관리인 공용 열쇠로 여는 문이다.'}));
  // The condemned asbestos room remains sealed; the dry service entrance leads
  // only to the decommissioned equipment and handover vestibule on this side.
+ M.serviceHall.objects.push(prop('case-route-slip','detail',9.3,7.25,'벽에 남은 야간 인계 쪽지',{
+  caseAction:'foreshadow',caseArt:2,caseFacing:'north',mount:true,facing:'north',w:19,solid:false,reach:62,
+ }));
  M.serviceHall.objects.push(prop('case-handover','cabinet',10,11.6,'관리 기록 인계함',{
   caseAction:'handover',caseArt:1,caseFacing:'north',visibleWhen:'fieldCaseClosed',w:16,h:12,solid:false,reach:54,
  }));
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
  Object.assign(wall,{name:'막힌 옛 출입구',shadowEntry:true,reach:105});delete wall.exploreSealed;
- wall.description='봉쇄된 옛 출입구. 철거 구역 철판 안쪽을 벽돌로 메웠다. 우측 작은 점검도에는 건조 마당의 별도 설비 점검계단이 표시돼 있다.';
+ wall.description='철거 구역 철판 안쪽을 벽돌로 메운 출입구. 오른쪽 점검도에 공동 세탁실 뒤 건조 마당의 점검계단이 표시돼 있다.';
+ m.objects.push(door('shadow-archive-access',5.5,14.5,'별도 설비 전실 문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true,exploreGate:'caseArchiveKey',lockedLine:'작은 표찰에 설비 전실이라고 적혀 있다. 옛 인계 전실 벽의 열쇠판을 살펴보자.'}));
  put('shadow-old-opening','detail',5.5,12,'벽돌로 막힌 옛 출입구 반대편',{details:6,mount:true,facing:'east',solid:false,description:'복도에서 보았던 문틀의 반대편. 화재 뒤 메운 벽돌의 이음새가 남았다. 이 벽을 뚫고 복도로 돌아갈 수는 없다.'});
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{regional:6,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
  put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{regional:6,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
+ put('shadow-carbon-envelope','detail',9,9,'미정의 옛 통신 인계 봉투',{caseAction:'carbon',caseArt:4,w:13,h:8,solid:false});
  put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});
  put('shadow-circuit','panel',14,10,'열쇠 인계함 저전압 분리 스위치',{technical:7,w:12,back:17,front:8});
  put('shadow-latch','panel',13.5,14,'인계함 수동 걸쇠 손잡이',{technical:7,w:10,back:15,front:7});
- put('shadow-carbon-cabinet','cabinet',10,14,'옛 열쇠 인계함',{roomCabinet:'keys',facing:'north',w:18,back:20,front:8,description:'봉인 전 마지막 점검표. 지하 설비 전실 격리문은 바깥쪽 조작반에서만 복귀할 수 있었다. 현관 셔터와는 별도 회로라고 붉은 줄이 그어져 있다.'});
+ put('shadow-carbon-cabinet','cabinet',10,14,'옛 열쇠 인계함',{caseAction:'archiveKey',roomCabinet:'keys',facing:'north',w:18,back:20,front:8,description:'봉인 전 마지막 점검표. 지하 설비 전실 격리문은 바깥쪽 조작반에서만 복귀할 수 있었다. 현관 셔터와는 별도 회로라고 붉은 줄이 그어져 있다.'});
  put('shadow-workbench','desk',26,8,'철거 설비 점검 작업대',{standardDesk:true,w:28,back:20,front:10,description:'분리한 접점과 피복을 벗긴 통신선을 작은 트레이에 나눠 두었다. 보일러 부품과 서류는 섞여 있지 않다.'});
- put('shadow-toolcart','rack',28.5,12,'봉인함 B',{shadowAction:'proof',exploreArt:2,w:17,back:20,front:8,description:'투명 확인창이 달린 소형 비품 봉인함. 안은 비어 있다.'});
+ put('shadow-toolcart','rack',28.5,12,'봉인함 B',{caseAction:'cassette',exploreArt:2,w:17,back:20,front:8,description:'투명 확인창이 달린 소형 비품 봉인함. 황동 걸쇠 아래에 「R-24」라고 쓴 봉인 띠가 붙어 있다.'});
  put('shadow-folded-cloth','detail',25,17,'기름 묻은 정비 천',{laundryTile:5,solid:false,decorativeOnly:true,floorCloth:true});
  put('shadow-hide','desk',26,17,'점검 책상 아래',{standardDesk:true,hide:true,hideKind:'desk',w:24,back:20,front:10,description:'가림판 아래로 몸을 낮출 수 있다.'});
  put('shadow-stair-plan','detail',29.5,21,'설비실 피난·점검도',{facilityFrame:6,mount:true,facing:'west',solid:false,description:'계단 → 후면 점검실 → 옛 인계 전실. 복도 쪽 출입구는 화재 뒤 폐쇄. 돌아갈 때도 건조 마당 점검계단을 이용할 것.'});

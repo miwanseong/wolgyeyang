@@ -1,13 +1,14 @@
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=09dcadc0973d';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=09dcadc0973d';
-import {SHADOW_ITEMS} from './shadow-route.js?v=09dcadc0973d';
-import {MEMENTOS} from './mementos.js?v=09dcadc0973d';
-import {canPreserve} from './chapter1-route.js?v=09dcadc0973d';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=09dcadc0973d';
-import {validInvestigation} from './investigation.js?v=09dcadc0973d';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=09dcadc0973d';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=09dcadc0973d";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=09dcadc0973d";
+import {CASE_ITEMS} from './field-case.js?v=0b81372e102e';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=0b81372e102e';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=0b81372e102e';
+import {SHADOW_ITEMS} from './shadow-route.js?v=0b81372e102e';
+import {MEMENTOS} from './mementos.js?v=0b81372e102e';
+import {canPreserve} from './chapter1-route.js?v=0b81372e102e';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=0b81372e102e';
+import {validInvestigation} from './investigation.js?v=0b81372e102e';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=0b81372e102e';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=0b81372e102e";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=0b81372e102e";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -32,6 +33,7 @@ export const initial = (previousLockerDate) => ({
 });
 export const ITEMS = {
  ...SHADOW_ITEMS,
+ ...CASE_ITEMS,
  boltSketch:'미정의 빗장 위치 스케치',
  spareLight:'방수 포장의 예비 작업등',
  laundryKey:'공동 세탁실 열쇠',rearKey:'후면 현관 열쇠',partsKey:'밀봉 부품실 열쇠',deckCoupler:'원본 데크용 회선 어댑터',courtSlip:'서윤의 세탁 인수표',knotThreadService:'매듭실 · 반환 비품함',
@@ -129,6 +131,11 @@ export function restore(raw) {
     }
     if(!best)throw Error("저장 위치 복원 실패");
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
+  }
+  if(s.flags['recovered_basement-crates-b'])s.flags['recovered_basement-crates-a']=true;
+  if(s.flags.fieldCaseClosed){
+    const item=s.flags.fieldCaseDelivered?'caseReceipt':'casePacket';
+    if(!s.bag.includes(item))s.bag.push(item);
   }
   const clueUpdates={'home-desk':seoyunLockerNote,bed:seoyunBedNote,bedside:seoyunBedsideNote,desk:lockerMemo,calendar:calendarClue(s)};
   if(s.bag.includes('notice'))clueUpdates.notice=seoyunLetterNote;

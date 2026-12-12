@@ -2,22 +2,23 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {initial, restore} from './state.js';
 import {canMove, findPath, nearestObject, worldFor} from './world.js';
-import {caseEntry, caseMap, caseObjective, caseStage, fieldCaseAction, followsDoor, nearShadowDoor} from './field-case.js';
+import {caseEntry, caseMap, caseObjective, caseStage, fieldCaseAction, canFollowShadow, nearShadowDoor} from './field-case.js';
 import {phases} from './sealed-case-data.js';
 
-test('the shadow can be followed by walking toward it and walking away preserves the main route', () => {
+test('the shadow points to the laundry and the stairs lead to the archive through the boiler room', () => {
   const s=initial();
   s.map='serviceHall';
-  const door=worldFor(s).objects.find(o=>o.shadowEntry);
-  Object.assign(s,{x:door.x+40,y:door.y});
-  assert(nearShadowDoor(s,door,190));
-  assert(!followsDoor(s,door,-1,0));
+  const blocked=worldFor(s).objects.find(o=>o.shadowEntry);
+  Object.assign(s,{x:blocked.x+40,y:blocked.y});
+  assert(nearShadowDoor(s,blocked,190));
+  assert(!blocked.to);
+  assert(!canFollowShadow(s,blocked));
   s.flags.shadowTrailSeen=true;
-  assert(!followsDoor(s,door,0,0));
-  assert(!followsDoor(s,door,1,0));
-  assert(followsDoor(s,door,-1,0));
-  s.flags.fieldCaseDelivered=true;
-  assert(!followsDoor(s,door,-1,0));
+  assert(canFollowShadow(s,blocked));
+  assert.equal(worldFor({...s,map:'rearCourt'}).objects.find(o=>o.id==='court-shadow-stair').to,'oldBoiler');
+  const entrance=worldFor({...s,map:'oldBoiler'}).objects.find(o=>o.id==='shadow-archive-access');
+  assert.equal(entrance.to,caseMap);
+  assert.equal(entrance.exploreGate,'caseArchiveKey');
 });
 
 test('all archive exhibits and the return passage are reachable from the route entrance', () => {
@@ -35,7 +36,7 @@ test('all archive exhibits and the return passage are reachable from the route e
     }
     assert(reachable,o.id);
   }
-  const exit=map.objects.find(o=>o.to==='serviceHall');
+  const exit=map.objects.find(o=>o.to==='oldBoiler');
   const main=worldFor({...s,map:exit.to});
   assert(canMove(main,...exit.spawn.map(v=>v*32)));
 });
@@ -58,6 +59,10 @@ test('archive controls can be used from their working side and legacy coordinate
 test('the three deductions require their exhibits and advance to a persisted case ending', () => {
   let s=initial();
   assert.equal(fieldCaseAction(s,'report'),null);
+  s.map='oldBoiler';
+  assert(!fieldCaseAction(s,'cassette').item);
+  s.bag.push(fieldCaseAction(s,'archiveKey').item);
+  s.bag.push(fieldCaseAction(s,'cassette').item);
   s.map=caseMap;
   assert.match(fieldCaseAction(s,'review').line,/아직 읽지/);
   assert.match(fieldCaseAction(s,'deletion').line,/봉인/);
@@ -86,9 +91,16 @@ test('the three deductions require their exhibits and advance to a persisted cas
   assert(!fieldCaseAction(s,'file').closed);
   assert(!fieldCaseAction(s,'file','seal').closed);
   assert(fieldCaseAction(s,'dispatch').note);
-  assert(fieldCaseAction(s,'file','seal').closed);
+  const sealed=fieldCaseAction(s,'file','seal');
+  assert(sealed.closed);
+  assert.equal(sealed.item,'casePacket');
+  s.bag=s.bag.filter(id=>id!==sealed.remove);
+  s.bag.push(sealed.item);
   s.map='serviceHall';
-  assert(fieldCaseAction(s,'handover').completed);
+  const handover=fieldCaseAction(s,'handover');
+  assert(handover.completed);
+  assert.equal(handover.item,'caseReceipt');
+  assert.equal(handover.remove,'casePacket');
   assert(restore(JSON.stringify(s)).flags.fieldCaseDelivered);
   assert(restore(JSON.stringify(s)).flags.fieldCaseClosed);
   assert.equal(s.ending,null);
