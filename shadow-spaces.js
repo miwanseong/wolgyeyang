@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn} from './field-case.js?v=509da92f933d';
+import {caseMap,caseEntry,caseReturn} from './field-case.js?v=028200af4895';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -18,6 +18,9 @@ export function addShadowSpaces(M,map,prop,door){
   caseAction,caseArt,w,back:14,front:6,solid:true,reach:54,caseFacing:'north',...extra,
  }));
  archive.objects.push(door('case-return',13,23,'퇴역 설비실로','oldBoiler',caseReturn,{stopPursuit:true,doorType:'service'}));
+ exhibit('case-old-site','desk',11.4,19.7,'옛 집터의 사진과 서윤의 메모','oldSite',4,19);
+ exhibit('case-white-thread','cabinet',16.8,21.4,'옛 문턱 보수함','whiteThread',1,15);
+ archive.objects.push(prop('case-threshold','detail',18.15,19.8,'세 번 두드리는 옛 문턱',{caseAction:'threshold',ritualArt:true,solid:false,reach:65,mount:true,facing:'west',caseFacing:'west'}));
  exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-file','desk',10.55,18.5,'봉인 작업대','file',0,23);
  exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
@@ -50,11 +53,12 @@ export function addShadowSpaces(M,map,prop,door){
  }));
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
  Object.assign(wall,{name:'막힌 옛 출입구',shadowEntry:true,reach:105});delete wall.exploreSealed;
- wall.description='철거 구역 철판 안쪽을 벽돌로 메운 출입구. 오른쪽 점검도에 공동 세탁실 뒤 건조 마당의 점검계단이 표시돼 있다.';
- m.objects.push(door('shadow-archive-access',5.5,14.5,'별도 설비 전실 문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true,exploreGate:'caseArchiveKey',lockedLine:'작은 표찰에 설비 전실이라고 적혀 있다. 옛 인계 전실 벽의 열쇠판을 살펴보자.'}));
- put('shadow-old-opening','detail',5.5,12,'벽돌로 막힌 옛 출입구 반대편',{details:6,mount:true,facing:'east',solid:false,description:'복도에서 보았던 문틀의 반대편. 화재 뒤 메운 벽돌의 이음새가 남았다. 이 벽을 뚫고 복도로 돌아갈 수는 없다.'});
+ wall.description='철거 때 복도 쪽 문만 벽돌로 메웠다. 맞은편 점검문은 공동 세탁실 뒤 건조 마당 점검계단으로 내려가면 닿는다. 유난히 닳은 문턱돌은 아파트를 짓기 전 옛집에서 옮겨 왔다.';
+ m.objects.push(door('shadow-archive-access',5.5,12,'옛 출입구 안쪽 점검문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true,exploreGate:'caseArchiveKey',lockedLine:'작은 표찰에 설비 전실이라고 적혀 있다. 옛 인계 전실 벽의 열쇠판을 살펴보자.'}));
+
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{smallBoiler:true,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
  put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{smallPump:true,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
+ put('shadow-nameplate','detail',7.2,9.9,'헝겊에 싸 둔 옛 문패',{caseAction:'nameplate',caseArt:4,w:14,h:8,solid:false});
  put('shadow-carbon-envelope','detail',9,9,'미정의 옛 통신 인계 봉투',{caseAction:'carbon',caseArt:4,w:13,h:8,solid:false});
  put('shadow-linen-kit','cabinet',8.6,13.1,'왼쪽 설비실의 천 보수함',{roomCabinet:'storage',w:15,back:14,front:8,recoveryItem:'knotThreadCase',description:'배관 손잡이를 감던 낡은 천 뭉치. 안쪽 주머니에 매듭실 한 타래가 말려 있다.'});
  put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});

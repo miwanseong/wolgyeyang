@@ -81,9 +81,20 @@ test('physical evidence advances the story without a quiz and leads to a persist
     assert.equal(caseStage(s.flags),index+1);
     s=restore(JSON.stringify(s));
   }
-  assert.match(caseObjective(s),/인수표/);
-  assert(!fieldCaseAction(s,'file').closed);
+  assert.match(caseObjective(s),/집터/);
+  assert(fieldCaseAction(s,'oldSite').note);
+  assert.match(caseObjective(s),/문턱/);
   assert(!fieldCaseAction(s,'file','seal').closed);
+  assert(!fieldCaseAction(s,'threshold','answer').release);
+  s.bag.push('caseNameplate',fieldCaseAction(s,'whiteThread').item);
+  assert(!fieldCaseAction(s,'threshold','answer').release);
+  fieldCaseAction(s,'threshold','hang');
+  assert(!fieldCaseAction(s,'threshold','answer').release);
+  fieldCaseAction(s,'threshold','tie');
+  assert(fieldCaseAction(s,'threshold','answer').release);
+  s.flags.shadowReleased=true; // Set by the completed in-game sequence.
+  assert.match(caseObjective(s),/봉투/);
+  assert(!fieldCaseAction(s,'file').closed);
   assert(fieldCaseAction(s,'dispatch').note);
   const sealed=fieldCaseAction(s,'file','seal');
   assert(sealed.closed);
@@ -98,4 +109,22 @@ test('physical evidence advances the story without a quiz and leads to a persist
   assert(restore(JSON.stringify(s)).flags.fieldCaseDelivered);
   assert(restore(JSON.stringify(s)).flags.fieldCaseClosed);
   assert.equal(s.ending,null);
+});
+
+test('the ghost route can close with the house record and R-24 before reading the incident dossier',()=>{
+ const s=initial();
+ s.map=caseMap;
+ s.bag.push('caseCassette','caseNameplate','caseWhiteThread');
+ assert(fieldCaseAction(s,'oldSite').note);
+ assert(fieldCaseAction(s,'switch').sound);
+ assert(fieldCaseAction(s,'audio').replay);
+ s.flags.fieldCasePlayed=true;
+ fieldCaseAction(s,'threshold','hang');
+ fieldCaseAction(s,'threshold','tie');
+ assert(fieldCaseAction(s,'threshold','answer').release);
+ assert(!fieldCaseAction(s,'file','seal').closed);
+ s.flags.shadowReleased=true;
+ assert(fieldCaseAction(s,'file','seal').closed);
+ assert.equal(caseStage(s.flags),0);
+ assert.equal(s.ending,null);
 });
