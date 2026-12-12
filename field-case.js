@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=0b81372e102e';
+import {phases, records} from './sealed-case-data.js?v=057f0b7be954';
 
 export const caseMap = 'shadowArchive';
 export const caseEntry = [13, 21];

@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn} from './field-case.js?v=0b81372e102e';
+import {caseMap,caseEntry,caseReturn} from './field-case.js?v=057f0b7be954';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -56,6 +56,7 @@ export function addShadowSpaces(M,map,prop,door){
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{regional:6,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
  put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{regional:6,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
  put('shadow-carbon-envelope','detail',9,9,'미정의 옛 통신 인계 봉투',{caseAction:'carbon',caseArt:4,w:13,h:8,solid:false});
+ put('shadow-linen-kit','cabinet',8.6,13.1,'왼쪽 설비실의 천 보수함',{roomCabinet:'storage',w:15,back:14,front:8,recoveryItem:'knotThreadCase',description:'배관 손잡이를 감던 낡은 천 뭉치. 안쪽 주머니에 매듭실 한 타래가 말려 있다.'});
  put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});
  put('shadow-circuit','panel',14,10,'열쇠 인계함 저전압 분리 스위치',{technical:7,w:12,back:17,front:8});
  put('shadow-latch','panel',13.5,14,'인계함 수동 걸쇠 손잡이',{technical:7,w:10,back:15,front:7});

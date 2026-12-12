@@ -1,14 +1,14 @@
-import {CASE_ITEMS} from './field-case.js?v=0b81372e102e';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=0b81372e102e';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=0b81372e102e';
-import {SHADOW_ITEMS} from './shadow-route.js?v=0b81372e102e';
-import {MEMENTOS} from './mementos.js?v=0b81372e102e';
-import {canPreserve} from './chapter1-route.js?v=0b81372e102e';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=0b81372e102e';
-import {validInvestigation} from './investigation.js?v=0b81372e102e';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=0b81372e102e';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=0b81372e102e";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=0b81372e102e";
+import {CASE_ITEMS} from './field-case.js?v=057f0b7be954';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=057f0b7be954';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=057f0b7be954';
+import {SHADOW_ITEMS} from './shadow-route.js?v=057f0b7be954';
+import {MEMENTOS} from './mementos.js?v=057f0b7be954';
+import {canPreserve} from './chapter1-route.js?v=057f0b7be954';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=057f0b7be954';
+import {validInvestigation} from './investigation.js?v=057f0b7be954';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=057f0b7be954';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=057f0b7be954";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=057f0b7be954";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -45,6 +45,7 @@ export const ITEMS = {
   serviceKey:'관리인 공용 마스터키',unit104Key:'104호 출입 열쇠',archiveKey:'서윤의 봉투 보관함 열쇠',lighter:'라이터',rosterScrap:'찢어진 근무표 조각',inspectionPhotos:'104호 점검 사진 원본과 촬영 일지',
   knotThread:"매듭실",
   knotThreadSecond:"매듭실 · 남은 한 타래",
+  knotThreadCase:'매듭실 · 퇴역 설비실 보수함',
   knotThreadPacked:"매듭실 · 이삿짐 속 실타래",
   knotThreadStored:"매듭실 · 보관 상자의 실타래",
   auditMemo: "숨김 전 수신 목록 탄소 사본",
