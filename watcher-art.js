@@ -12,6 +12,7 @@ const RUN_HEIGHTS=[84,78,84,81];
 export function watcherFrame(enemy,player,reduced=false){
  const towardsLeft=player?.x<enemy.x;
  const cycle=(enemy.phaseTime||0)%9;
+ if(enemy.intro||enemy.signal==='away')return {index:0,flip:false,height:83};
  if(enemy.punish){
   const direction=enemy.walking?enemy.facing:Math.atan2((player?.y??enemy.y)-enemy.y,(player?.x??enemy.x)-enemy.x);
   const side=Math.abs(Math.cos(direction))>.58;

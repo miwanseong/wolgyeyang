@@ -7,14 +7,19 @@ export function canUnseal104(s){return s.bag.includes('unit104Key');}
 export function redLightUpdate(enemy,map,s,dt,clear){
  enemy.arena??=watcherArena(map,s);if(!inWatcherArena(enemy.arena,map,s)){enemy.active=false;enemy.mode='gone';enemy.punish=0;return 'escaped';}
  enemy.hollowTime-=dt;if(enemy.hollowTime<=0){enemy.active=false;enemy.mode='gone';return 'escaped';}
- enemy.grace=Math.max(0,enemy.grace-dt);enemy.phaseTime=(enemy.phaseTime||0)+dt;
+ enemy.grace=Math.max(0,enemy.grace-dt);if(!enemy.punish)enemy.phaseTime=(enemy.phaseTime||0)+dt;
  const cycle=enemy.phaseTime%9,old=enemy.signal;
  enemy.signal=cycle<5?'away':cycle<6?'turn':'watch';enemy.motion=enemy.signal;
  if(enemy.signal!==old)enemy.signalEvent=enemy.signal;
  const moving=enemy.lastPlayer&&Math.hypot(s.x-enemy.lastPlayer.x,s.y-enemy.lastPlayer.y)>.12;
  enemy.lastPlayer={x:s.x,y:s.y};
- if(enemy.signal==='watch'&&cycle>6.35&&moving&&!s.hidden&&!enemy.grace&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<340&&clear(map,enemy,s))enemy.punish=3;
- enemy.punish=Math.max(0,(enemy.punish||0)-dt);
+ if(!enemy.punish&&enemy.signal==='watch'&&cycle>6.35&&moving&&!s.hidden&&!enemy.grace&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<340&&clear(map,enemy,s))enemy.punish=3;
+ if(enemy.punish){
+  enemy.punish=Math.max(0,enemy.punish-dt);
+  if(!enemy.punish&&!enemy.doorWait){
+   enemy.phaseTime+=9-cycle;enemy.signal='away';enemy.motion='away';
+  }
+ }
  enemy.mode=enemy.punish?'chase':'search';
  if((enemy.punish||enemy.doorWait)&&!s.hidden){enemy.target={x:s.x,y:s.y};if(enemy.pressureDoor?.(map,s,dt)){enemy.punish=Math.max(enemy.punish,1);return null;}}
  if(enemy.punish&&!s.hidden)enemy.navigate(enemy.arena.grid?{...map,grid:enemy.arena.grid}:map,s,dt,s.body?.legs===2?48:s.body?.leg?94:145);

@@ -1,13 +1,13 @@
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=5f82faf1e8c2';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,lockerMemo,calendarClue} from './locker-date.js?v=5f82faf1e8c2';
-import {SHADOW_ITEMS} from './shadow-route.js?v=5f82faf1e8c2';
-import {MEMENTOS} from './mementos.js?v=5f82faf1e8c2';
-import {canPreserve} from './chapter1-route.js?v=5f82faf1e8c2';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=5f82faf1e8c2';
-import {validInvestigation} from './investigation.js?v=5f82faf1e8c2';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=5f82faf1e8c2';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=5f82faf1e8c2";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=5f82faf1e8c2";
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=7175b0ff56d9';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,lockerMemo,calendarClue} from './locker-date.js?v=7175b0ff56d9';
+import {SHADOW_ITEMS} from './shadow-route.js?v=7175b0ff56d9';
+import {MEMENTOS} from './mementos.js?v=7175b0ff56d9';
+import {canPreserve} from './chapter1-route.js?v=7175b0ff56d9';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=7175b0ff56d9';
+import {validInvestigation} from './investigation.js?v=7175b0ff56d9';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=7175b0ff56d9';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=7175b0ff56d9";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=7175b0ff56d9";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
