@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#111110" />
     <title>잔류 — 마지막 입주자</title>
-    <link rel="stylesheet" href="style.css?v=e920ecba332d" />
+    <link rel="stylesheet" href="style.css?v=e7c7bf700f68" />
   </head>
   <body class="at-title">
     <div class="grain"></div>
@@ -38,7 +38,7 @@
       <section id="play-screen" hidden>
         <div class="game-top">
           <div>
-            <p class="eyebrow">철거까지 06:00 / 현재 23:41</p>
+            <p class="eyebrow" id="night-clock">현재 23:41 · 철거 06:00 · 남은 시간 35:00</p>
             <h2 id="room-name">중앙 복도</h2>
           </div>
           <p id="objective">관리실에서 보관함을 찾으세요.</p>
@@ -55,6 +55,7 @@
             aria-label="월계아파트 탐색 지도"
           ></canvas>
           <div class="vignette"></div>
+          <img id="screen-hand" class="screen-hand" src="assets/screen-hand.png?v=e7c7bf700f68" alt="" aria-hidden="true" hidden>
           <div id="room-reveal" class="room-reveal" aria-live="polite"></div>
           <div id="interaction" class="interaction" hidden>
             <kbd>E</kbd><span></span>
@@ -67,12 +68,12 @@
             </div>
             <span id="thread-count">매듭실 0 · T</span><progress id="thread-progress" max="1" value="0" aria-label="매듭실 감기" hidden></progress><span id="flash-state">LIGHT / ON</span>
           </div>
-          <aside id="phone-hint" class="phone-hint"><kbd>Tab</kbd> 휴대폰 열기<br>저장 · 소지품 · 목표와 단서<button id="phone-hint-dismiss">알겠습니다</button></aside>
+          <aside id="phone-hint" class="phone-hint">휴대폰에서 저장 · 소지품 · 단서를 확인하세요.<button id="phone-hint-dismiss">알겠습니다</button></aside>
           <div id="area-name" class="area-name" role="status"></div>
           <div class="stage-label">WOLGYE APARTMENT <span>01F</span></div>
         </div>
         <footer class="game-footer">
-          <p>
+          <p id="status-line" hidden>
             <span class="status-dot"></span
             ><span id="status">누군가 당신을 기억합니다.</span>
           </p>
@@ -82,7 +83,7 @@
             ><span>전원 <kbd>F</kbd> · 들기·내리기 <kbd>R</kbd></span
             ><span>조사 <kbd>E</kbd></span
             ><span>휴대폰 <kbd>Tab</kbd></span
-            ><button id="sound">소리 켜기</button>
+            ><label class="volume-control" for="sound">음량 <input id="sound" type="range" min="0" max="100" value="50"><output id="sound-value" for="sound">50%</output></label>
           </div>
         </footer>
         <div class="touch-controls">
@@ -102,15 +103,14 @@
     </main>
     <section id="roster-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="roster-title" hidden><article class="roster-paper"><small>월계아파트 · 관리실 보관본</small><h2 id="roster-title">2023년 11월 4일 야간 근무·인계표</h2><table><thead><tr><th>시각</th><th>담당</th><th>업무</th></tr></thead><tbody id="roster-rows"></tbody></table><p id="roster-fragment"></p><div class="torn-corner" aria-hidden="true"></div></article><button id="roster-take" hidden>복원한 근무표 원본을 챙긴다</button><button id="roster-close">근무표를 내려놓는다</button></section>
     <section id="mirror-modal" class="modal encounter-modal" role="dialog" aria-modal="true" aria-labelledby="mirror-title" hidden><div class="encounter-card"><h2 id="mirror-title">화장대의 거울</h2><canvas id="mirror-view" width="900" height="900" aria-label="거울에 비친 서하의 얼굴"></canvas><p>내 뒤에는 아무도 없었다.</p><button id="mirror-close" disabled>거울에서 눈을 뗀다</button></div></section>
-    <aside id="controls-intro" class="controls-intro" aria-labelledby="controls-intro-title" hidden>
-      <strong id="controls-intro-title">조작 안내</strong>
-      <div class="controls-keys">
-        <span><kbd>WASD</kbd> 이동</span><span><kbd>Shift</kbd> 달리기</span><span><kbd>E</kbd> 조사</span>
-        <span><kbd>F</kbd> 손전등 전원</span><span><kbd>R</kbd> 들기·내려놓기</span><span><kbd>Tab</kbd> 휴대폰</span>
-      </div>
-      <p class="controls-touch">방향 버튼으로 이동하고, 조사 버튼으로 물건을 살펴보세요.</p>
-      <button id="controls-intro-dismiss" type="button">알겠습니다</button>
-    </aside>
+    <section class="modal encounter-modal" id="demolition-timeout" role="dialog" aria-modal="true" aria-labelledby="demolition-title" hidden>
+      <article class="encounter-card">
+        <h2 id="demolition-title">06:00 · 철거 시작</h2>
+        <p>작업 사이렌이 울리고 현관이 통제됐다. 서하는 원본을 가지고 나오지 못했다.</p>
+        <button id="demolition-retry" type="button">처음부터 다시 시작</button>
+        <button id="demolition-title-return" type="button">타이틀로 돌아가기</button>
+      </article>
+    </section>
     <div id="dialog" class="modal" hidden>
       <section
         class="dialog-box"
@@ -124,7 +124,7 @@
         <div class="dialog-content">
           <img
             id="portrait"
-            src="assets/seoha.png?v=e920ecba332d"
+            src="assets/seoha.png?v=e7c7bf700f68"
             alt="붉은 눈과 섬세한 속눈썹을 가진 주인공 서하의 초상"
             hidden
           />
@@ -143,7 +143,7 @@
         휴대폰 내려놓기 <kbd>Esc</kbd>
       </button>
       <div class="hand">
-        <img class="hand-back" src="assets/hand.png?v=e920ecba332d" alt="" />
+        <img class="hand-back" src="assets/hand.png?v=e7c7bf700f68" alt="" />
         <div class="phone">
           <div class="island"></div>
           <div class="phone-status"><span>23:41</span><span>••• ▰</span></div>
@@ -270,6 +270,6 @@
     <div id="sanity-loss" role="alert" hidden></div>
     <section id="reasoning-panel" role="dialog" aria-modal="true" aria-labelledby="reasoning-title" hidden></section>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="app.js?v=e920ecba332d"></script>
+    <script type="module" src="app.js?v=e7c7bf700f68"></script>
   </body>
 </html>

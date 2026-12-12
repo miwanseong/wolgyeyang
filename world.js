@@ -1,11 +1,12 @@
-import {placeBathroomFixtures} from './fixture-rendering.js?v=e920ecba332d';
-import {addShadowSpaces} from './shadow-spaces.js?v=e920ecba332d';
-import {addExploration} from './exploration.js?v=e920ecba332d';
-import {addStorySpaces} from './story-spaces.js?v=e920ecba332d';
-import {MEMENTOS} from './mementos.js?v=e920ecba332d';
-import {applyArchitecture} from './architecture.js?v=e920ecba332d';
-import { STORY } from "./story.js?v=e920ecba332d";
-import { addRelayChapter } from "./chapter-world.js?v=e920ecba332d";
+import {seoyunLockerNote} from './locker-date.js?v=e7c7bf700f68';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=e7c7bf700f68';
+import {addShadowSpaces} from './shadow-spaces.js?v=e7c7bf700f68';
+import {addExploration} from './exploration.js?v=e7c7bf700f68';
+import {addStorySpaces} from './story-spaces.js?v=e7c7bf700f68';
+import {MEMENTOS} from './mementos.js?v=e7c7bf700f68';
+import {applyArchitecture} from './architecture.js?v=e7c7bf700f68';
+import { STORY } from "./story.js?v=e7c7bf700f68";
+import { addRelayChapter } from "./chapter-world.js?v=e7c7bf700f68";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -130,11 +131,11 @@ M.apartment.objects = [
     w: 45,
     h: 27,
     description:
-      "이불은 막 들춰진 것처럼 접혀 있다. 아래에 적힌 숫자 04. 「날짜부터」라는 낙서.",
+      "이불이 반쯤 접혀 있다. 베개 밑의 쪽지에는 「언니에게 보여 줄 것. 책상 위 공책」이라고 적혀 있다.",
   }),
   prop("home-desk", "desk", 14, 6, "서윤의 작은 책상", {
     description:
-      "공책: 「관리실 보관함은 철거일. 일 → 월. 지하 창고에 예비 퓨즈.」",
+      seoyunLockerNote,
   }),
   prop("home-window", "window", 6, 4.5, "침실 창문", {
     mount: true,
@@ -236,7 +237,7 @@ M.upper.objects = [
   }),
 ];
 M.basement.objects.push(prop('utility-hide','cabinet',39,9.5,'수변전실 청소함',{hide:true,description:'분전반 옆 피난용 청소함. 불을 끄고 몸을 숨길 수 있다.'}));
-M.upper.objects.push(prop('broadcast-hide','cabinet',39,10,'방송실 장비 보관장',{hide:true,description:'케이블이 빠진 보관장. 안에서 문을 닫을 수 있다.'}));
+M.upper.objects.push(prop('broadcast-hide','cabinet',39,10,'케이블 수납장',{description:'안이 케이블과 장비 선반으로 꽉 차 있다.'}));
 // Furniture is assembled as continuous 64px modules, sharing back edges and floor baselines.
 // Each module occupies exactly two 32px tiles; no per-image floating margins.
 function run(m, key, row, startX, y, ids, names) {

@@ -1,15 +1,17 @@
-import {chooseLockerDate,lockerDate} from './locker-date.js?v=e920ecba332d';
-import {SHADOW_ITEMS} from './shadow-route.js?v=e920ecba332d';
-import {MEMENTOS} from './mementos.js?v=e920ecba332d';
-import {canPreserve} from './chapter1-route.js?v=e920ecba332d';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=e920ecba332d';
-import {validInvestigation} from './investigation.js?v=e920ecba332d';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=e920ecba332d';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=e920ecba332d";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=e920ecba332d";
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=e7c7bf700f68';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,lockerMemo,calendarClue} from './locker-date.js?v=e7c7bf700f68';
+import {SHADOW_ITEMS} from './shadow-route.js?v=e7c7bf700f68';
+import {MEMENTOS} from './mementos.js?v=e7c7bf700f68';
+import {canPreserve} from './chapter1-route.js?v=e7c7bf700f68';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=e7c7bf700f68';
+import {validInvestigation} from './investigation.js?v=e7c7bf700f68';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=e7c7bf700f68';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=e7c7bf700f68";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=e7c7bf700f68";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
+  demolitionSeconds: NIGHT_SECONDS,
   version: VERSION,
   layout: 20,
   map: "lobby",
@@ -128,7 +130,9 @@ export function restore(raw) {
     if(!best)throw Error("저장 위치 복원 실패");
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
   }
-  return { ...s, lockerDate:lockerDate(s).code, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
+  const clueUpdates={'home-desk':seoyunLockerNote,desk:lockerMemo,calendar:calendarClue(s)};
+  s.notes=s.notes.map(n=>Object.hasOwn(clueUpdates,n.id)?{...n,text:clueUpdates[n.id]}:n);
+  return { ...s, demolitionSeconds:nightSeconds(s.demolitionSeconds), lockerDate:lockerDate(s).code, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
 }
 export function unlock(s, code) {
   if (code !== lockerDate(s).code) return "wrong";

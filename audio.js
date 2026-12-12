@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=e920ecba332d';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=e7c7bf700f68';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowArchive: "case-archive-loop.wav",
@@ -69,7 +69,7 @@ export class AudioDirector {
   constructor(onError = () => {}) {
     this.ctx = null;
     this.enabled = true;
-    this.volume = 0.65;
+    this.volume = 0.5;
     this.musicLevel = 0.62;
     this.fxLevel = 0.9;
     this.cue = null;
