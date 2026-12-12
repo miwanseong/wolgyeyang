@@ -16,7 +16,7 @@ test('the shadow can be followed by walking toward it and walking away preserves
   assert(!followsDoor(s,door,0,0));
   assert(!followsDoor(s,door,1,0));
   assert(followsDoor(s,door,-1,0));
-  s.flags.fieldCaseClosed=true;
+  s.flags.fieldCaseDelivered=true;
   assert(!followsDoor(s,door,-1,0));
 });
 
@@ -82,9 +82,14 @@ test('the three deductions require their exhibits and advance to a persisted cas
     assert(fieldCaseAction(s,'review',{claim,proof}).note);
     s=restore(JSON.stringify(s));
   }
-  assert.match(caseObjective(s),/봉인대/);
+  assert.match(caseObjective(s),/인수표/);
   assert(!fieldCaseAction(s,'file').closed);
+  assert(!fieldCaseAction(s,'file','seal').closed);
+  assert(fieldCaseAction(s,'dispatch').note);
   assert(fieldCaseAction(s,'file','seal').closed);
+  s.map='serviceHall';
+  assert(fieldCaseAction(s,'handover').completed);
+  assert(restore(JSON.stringify(s)).flags.fieldCaseDelivered);
   assert(restore(JSON.stringify(s)).flags.fieldCaseClosed);
   assert.equal(s.ending,null);
 });

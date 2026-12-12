@@ -31,8 +31,8 @@ export function inWatcherArena(arena,map,p){return(!arena.mapId||arena.mapId===(
 export function bindWatcher(map,s,enemy,canMove,findPath){
  const arena=watcherArena(map,s),candidates=[];
  if(!arena.cells)return true;
- for(const key of arena.cells){const[x,y]=key.split(',').map(Number),p={x:x*32+16,y:y*32+16},d=Math.hypot(p.x-s.x,p.y-s.y);if(d>=185&&d<=460&&canMove(map,p.x,p.y))candidates.push({...p,score:Math.abs(d-270)});}
+ for(const key of arena.cells){const[x,y]=key.split(',').map(Number),p={x:x*32+16,y:y*32+16},d=Math.hypot(p.x-s.x,p.y-s.y);if(d>=185&&d<=460&&canMove(map,p.x,p.y))candidates.push({...p,score:Math.abs(d-235)});}
  candidates.sort((a,b)=>a.score-b.score);const bounded={...map,grid:arena.grid||map.grid};
- for(const p of candidates.slice(0,20))if(findPath(bounded,p,s).length){Object.assign(enemy,{x:p.x,y:p.y,arena,path:[],repath:0});return true;}
+ for(const p of candidates.slice(0,12))if(findPath(bounded,p,s).length){Object.assign(enemy,{x:p.x,y:p.y,arena,path:[],repath:0});return true;}
  return false;
 }

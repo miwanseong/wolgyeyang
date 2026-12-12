@@ -1,11 +1,11 @@
-import {placeBathroomFixtures} from './fixture-rendering.js?v=78e388f1d80c';
-import {addShadowSpaces} from './shadow-spaces.js?v=78e388f1d80c';
-import {addExploration} from './exploration.js?v=78e388f1d80c';
-import {addStorySpaces} from './story-spaces.js?v=78e388f1d80c';
-import {MEMENTOS} from './mementos.js?v=78e388f1d80c';
-import {applyArchitecture} from './architecture.js?v=78e388f1d80c';
-import { STORY } from "./story.js?v=78e388f1d80c";
-import { addRelayChapter } from "./chapter-world.js?v=78e388f1d80c";
+import {placeBathroomFixtures} from './fixture-rendering.js?v=e920ecba332d';
+import {addShadowSpaces} from './shadow-spaces.js?v=e920ecba332d';
+import {addExploration} from './exploration.js?v=e920ecba332d';
+import {addStorySpaces} from './story-spaces.js?v=e920ecba332d';
+import {MEMENTOS} from './mementos.js?v=e920ecba332d';
+import {applyArchitecture} from './architecture.js?v=e920ecba332d';
+import { STORY } from "./story.js?v=e920ecba332d";
+import { addRelayChapter } from "./chapter-world.js?v=e920ecba332d";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -639,14 +639,12 @@ export function sight(map, a, b) {
 export function clearSegment(map,a,b){
  if(!canMove(map,a.x,a.y)||!canMove(map,b.x,b.y))return false;
  // Exact swept rectangle checks: sampling can skip the thin corner of a chair.
+ const dx=b.x-a.x,dy=b.y-a.y;
  function crosses(left,top,right,bottom){
-  let enter=0,leave=1;
-  for(const [origin,delta,min,max]of [[a.x,b.x-a.x,left,right],[a.y,b.y-a.y,top,bottom]]){
-   if(Math.abs(delta)<1e-10){if(origin<=min||origin>=max)return false;continue;}
-   let lo=(min-origin)/delta,hi=(max-origin)/delta;if(lo>hi)[lo,hi]=[hi,lo];
-   enter=Math.max(enter,lo);leave=Math.min(leave,hi);if(leave-enter<1e-9)return false;
-  }
-  return leave-enter>1e-9;
+  if(Math.max(a.x,b.x)<=left||Math.min(a.x,b.x)>=right||Math.max(a.y,b.y)<=top||Math.min(a.y,b.y)>=bottom)return false;
+  const x1=dx?(left-a.x)/dx:-Infinity,x2=dx?(right-a.x)/dx:Infinity;
+  const y1=dy?(top-a.y)/dy:-Infinity,y2=dy?(bottom-a.y)/dy:Infinity;
+  return Math.min(1,Math.max(x1,x2),Math.max(y1,y2))-Math.max(0,Math.min(x1,x2),Math.min(y1,y2))>=1e-9;
  }
  const left=Math.floor((Math.min(a.x,b.x)-7)/32),right=Math.floor((Math.max(a.x,b.x)+7)/32),top=Math.floor((Math.min(a.y,b.y)-5)/32),bottom=Math.floor((Math.max(a.y,b.y)+5)/32);
  for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++)if(map.grid[y]?.[x]!==1&&crosses(x*32-7,y*32-5,(x+1)*32+7,(y+1)*32+5))return false;
@@ -654,7 +652,34 @@ export function clearSegment(map,a,b){
  return true;
 }
 // Fine navigation shares the actor's collision footprint, including furniture and doors.
-const navigationCache=new WeakMap(),NAV_STEP=8;
+const navigationCache=new WeakMap(),floorRegions=new WeakMap(),NAV_STEP=8;
+function floorRegionAt(map,x,y){
+ const grid=map.grid;
+ let regions=floorRegions.get(grid);
+ if(!regions){
+  const width=grid[0].length,height=grid.length;
+  regions=grid.map(row=>new Uint16Array(row.length));
+  let region=0;
+  for(let row=0;row<height;row++)for(let col=0;col<width;col++){
+   if(grid[row][col]!==1||regions[row][col])continue;
+   regions[row][col]=++region;
+   const queue=[[col,row]];
+   for(let i=0;i<queue.length;i++){
+    const [px,py]=queue[i];
+    for(let direction=0;direction<4;direction++){
+     const [dx,dy]=NAV_OFFSETS[direction],nx=px+dx,ny=py+dy;
+     if(grid[ny]?.[nx]===1&&!regions[ny][nx]){
+      regions[ny][nx]=region;
+      queue.push([nx,ny]);
+     }
+    }
+   }
+  }
+  floorRegions.set(grid,regions);
+ }
+ return regions[Math.floor(y/32)]?.[Math.floor(x/32)]||0;
+}
+const NAV_OFFSETS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
 class NavigationHeap{
  constructor(){this.items=[];}
  push(item){const a=this.items;let i=a.length;a.push(item);while(i){const p=(i-1)>>1;if(a[p].f<=item.f)break;a[i]=a[p];i=p;}a[i]=item;}
@@ -666,12 +691,14 @@ function navigationFor(map){
  let nav=cache.get(doors);
  if(!nav||nav.objects!==map.objects){
   const width=map.grid[0].length*4,height=map.grid.length*4;
-  nav={width,height,objects:map.objects,doors,walkable:new Uint8Array(width*height)};if(cache.size>=16)cache.delete(cache.keys().next().value);cache.set(doors,nav);
+  nav={width,height,objects:map.objects,doors,walkable:new Uint8Array(width*height),examined:new Uint8Array(width*height),edges:new Uint8Array(width*height)};if(cache.size>=16)cache.delete(cache.keys().next().value);cache.set(doors,nav);
  }
  return nav;
 }
 export function findPath(map,from,to){
  if(clearSegment(map,from,to))return[{x:to.x,y:to.y}];
+ const startRegion=floorRegionAt(map,from.x,from.y),goalRegion=floorRegionAt(map,to.x,to.y);
+ if(startRegion&&goalRegion&&startRegion!==goalRegion&&canMove(map,to.x,to.y))return[];
  const nav=navigationFor(map),{width,height}=nav,count=width*height;
  const point=id=>({x:(id%width)*NAV_STEP+4,y:Math.floor(id/width)*NAV_STEP+4});
  const walkable=id=>{if(!nav.walkable[id]){const p=point(id);nav.walkable[id]=canMove(map,p.x,p.y)?2:1;}return nav.walkable[id]===2;};
@@ -694,10 +721,16 @@ export function findPath(map,from,to){
   const {id}=heap.pop();if(closed[id])continue;closed[id]=1;
   if(goalIds.has(id)){found=id;break;}
   const x=id%width,y=Math.floor(id/width),a=point(id);
-  for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+  for(let direction=0;direction<NAV_OFFSETS.length;direction++){
+   const [dx,dy]=NAV_OFFSETS[direction],bit=1<<direction;
    const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=width||ny>=height)continue;
    const next=ny*width+nx;if(closed[next]||!walkable(next))continue;
-   const b=point(next);if(!clearSegment(map,a,b))continue;
+   if(!(nav.examined[id]&bit)){
+    const reverse=1<<(direction^1^(direction>=4?2:0));
+    nav.examined[id]|=bit;nav.examined[next]|=reverse;
+    if(clearSegment(map,a,point(next))){nav.edges[id]|=bit;nav.edges[next]|=reverse;}
+   }
+   if(!(nav.edges[id]&bit))continue;
    const cost=gscore[id]+NAV_STEP*(dx&&dy?Math.SQRT2:1);
    if(cost>=gscore[next])continue;gscore[next]=cost;parents[next]=id;heap.push({id:next,f:cost+estimate(next)});
   }

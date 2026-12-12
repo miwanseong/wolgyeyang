@@ -1,4 +1,4 @@
-import {caseMap,caseReturn} from './field-case.js?v=78e388f1d80c';
+import {caseMap,caseReturn} from './field-case.js?v=e920ecba332d';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -18,6 +18,7 @@ export function addShadowSpaces(M,map,prop,door){
   caseAction,caseArt,w,back:14,front:6,solid:true,reach:54,caseFacing:'north',...extra,
  }));
  archive.objects.push(door('case-return',13,23,'후면 관리 복도로','serviceHall',caseReturn,{stopPursuit:true,doorType:'service'}));
+ exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-file','desk',10.55,18.5,'봉인 작업대','file',0,23);
  exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
  exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
@@ -41,6 +42,9 @@ export function addShadowSpaces(M,map,prop,door){
  M.rearCourt.objects.push(door('court-shadow-stair',18,4.5,'옛 설비실 점검계단','oldBoiler',[27,23],{exploreGate:'serviceKey',kind:'stairs',label:'옛 설비실 ↓',lockedLine:'건조 마당에서 내려가는 별도 점검계단. 관리인 공용 열쇠로 여는 문이다.'}));
  // The condemned asbestos room remains sealed; the dry service entrance leads
  // only to the decommissioned equipment and handover vestibule on this side.
+ M.serviceHall.objects.push(prop('case-handover','cabinet',10,11.6,'관리 기록 인계함',{
+  caseAction:'handover',caseArt:1,caseFacing:'north',visibleWhen:'fieldCaseClosed',w:16,h:12,solid:false,reach:54,
+ }));
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
  Object.assign(wall,{name:'막힌 옛 출입구',shadowEntry:true});delete wall.exploreSealed;
  wall.description='봉쇄된 옛 출입구. 철거 구역 철판 안쪽을 벽돌로 메웠다. 우측 작은 점검도에는 건조 마당의 별도 설비 점검계단이 표시돼 있다.';
