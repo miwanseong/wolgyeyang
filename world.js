@@ -1,12 +1,12 @@
-import {seoyunLockerNote} from './locker-date.js?v=0065f489acdc';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=0065f489acdc';
-import {addShadowSpaces} from './shadow-spaces.js?v=0065f489acdc';
-import {addExploration} from './exploration.js?v=0065f489acdc';
-import {addStorySpaces} from './story-spaces.js?v=0065f489acdc';
-import {MEMENTOS} from './mementos.js?v=0065f489acdc';
-import {applyArchitecture} from './architecture.js?v=0065f489acdc';
-import { STORY } from "./story.js?v=0065f489acdc";
-import { addRelayChapter } from "./chapter-world.js?v=0065f489acdc";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=09dcadc0973d';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=09dcadc0973d';
+import {addShadowSpaces} from './shadow-spaces.js?v=09dcadc0973d';
+import {addExploration} from './exploration.js?v=09dcadc0973d';
+import {addStorySpaces} from './story-spaces.js?v=09dcadc0973d';
+import {MEMENTOS} from './mementos.js?v=09dcadc0973d';
+import {applyArchitecture} from './architecture.js?v=09dcadc0973d';
+import { STORY } from "./story.js?v=09dcadc0973d";
+import { addRelayChapter } from "./chapter-world.js?v=09dcadc0973d";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -131,7 +131,7 @@ M.apartment.objects = [
     w: 45,
     h: 27,
     description:
-      "이불이 반쯤 접혀 있다. 베개 밑의 쪽지에는 「언니에게 보여 줄 것. 책상 위 공책」이라고 적혀 있다.",
+      seoyunBedNote,
   }),
   prop("home-desk", "desk", 14, 6, "서윤의 작은 책상", {
     description:
@@ -274,7 +274,7 @@ const move=(m,id,x,y,extra={})=>Object.assign(M[m].objects.find(o=>o.id===id),{x
 move('management','calendar',22,3.5);
 move('apartment','bed-home',6.5,11.5);move('apartment','home-closet',5.5,16);
 move('apartment','kitchen',24,10,{kind:'table',collectible:'receipt',description:'컵을 들어 올리자 접힌 접수증이 나온다. 2023년 11월 4일 23:41, 지하 방화문 개방 요청. 요청자는 서윤. 취소 확인 서명은 나, 서하다.'});
-M.apartment.objects.push(prop('home-chair','chair',14,9,'책상 앞 의자',{description:'공책을 보던 자리에 앉아 본다. 페이지에는 지하 방화문 그림이 여러 번 반복된다.'}),prop('bedside','cabinet',9.5,11.5,'침대 옆 협탁',{description:'서윤의 야간 작업 기록. 마지막 페이지는 지하 방화문 앞에서 끝난다.'}),prop('kitchen-seat-a','chair',22,11.5,'식탁 왼쪽 의자',{description:'서윤의 자리. 식사는 손대지 않은 채 굳어 있다.'}),prop('kitchen-seat-b','chair',26,11.5,'식탁 오른쪽 의자',{description:'내 자리. 컵을 받치던 종이 자국만 남아 있다.'}));
+M.apartment.objects.push(prop('home-chair','chair',14,9,'책상 앞 의자',{description:'공책을 보던 자리에 앉아 본다. 페이지에는 지하 방화문 그림이 여러 번 반복된다.'}),prop('bedside','cabinet',9.5,11.5,'침대 옆 협탁',{description:seoyunBedsideNote}),prop('kitchen-seat-a','chair',22,11.5,'식탁 왼쪽 의자',{description:'서윤의 자리. 식사는 손대지 않은 채 굳어 있다.'}),prop('kitchen-seat-b','chair',26,11.5,'식탁 오른쪽 의자',{description:'내 자리. 컵을 받치던 종이 자국만 남아 있다.'}));
 move('upper','broadcast-chair',33,13,{swivel:true});move('management','manager-chair',10,12,{swivel:true});
 move('upper','broadcast-hide',39,10);move('basement','utility-hide',39,10.5);
 // Props on worktops are part of the furniture, with collectible contents drawn in place.
@@ -486,7 +486,7 @@ M.unit104.objects.push(prop('104-wax','side-table',23,15,'밀랍으로 봉한 �
 const photoList=M.unit104.objects.find(o=>o.id==='104-frame');delete photoList.decor;Object.assign(photoList,{details:5,name:'서윤의 촬영 목록표',description:'11월3일 촬영 필름 S-1103. 피난문 추가 빗장 사진을104호 보관함에 넣었다는 정리 목록. 실제 원본과 촬영 일지를 대조해야 한다.'});
 const hiddenDoor=M.lobby.objects.find(o=>o.id==='sealed-unit-2');hiddenDoor.hidden104=true;hiddenDoor.description='일반 실린더 자물쇠가 달린104호 문. 철거 확인띠가 손잡이 위를 가로지른다. 전자 잠금 장치는 없다. 출입 열쇠의 보관 위치는 야간 근무표에 적혀 있다.';
 
-M.lobby.objects.find(o=>o.id==='arrival-letter').description='발신인 미정. 서윤의 유품과 사고 접수 기록은 관리실 전자 보관함에 있다. 06:00 철거 반출 예정. 미정의 메모: 「나도 열쇠를 건넸다는 말로 기다린 시간을 덮었어. 원본을 보지도 않은 채 또 내 탓만 빼고 말할 수는 없어. 예비 열쇠는 101호 현관 신발장에 있다.」';
+M.lobby.objects.find(o=>o.id==='arrival-letter').description=seoyunLetterNote;
 M.management.objects.find(o=>o.id==='manager-files').description='2024년 사고 보고서. 정우는 추가 빗장의 흔적을 철거하러 폐쇄된 지하에 들어갔다가 노출 배선에 감전되어 사망했다. 소방 점검표의 원본과 원격 제어 로그는 철거 목록에 없었다. 근무가 끝난 뒤에도 순찰하는 형상이 그를 닮았다.';
 Object.assign(M.apartment.objects.find(o=>o.id==='kitchen'),{description:'두 사람 몫의 식기가 놓여 있다. 식탁 위에는 말라붙은 컵 자국만 남았다.'});
 delete M.apartment.objects.find(o=>o.id==='kitchen').collectible;

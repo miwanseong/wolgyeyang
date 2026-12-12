@@ -1,4 +1,4 @@
-import {sight} from './world.js?v=0065f489acdc';
+import {sight} from './world.js?v=09dcadc0973d';
 export class ThresholdHorror{
  constructor(){this.state=null;this.map=null;this.delay=55;this.rest=0;this.active=null;}
  update(map,s,dt,allowed=true){

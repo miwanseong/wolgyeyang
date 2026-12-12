@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=0065f489acdc';
+import {phases, records} from './sealed-case-data.js?v=09dcadc0973d';
 
 export const caseMap = 'shadowArchive';
 export const caseEntry = [13, 21];
@@ -9,8 +9,12 @@ export function nearShadowDoor(s, door, distance) {
     && !s.hidden && Math.hypot(s.x - door.x, s.y - door.y) <= distance;
 }
 
+export function canFollowShadow(s,door){
+  return s.flags.shadowTrailSeen&&nearShadowDoor(s,door,190);
+}
+
 export function followsDoor(s, door, dx, dy) {
-  return s.flags.shadowTrailSeen && nearShadowDoor(s, door, 50)
+  return canFollowShadow(s,door) && nearShadowDoor(s, door, 50)
     && dx * (door.x - s.x) + dy * (door.y - s.y) > 0;
 }
 

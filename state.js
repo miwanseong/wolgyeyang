@@ -1,13 +1,13 @@
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=0065f489acdc';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,lockerMemo,calendarClue} from './locker-date.js?v=0065f489acdc';
-import {SHADOW_ITEMS} from './shadow-route.js?v=0065f489acdc';
-import {MEMENTOS} from './mementos.js?v=0065f489acdc';
-import {canPreserve} from './chapter1-route.js?v=0065f489acdc';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=0065f489acdc';
-import {validInvestigation} from './investigation.js?v=0065f489acdc';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=0065f489acdc';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=0065f489acdc";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=0065f489acdc";
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=09dcadc0973d';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=09dcadc0973d';
+import {SHADOW_ITEMS} from './shadow-route.js?v=09dcadc0973d';
+import {MEMENTOS} from './mementos.js?v=09dcadc0973d';
+import {canPreserve} from './chapter1-route.js?v=09dcadc0973d';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=09dcadc0973d';
+import {validInvestigation} from './investigation.js?v=09dcadc0973d';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=09dcadc0973d';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=09dcadc0973d";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=09dcadc0973d";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -130,7 +130,8 @@ export function restore(raw) {
     if(!best)throw Error("저장 위치 복원 실패");
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
   }
-  const clueUpdates={'home-desk':seoyunLockerNote,desk:lockerMemo,calendar:calendarClue(s)};
+  const clueUpdates={'home-desk':seoyunLockerNote,bed:seoyunBedNote,bedside:seoyunBedsideNote,desk:lockerMemo,calendar:calendarClue(s)};
+  if(s.bag.includes('notice'))clueUpdates.notice=seoyunLetterNote;
   s.notes=s.notes.map(n=>Object.hasOwn(clueUpdates,n.id)?{...n,text:clueUpdates[n.id]}:n);
   return { ...s, demolitionSeconds:nightSeconds(s.demolitionSeconds), lockerDate:lockerDate(s).code, layout:20, body:bodyState(s),omenVisits:s.omenVisits||{},flashlight:s.flashlight&&!s.flags.lightStowed&&s.bag.includes("flashlight")&&bodyState(s).arms<2, hidden: false, hideSpot:null, running: false };
 }
