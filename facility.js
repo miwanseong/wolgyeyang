@@ -1,6 +1,7 @@
-import {sight} from './world.js?v=028200af4895';
+import {sight} from './world.js?v=5136c50d7f64';
 // Installed luminaires, not a light permanently attached to the player.
 export const LAMPS={
+ shadowHouse:[[22.1,18.7,112,'fault'],[23.7,9.8,119,'fault'],[14.5,6,136,'steady']],
  serviceHall:[[8,9,100,'fault'],[24,14,90,'steady']],laundry:[[11,9,160,'fault'],[22,20,90,'steady']],rearCourt:[[8,20,140,'steady']],relayService:[[8,9,100,'steady'],[24,14,95,'fault']],relayWorkshop:[[10,10,150,'fault'],[23,14,90,'steady']],relayStore:[[10,10,130,'fault'],[24,14,90,'steady']],
  relayDrain:[[9,8,125,'steady'],[21,12,85,'fault'],[31,12,130,'steady'],[31,24,100,'fault'],[8,22,110,'steady']],
  unit104:[[14.5,14,70,'fault']],

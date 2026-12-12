@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn} from './field-case.js?v=028200af4895';
+import {caseMap,caseEntry,caseReturn,houseMap,houseReturn} from './field-case.js?v=5136c50d7f64';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -35,6 +35,25 @@ export function addShadowSpaces(M,map,prop,door){
  exhibit('case-deletion','cabinet',21.05,4.7,'수정 이력 철제 서가','deletion',10,25);
  exhibit('case-shelf','rack',9.4,4.65,'철제 자료 선반',undefined,11,23,{decorativeOnly:true});
  exhibit('case-exit-sign','detail',14.35,22.85,'복도 유도등',undefined,12,16,{solid:false,decorativeOnly:true});
+ const house=M[houseMap]=map(houseMap,'문턱 너머 · 물 잠긴 옛집',34,26,'wood',[
+  [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],[8,15,5,4],
+ ]);
+ house.chapter=1;
+ house.rooms=[
+  {x:5,y:18,w:22,h:4,name:'빗물이 흐르는 뒷마당'},
+  {x:23,y:9,w:4,h:9,name:'장독대 옆 돌담 길'},
+  {x:12,y:9,w:12,h:4,name:'대청마루'},
+  {x:12,y:5,w:5,h:5,name:'열린 대문'},
+ ];
+ house.objects.push(
+  door('house-crossing',14.5,4.5,'열린 대문 · 문턱을 건넌다',caseMap,houseReturn,{facing:'north',doorType:'service',stopPursuit:true}),
+  prop('house-lantern-yard','detail',22.1,17.8,'돌담 아래 등잔',{houseLamp:true,solid:false,decorativeOnly:true}),
+  prop('house-lantern-maru','detail',22.4,8.7,'마루 끝 등잔',{houseLamp:true,solid:false,decorativeOnly:true}),
+  prop('house-lantern-gate','detail',16.6,5,'대문 등잔',{houseLamp:true,solid:false,decorativeOnly:true}),
+  prop('house-crocks','rack',25.8,13.6,'돌담 아래 장독',{houseCrocks:true,w:10,back:13,front:9,decorativeOnly:true}),
+  prop('house-crocks-south','rack',19.8,21.6,'깨진 작은 장독',{houseCrocks:true,w:11,back:10,front:8,decorativeOnly:true}),
+  prop('house-silt','detail',10,16.2,'물 자국이 밴 벽',{caseArt:6,w:15,solid:false,reach:46,description:'눈높이까지 누런 흙이 말라붙었다. 벽 위쪽이 손톱으로 긁혀 있다.'})
+ );
  const m=M.oldBoiler=map('oldBoiler','B1 · 퇴역 설비실과 옛 인계 전실',36,29,'concrete',[[5,5,11,11],[14,12,10,4],[22,7,8,13],[24,19,6,6]]);
  m.chapter=1;m.utilityWall=true;m.rooms=[{x:5,y:5,w:11,h:11,name:'퇴역 보일러 · 차단된 설비 구역'},{x:14,y:12,w:10,h:4,name:'옛 통신 인계 전실'},{x:22,y:7,w:8,h:13,name:'후면 점검실'},{x:24,y:19,w:6,h:6,name:'건조 마당 점검계단'}];
  const put=(id,kind,x,y,name,extra={})=>m.objects.push(prop(id,kind,x,y,name,extra));

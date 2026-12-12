@@ -91,6 +91,8 @@ test('physical evidence advances the story without a quiz and leads to a persist
   fieldCaseAction(s,'threshold','hang');
   assert(!fieldCaseAction(s,'threshold','answer').release);
   fieldCaseAction(s,'threshold','tie');
+  assert(fieldCaseAction(s,'threshold','answer').enterHouse);
+  s.flags.shadowHouseEscaped=true;
   assert(fieldCaseAction(s,'threshold','answer').release);
   s.flags.shadowReleased=true; // Set by the completed in-game sequence.
   assert.match(caseObjective(s),/봉투/);
@@ -121,6 +123,8 @@ test('the ghost route can close with the house record and R-24 before reading th
  s.flags.fieldCasePlayed=true;
  fieldCaseAction(s,'threshold','hang');
  fieldCaseAction(s,'threshold','tie');
+ assert(fieldCaseAction(s,'threshold','answer').enterHouse);
+ s.flags.shadowHouseEscaped=true;
  assert(fieldCaseAction(s,'threshold','answer').release);
  assert(!fieldCaseAction(s,'file','seal').closed);
  s.flags.shadowReleased=true;

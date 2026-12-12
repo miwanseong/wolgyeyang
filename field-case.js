@@ -1,6 +1,9 @@
-import {phases, records} from './sealed-case-data.js?v=028200af4895';
+import {phases, records} from './sealed-case-data.js?v=5136c50d7f64';
 
 export const caseMap = 'shadowArchive';
+export const houseMap='shadowHouse';
+export const houseEntry=[11.5,20];
+export const houseReturn=[16.4,19.8];
 export const caseEntry = [13, 21];
 export const caseReturn = [7.1, 12.2];
 
@@ -75,7 +78,10 @@ export function fieldCaseAction(s, action, choice) {
   }
   if(action==='whiteThread')return has('caseWhiteThread')?{line:'빗장 고정용 흰 실을 꺼낸 자리다.'}:{item:'caseWhiteThread',sound:'clothHide',note:'shadow-white-thread',line:'문턱돌과 함께 묶여 있던 흰 실. 미정 씨가 붙인 글씨가 남아 있어. 「문패를 먼저 달고, 빗장은 열린 쪽에 묶어 둘 것. 물에 갇힌 사람을 기다릴 때 그 집에서 하던 방식.」'};
   if(action==='threshold'){
-    if(flags.shadowReleased)return {line:'흰 매듭이 열린 빗장을 잡고 있다. 이제 문 안쪽에서 아무 소리도 나지 않는다.'};
+    if(flags.shadowReleased){
+      if(flags.shadowHouseEscaped)return {line:'흰 매듭이 열린 빗장을 잡고 있다. 이제 문 안쪽에서 아무 소리도 나지 않는다.'};
+      return choice==='answer'?{enterHouse:true}:{line:'흰 매듭 너머로 비 내리던 옛 마당이 잠깐 비쳤다.',choices:[['문턱 너머 남은 잔상을 본다','answer']]};
+    }
     if(!flags.shadowSiteRead||!flags.fieldCasePlayed)return {line:'돌 밑에서 세 번 두드리는 소리가 난다. 누구를 기다리는 걸까. 집터 기록과 R-24 내선부터 들어 보자.'};
     if(!flags.shadowNameHung){
       if(!has('caseNameplate'))return {line:'문 위에 낡은 못 하나만 남아 있다. 거기에 걸렸던 문패가 옛 인계 전실에 있을 거야.'};
@@ -89,7 +95,8 @@ export function fieldCaseAction(s, action, choice) {
       flags.shadowLatchHeld=true;
       return {line:'실을 묶자 문턱 너머가 조용해졌다. 기다리고 있어. 내가 듣고 있다는 걸 알려 줄 차례야.',sound:'clothHide',remove:'caseWhiteThread'};
     }
-    if(choice!=='answer')return {line:'세 번 두드리고, 다시 기다린다. 서하는 손을 들어 맞은편 나무를 바라봤다.',choices:[['세 번 두드리고 열린 문 앞에서 답한다','answer']]};
+    if(choice!=='answer')return flags.shadowHouseEscaped?{line:'돌아온 문턱에서 다시 세 번 두드렸다. 안쪽에는 사람 하나가 겨우 설 만큼 자리가 비어 있다.',choices:[['세 번 두드리고 열린 문 앞에서 답한다','answer']]}:{line:'세 번 두드리자 문 저편에서 빗소리가 났다. 고개를 들자 지하 벽이 있던 자리에 낯선 마당이 보였다.',choices:[['세 번 두드리고 문 너머를 본다','answer']]};
+    if(!flags.shadowHouseEscaped)return {enterHouse:true};
     return {release:true,line:'들었어요. 문 열어 놨어요. 이제 나오셔도 돼요.'};
   }
   if (action === 'switch') {
