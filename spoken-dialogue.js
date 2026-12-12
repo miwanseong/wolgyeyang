@@ -1,5 +1,8 @@
 // Only spoken dialogue belongs here. Props, records and interface messages stay silent.
 const lines = [
+  ["서하", "물이 차오르잖아… 잠깐, 상자 밑에 뭐가 걸려 있는 것 같은데.", "laundry-water-thought"],
+  ["서하", "뭔가 있는 것 같은데… 물이 탁해서 안 보여. 옆에 있는 밸브부터 돌려 보자.", "laundry-underwater-thought"],
+  ["서하", "물이 빠졌어… 저거, 열쇠였구나.", "laundry-drained-thought"],
   ["서하", "흐읏… 내 뒤에 누가 있었어. 방금, 분명히 봤어.", "mirror-recoil"],
   ["서하", "아, 여기 있었네. 관리실에서 쓰던 내 서랍 열쇠야. 서윤이가 또 잊어버리면 여기 보라고 써 놨네…", "shoe-key"],
   ["서하", "미정 씨가 귤 봉지를 돌려주려고 적어 둔 거구나. 이 스티커는 서윤이 붙였어. 이웃들한테 뭐든 나눠 주더니… 여기에도 남아 있었네.", "memory-orange"],
