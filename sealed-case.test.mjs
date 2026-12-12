@@ -56,7 +56,7 @@ test('archive controls can be used from their working side and legacy coordinate
   assert(restored.flags.fieldCaseSolved0);
 });
 
-test('the three deductions require their exhibits and advance to a persisted case ending', () => {
+test('physical evidence advances the story without a quiz and leads to a persisted case ending', () => {
   let s=initial();
   assert.equal(fieldCaseAction(s,'report'),null);
   s.map='oldBoiler';
@@ -64,27 +64,21 @@ test('the three deductions require their exhibits and advance to a persisted cas
   s.bag.push(fieldCaseAction(s,'archiveKey').item);
   s.bag.push(fieldCaseAction(s,'cassette').item);
   s.map=caseMap;
-  assert.match(fieldCaseAction(s,'review').line,/아직 읽지/);
+  assert.match(fieldCaseAction(s,'review').line,/확인하지 못했다/);
   assert.match(fieldCaseAction(s,'deletion').line,/봉인/);
   for(const [index,phase] of phases.entries()){
     for(const exhibit of phase.evidence){
       if(exhibit==='audio'){
         assert(!fieldCaseAction(s,'audio').replay);
-        assert(fieldCaseAction(s,'switch').choices);
-        assert(!fieldCaseAction(s,'switch','public').sound);
-        assert(fieldCaseAction(s,'switch','archive').sound);
+        assert(fieldCaseAction(s,'switch').sound);
         assert(fieldCaseAction(s,'audio').replay);
         assert(!s.flags.fieldCaseRead_audio);
         s.flags.fieldCasePlayed=true;
       }
       assert(fieldCaseAction(s,exhibit).note);
     }
-    assert.equal(fieldCaseAction(s,'review').choices.length,3);
-    const [claim,proof]=phase.answer;
-    assert(fieldCaseAction(s,'review',{claim}).choices.some(([,choice])=>choice.proof===proof));
-    assert(fieldCaseAction(s,'review',{claim,proof:'report'}).choices);
-    assert.equal(caseStage(s.flags),index);
-    assert(fieldCaseAction(s,'review',{claim,proof}).note);
+    assert.equal(fieldCaseAction(s,'review').choices,undefined);
+    assert.equal(caseStage(s.flags),index+1);
     s=restore(JSON.stringify(s));
   }
   assert.match(caseObjective(s),/인수표/);

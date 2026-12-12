@@ -1,12 +1,12 @@
-import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=057f0b7be954';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=057f0b7be954';
-import {addShadowSpaces} from './shadow-spaces.js?v=057f0b7be954';
-import {addExploration} from './exploration.js?v=057f0b7be954';
-import {addStorySpaces} from './story-spaces.js?v=057f0b7be954';
-import {MEMENTOS} from './mementos.js?v=057f0b7be954';
-import {applyArchitecture} from './architecture.js?v=057f0b7be954';
-import { STORY } from "./story.js?v=057f0b7be954";
-import { addRelayChapter } from "./chapter-world.js?v=057f0b7be954";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=509da92f933d';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=509da92f933d';
+import {addShadowSpaces} from './shadow-spaces.js?v=509da92f933d';
+import {addExploration} from './exploration.js?v=509da92f933d';
+import {addStorySpaces} from './story-spaces.js?v=509da92f933d';
+import {MEMENTOS} from './mementos.js?v=509da92f933d';
+import {applyArchitecture} from './architecture.js?v=509da92f933d';
+import { STORY } from "./story.js?v=509da92f933d";
+import { addRelayChapter } from "./chapter-world.js?v=509da92f933d";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -490,7 +490,7 @@ M.lobby.objects.find(o=>o.id==='arrival-letter').description=seoyunLetterNote;
 M.management.objects.find(o=>o.id==='manager-files').description='2024년 사고 보고서. 정우는 추가 빗장의 흔적을 철거하러 폐쇄된 지하에 들어갔다가 노출 배선에 감전되어 사망했다. 소방 점검표의 원본과 원격 제어 로그는 철거 목록에 없었다. 근무가 끝난 뒤에도 순찰하는 형상이 그를 닮았다.';
 Object.assign(M.apartment.objects.find(o=>o.id==='kitchen'),{description:'두 사람 몫의 식기가 놓여 있다. 식탁 위에는 말라붙은 컵 자국만 남았다.'});
 delete M.apartment.objects.find(o=>o.id==='kitchen').collectible;
-Object.assign(M.basement.objects.find(o=>o.id==='basement-crates-a'),{name:'왼쪽 창고의 침구 이삿짐',recoveryItem:'knotThreadPacked',description:'두툼한 이불을 묶은 매듭에 작은 실타래가 따로 끼워져 있다.'});
+Object.assign(M.basement.objects.find(o=>o.id==='basement-crates-a'),{name:'101호 이삿짐 · 침구 상자',recoveryItem:'knotThreadPacked',description:'두툼한 이불을 묶은 매듭에 작은 실타래가 따로 끼워져 있다.'});
 Object.assign(M.relayArchive.objects.find(o=>o.id==='relay-gallery-box'),{recoveryItem:'knotThreadStored',description:'복원 대기 문서 상자. 포장용 천 주머니 안에 낡은 실타래가 하나 남아 있다.'});
 // Repeated structural walls match the apartment block, while each home has distinct contents.
 for(const [unit,person]of [[102,'미정'],[103,'정우']]){

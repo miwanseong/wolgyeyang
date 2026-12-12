@@ -1,14 +1,15 @@
-import {CASE_ITEMS} from './field-case.js?v=057f0b7be954';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=057f0b7be954';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=057f0b7be954';
-import {SHADOW_ITEMS} from './shadow-route.js?v=057f0b7be954';
-import {MEMENTOS} from './mementos.js?v=057f0b7be954';
-import {canPreserve} from './chapter1-route.js?v=057f0b7be954';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=057f0b7be954';
-import {validInvestigation} from './investigation.js?v=057f0b7be954';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=057f0b7be954';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=057f0b7be954";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=057f0b7be954";
+import {phases as casePhases} from './sealed-case-data.js?v=509da92f933d';
+import {CASE_ITEMS} from './field-case.js?v=509da92f933d';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=509da92f933d';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=509da92f933d';
+import {SHADOW_ITEMS} from './shadow-route.js?v=509da92f933d';
+import {MEMENTOS} from './mementos.js?v=509da92f933d';
+import {canPreserve} from './chapter1-route.js?v=509da92f933d';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=509da92f933d';
+import {validInvestigation} from './investigation.js?v=509da92f933d';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=509da92f933d';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=509da92f933d";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=509da92f933d";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -134,6 +135,7 @@ export function restore(raw) {
     s.x=best.x;s.y=best.y;s.flags.relocated=true;
   }
   if(s.flags['recovered_basement-crates-b'])s.flags['recovered_basement-crates-a']=true;
+  for(const [index,phase] of casePhases.entries())if(phase.evidence.every(id=>s.flags['fieldCaseRead_'+id]))s.flags['fieldCaseSolved'+index]=true;
   if(s.flags.fieldCaseClosed){
     const item=s.flags.fieldCaseDelivered?'caseReceipt':'casePacket';
     if(!s.bag.includes(item))s.bag.push(item);

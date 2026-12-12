@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn} from './field-case.js?v=057f0b7be954';
+import {caseMap,caseEntry,caseReturn} from './field-case.js?v=509da92f933d';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,5,3,13],
@@ -22,7 +22,7 @@ export function addShadowSpaces(M,map,prop,door){
  exhibit('case-file','desk',10.55,18.5,'봉인 작업대','file',0,23);
  exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
  exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
- exhibit('case-review','desk',8.15,14.3,'증거 대조 작업대','review',3,30);
+ exhibit('case-review','desk',8.15,14.3,'기록 정리 작업대','review',3,30);
  exhibit('case-mijeong','desk',6.5,4.65,'초동 진술 열람대','mijeong',4,22);
  exhibit('case-log','monitor',17.6,10.7,'조작 기록 출력 단말','log',5,24);
  exhibit('case-dohyun','desk',20.6,10.7,'설비 소견 파일대','dohyun',6,22);
@@ -53,8 +53,8 @@ export function addShadowSpaces(M,map,prop,door){
  wall.description='철거 구역 철판 안쪽을 벽돌로 메운 출입구. 오른쪽 점검도에 공동 세탁실 뒤 건조 마당의 점검계단이 표시돼 있다.';
  m.objects.push(door('shadow-archive-access',5.5,14.5,'별도 설비 전실 문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true,exploreGate:'caseArchiveKey',lockedLine:'작은 표찰에 설비 전실이라고 적혀 있다. 옛 인계 전실 벽의 열쇠판을 살펴보자.'}));
  put('shadow-old-opening','detail',5.5,12,'벽돌로 막힌 옛 출입구 반대편',{details:6,mount:true,facing:'east',solid:false,description:'복도에서 보았던 문틀의 반대편. 화재 뒤 메운 벽돌의 이음새가 남았다. 이 벽을 뚫고 복도로 돌아갈 수는 없다.'});
- put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{regional:6,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
- put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{regional:6,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
+ put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{smallBoiler:true,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
+ put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{smallPump:true,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
  put('shadow-carbon-envelope','detail',9,9,'미정의 옛 통신 인계 봉투',{caseAction:'carbon',caseArt:4,w:13,h:8,solid:false});
  put('shadow-linen-kit','cabinet',8.6,13.1,'왼쪽 설비실의 천 보수함',{roomCabinet:'storage',w:15,back:14,front:8,recoveryItem:'knotThreadCase',description:'배관 손잡이를 감던 낡은 천 뭉치. 안쪽 주머니에 매듭실 한 타래가 말려 있다.'});
  put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});

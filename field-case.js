@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=057f0b7be954';
+import {phases, records} from './sealed-case-data.js?v=509da92f933d';
 
 export const caseMap = 'shadowArchive';
 export const caseEntry = [13, 21];
@@ -66,12 +66,8 @@ export function fieldCaseAction(s, action, choice) {
   if (action === 'switch') {
     if (!flags.fieldCaseSolved0 || !flags.fieldCaseRead_dohyun) return {line:'두 회선의 표기가 지워져 있다. 도현의 장치 소견을 먼저 확인하자.'};
     if (flags.fieldCaseLine) return {line:'내선 재생용 보존 회선의 표시등이 켜져 있다.'};
-    if (choice === 'public') return {line:'건물 조작 기록은 열람 전용이다. 조작반을 움직일 필요는 없다. 도현이 남긴 내선 재생 지시를 다시 보자.'};
-    if (choice === 'archive') {
-      flags.fieldCaseLine = true;
-      return {line:'보존 회선을 선택하자 서고의 비상 내선 재생기에 표시등이 켜졌다.', sound:'caseSwitch'};
-    }
-    return {line:'보존 회선과 건물 본선 중 어느 쪽이 내선 재생기에 연결돼 있을까?', choices:[['보존 회선을 연결한다','archive'],['건물 본선을 연결한다','public']]};
+    flags.fieldCaseLine = true;
+    return {line:'도현 씨 소견에 표시된 보존 회선을 연결했다. 이제 내선 재생기에 전원이 들어온다.', sound:'caseSwitch'};
   }
   if(action==='dispatch'){
     if(stage<phases.length)return {line:'구조 기록은 이 조사에서 마지막으로 대조해야 한다. 우선 누가 문을 닫았는지 확인하자.'};
@@ -80,7 +76,7 @@ export function fieldCaseAction(s, action, choice) {
   }
   if (action === 'file') {
     if (flags.fieldCaseClosed) return {line:'R-24 원본과 대조 기록을 봉투에 담았다. 점검계단으로 나가자.',item:!flags.fieldCaseDelivered&&!has('casePacket')?'casePacket':null};
-    if (stage < phases.length) return {line:'원본을 묶기에는 아직 빠진 부분이 있다. 현장, 내선, 수정 이력을 차례로 대조하자.'};
+    if (stage < phases.length) return {line:'원본을 묶기에는 아직 빠진 부분이 있다. 현장 기록, 내선 녹취, 수정 이력을 먼저 확인하자.'};
     if (!flags.fieldCaseRead_dispatch) return {line:'감전으로 숨졌다는 기록만으로는 왜 구조가 늦었는지 알 수 없어. 전실 입구 벽의 구조대 현장 인수표를 가져오자.'};
     if (choice !== 'seal') return {line:'정우가 발견된 곳은 처음 기록과 같다. 그 문을 누가 닫았고 무엇을 지웠는지까지 이제 따로 적을 수 있다.', choices:[['R-24 원본을 봉인한다','seal']]};
     flags.fieldCaseClosed = true;
@@ -95,31 +91,25 @@ export function fieldCaseAction(s, action, choice) {
       return {replay:true};
     }
     flags['fieldCaseRead_' + action] = true;
-    return {title:records[action].title, line:records[action].text, note:'field-case-' + action};
+    let observation=null;
+    const phase=phases[index];
+    if(index===stage&&phase.evidence.every(id=>flags['fieldCaseRead_'+id])){
+      flags['fieldCaseSolved'+index]=true;
+      observation={id:'field-case-deduction-'+index,text:phase.result};
+    }
+    return {title:records[action].title, line:records[action].text, note:'field-case-' + action, observation};
   }
   if (action !== 'review') return null;
-  if (stage >= phases.length) return {line:'세 기록의 대조를 끝냈다. 전실 입구의 봉인대에서 원본을 묶자.'};
-  const phase = phases[stage];
-  if (phase.evidence.some(id => !flags['fieldCaseRead_' + id])) return {line:'아직 읽지 않은 자료가 있다. ' + phase.evidence.filter(id => !flags['fieldCaseRead_' + id]).map(id => records[id].title).join(', ') + '부터 확인하자.'};
-  if (choice?.proof) {
-    if (choice.claim !== phase.answer[0] || choice.proof !== phase.answer[1]) {
-      return {line:phase.hint, choices:phase.claims.map(([claim,label])=>[label,{claim}])};
-    }
-    flags['fieldCaseSolved' + stage] = true;
-    return {line:phase.result, note:'field-case-deduction-' + stage};
-  }
-  if (choice?.claim) {
-    const available = phases.slice(0,stage+1).flatMap(item=>item.evidence);
-    return {line:'그 판단을 직접 입증하는 자료는 무엇인가?', choices:available.map(proof=>[records[proof].title,{claim:choice.claim,proof}])};
-  }
-  return {line:phase.prompt, choices:phase.claims.map(([claim,label])=>[label,{claim}])};
+  if(stage===phases.length)return {title:'서하의 조사 수첩',line:phases.map(phase=>phase.result).join('\n\n')};
+  const unread=phases[stage].evidence.filter(id=>!flags['fieldCaseRead_'+id]);
+  return {title:'서하의 조사 수첩',line:unread.length?'아직 '+unread.map(id=>records[id].title).join(', ')+'을 확인하지 못했다.':phases[stage].result};
 }
 
 export function caseObjective(s) {
   if (s.flags.fieldCaseClosed) return '폐쇄 설비 전실 · 점검계단으로 돌아가 봉투를 복도에 인계한다';
   const stage = caseStage(s.flags);
   return [
-    '기록 인계실 · 현장 자료를 찾아 작업대에서 대조한다',
+    '기록 인계실 · 종결서와 현장 기록을 조사한다',
     '통신 조작실 · 내선을 복구하고 원본 서고의 출입 기록을 확인한다',
     '원본 서고 · 철제 서가에서 수정 이력을 확인한다',
     s.flags.fieldCaseRead_dispatch?'폐쇄 설비 전실 · 봉인대에서 원본을 묶는다':'폐쇄 설비 전실 · 입구 벽의 구조대 현장 인수표를 확인한다',
