@@ -1,7 +1,6 @@
-import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=e7c7bf700f68';
-import {WATCHER_POSES} from './watcher-art.js?v=e7c7bf700f68';
-import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=e7c7bf700f68';
-import { restore } from './state.js?v=e7c7bf700f68';
+import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=5f82faf1e8c2';
+import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=5f82faf1e8c2';
+import { restore } from './state.js?v=5f82faf1e8c2';
 
 // Validate before ranking: a damaged newer slot must not hide a usable checkpoint.
 export function checkpoints(read) {
@@ -25,11 +24,11 @@ export function capturePose(seconds) {
 export class CaptureAnimation {
   constructor(canvas){
     this.canvas=canvas;this.ctx=canvas.getContext('2d');this.time=0;
-    this.head=new Image();this.head.src='assets/rolling-head.png?v=e7c7bf700f68';
-    this.image=new Image();this.image.src='assets/capture-sequence.png?v=e7c7bf700f68';
-    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=e7c7bf700f68';
-    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=e7c7bf700f68';
-    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=e7c7bf700f68';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
+    this.head=new Image();this.head.src='assets/rolling-head.png?v=5f82faf1e8c2';
+    this.image=new Image();this.image.src='assets/capture-sequence.png?v=5f82faf1e8c2';
+    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=5f82faf1e8c2';
+    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=5f82faf1e8c2';
+    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=5f82faf1e8c2';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
   }
   reset(kind="jeongwoo",stage=0){this.time=0;this.kind=kind;this.stage=stage;}
   draw(dt,reduced=false){
@@ -37,7 +36,7 @@ export class CaptureAnimation {
     c.fillStyle='#080809';c.fillRect(0,0,w,h);
     if(this.kind==='washer'&&this.head.naturalWidth){const size=Math.min(w,h)*(.5+Math.min(1,this.time/1.5)*.45),f=reduced?0:Math.floor(this.time*7)%8;c.save();c.translate(w/2,h/2);c.rotate(reduced?0:this.time*3);c.drawImage(this.head,f%4*384+20,Math.floor(f/4)*512+100,344,350,-size/2,-size/2,size,size);c.restore();}
     else if(isRelayGhost(this.kind)&&this.relay.naturalWidth){const q=RELAY_POSES[this.kind==='listener'?3:7],sh=q[3]*.58,scale=Math.min(w*.8/q[2],h/sh);c.drawImage(this.relay,q[0],q[1],q[2],sh,(w-q[2]*scale)/2,(h-sh*scale)/2,q[2]*scale,sh*scale);}
-    else if(this.kind==='redlight'&&this.watcher.naturalWidth){const p=WATCHER_POSES[6],sw=p[2],sh=p[3]*.48,scale=Math.min(w*.75/sw,h/sh);c.drawImage(this.watcher,p[0],p[1],sw,sh,(w-sw*scale)/2,(h-sh*scale)/2,sw*scale,sh*scale);}
+    else if(this.kind==='redlight'&&this.watcher.naturalWidth){const p=[828,512,285,498],sw=p[2],sh=p[3]*.48,scale=Math.min(w*.75/sw,h/sh);c.drawImage(this.watcher,p[0],p[1],sw,sh,(w-sw*scale)/2,(h-sh*scale)/2,sw*scale,sh*scale);}
     else if(this.kind==='hollow'&&this.stage&&this.hollow.naturalWidth){c.save();const scale=Math.min(w/120,h/110);c.translate(w/2,h*.88);c.scale(scale,scale);drawEyeCluster(c,this.hollow,{x:0,y:0,hollowStage:this.stage,age:8,motion:'lunge'},this.time*1000,reduced);c.restore();}
     else if(this.kind==='hollow'&&this.hollow.naturalWidth){const pose=HOLLOW_POSES[reduced?5:4+Math.min(3,Math.floor(this.time/.7))],scale=Math.min(w/pose.w,h/pose.h)*(reduced?1:.9+Math.min(this.time,3)*.06);c.drawImage(this.hollow,pose.x,pose.y,pose.w,pose.h,(w-pose.w*scale)/2,(h-pose.h*scale)/2,pose.w*scale,pose.h*scale);}
     else if(this.image.naturalWidth){
