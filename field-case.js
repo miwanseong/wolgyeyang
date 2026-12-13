@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=344f5b0fb41d';
+import {phases, records} from './sealed-case-data.js?v=0a4eabaf7375';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -27,16 +27,6 @@ export const CASE_ITEMS={
   caseWhiteThread:'문빗장에 감는 흰 실',
 };
 
-export function shadowObjective(s){
- const f=s.flags,has=id=>s.bag.includes(id);
- if(!f.fieldCaseFollowing||f.shadowReleased||f.chapter2)return null;
- if(s.map==='oldBoiler')return '퇴역 설비실 · 서쪽 점검문으로 문턱 안쪽에 들어간다';
- if(s.map==='rearCourt')return '건조 마당 · 시트 뒤 점검계단으로 내려간다';
- if(s.map==='laundry')return !f.laundryDrained?'공동 세탁실 · 배수 밸브로 물을 뺀다':has('rearKey')?'공동 세탁실 · 후면 문으로 건조 마당에 나간다':'공동 세탁실 · 상자 밑에서 후면 열쇠를 챙긴다';
- if(s.map==='serviceHall')return '후면 관리 복도 · 그림자가 열고 들어간 문을 따라간다';
- return null;
-}
-
 export function caseStage(flags) {
   const solved = phases.findIndex((_, i) => !flags['fieldCaseSolved' + i]);
   return solved === -1 ? phases.length : solved;
@@ -45,9 +35,7 @@ export function caseStage(flags) {
 export function fieldCaseAction(s, action, choice) {
   const has=id=>s.bag.includes(id);
   if(action==='foreshadow'&&s.map==='serviceHall'){
-    return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「2024년 11월 4일 00:16 경보. 아직 문 닫히는 소리는 없었음. 00:19 내선 R-24가 끊김. 통화는 전실 재생기 옆에 둠. 복도 쪽은 철거 전에 막을 예정. 막힌 뒤에는 세탁실 뒤 마당 계단을 이용.」
-
-쪽지 모서리에는 ‘정우 씨가 아직 안에서 기다림’이라고 적혀 있다. 그 아래로 다른 날짜의 메모가 겹쳐 있다. ‘아주머니가 살던 집도 이 자리였다. 할머니 말로는 그때도 세 번씩 두드렸다고.’`};
+    return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「야간 순찰자께. 복도에서 노크 소리가 나면 시간을 적어 주세요.」\n\n아래엔 날짜만 다르고 시각은 전부 같다. 00:19. 마지막 줄은 종이가 젖어 번졌다.`};
   }
   if(s.map==='oldBoiler'){
     if(action==='carbon')return has('serviceCarbon')?{line:'탄소 인수지를 꺼낸 자리다.'}:{item:'serviceCarbon',sound:'paper',note:'field-case-separate-carbon',line:'미정 씨 글씨야. 「2023년 11월 4일, 23:44, 지하 내선 재수신. 응답석 01.」 정우가 숨진 해의 인계 기록과는 다른 봉투야. 취소 뒤에 전화가 한 번 더 왔었다고?'};
@@ -61,16 +49,24 @@ export function fieldCaseAction(s, action, choice) {
       return {title:'당직실의 나무 의자',line:'의자는 시계 쪽을 향해 있다. 컵 밑에만 마른 물자국이 남아 있다. 시계는 19분을 지나고 있다.'};
     }
     flags.shadowRoomChanged=true;
-    return {title:'당직실의 나무 의자',note:'shadow-room-changed',line:'의자가 벽을 마주 보고 있다. 컵 밑의 고리가 바닥까지 이어져 옆으로 번졌다. 시계 초침은 멎었는데, 벽 뒤에서 한 박자씩 계속 들린다.',sound:'shadowLateTick'};
+    return {title:'당직실의 나무 의자',note:'shadow-room-changed',line:'의자가 돌아서 있다. 방금까지 누가 앉아 있었는지 자리가 젖었다. 물자국은 문턱 쪽으로 이어진다.\n\n등받이에 손을 얹자 손바닥 아래서 똑, 똑, 똑.\n\n“언니, 그때 정말 문이 열린 걸 봤어?”\n\n…아니. 난 전화로 열렸다고만 했어. 정우 씨가 안에서 문을 밀고 있었는데.',sound:'shadowLateTick'};
   }
   if(action==='clock')return {title:'당직실 벽시계',line:flags.fieldCasePlayed?'초침이 19분에서 멎었다. 유리 안쪽에 물방울이 맺혀 있다.':'초침이 고르게 움직인다. 의자 옆의 머그컵이 비어 있다.',sound:flags.fieldCasePlayed?'shadowLateTick':'shadowDryTick'};
   if(action==='cassette')return has('caseCassette')||flags.fieldCasePlayed?{line:'재생기에 넣으려고 꺼낸 카세트의 케이스다.'}:{item:'caseCassette',note:'field-case-tape-origin',line:'재생기 옆에 R-24 카세트가 놓여 있어. 테이프는 멈춰 있는데… 상자 안에서 누가 세 번 두드렸어.'};
   if(action==='nameplate')return has('caseNameplate')||flags.shadowNameHung?{line:'문패가 놓여 있던 자리에 물자국만 남았다.'}:{item:'caseNameplate',sound:'paper',note:'shadow-nameplate',line:'헝겊 속에 복례의 문패가 들어 있어. 바깥에서 본 그림자가 손을 댔던 자리와 못 구멍이 맞겠다.'};
   if(action==='oldSite'){
     flags.shadowSiteRead=true;
-    return {title:'철거 전 집터 기록과 서윤의 메모',note:'shadow-old-site',line:`1977년 여름, 이 자리는 골목 끝 한복례의 집이었다. 큰물이 마당을 덮던 날, 대피 명부에는 ‘안에 사람 없음’이라고 쓰였다. 이웃은 마지막까지 문 안쪽에서 세 번씩 두드리는 소리를 들었다. 이후 아파트를 지을 때 그 집의 문턱돌과 쇠빗장을 지하 점검문에 다시 썼다.
+    return {title:'철거 전 집터 기록과 서윤의 메모',note:'shadow-old-site',line:`1977년 여름. 물에 잠긴 골목 끝집. 대문에는 흰 실이 감겨 있고, 문패엔 한복례라고 쓰여 있다. 사진 아래 대피 명부에는 ‘빈집’ 두 글자뿐이다.
 
-사진 뒷면에 서윤의 글씨가 있다. 「응답이 없는데도 비었다고 적은 거야. 언니, 또 안에서 누가 부르면 문 앞까지 와 줘. 세 번 두드리면 세 번 답하는 집이었대.」`};
+사진을 뒤집었다.
+
+「언니, 여기 살던 할머니는 귀가 어두워서 문을 세 번씩 두드렸대. 밖에서 세 번 받아 주면 안심하고 나오셨고. 그날은 구조대가 명부만 보고 그냥 지나갔어.」
+
+「이 집을 헐고 아파트를 지을 때 문턱이랑 빗장을 그대로 지하로 옮겼대. 사진에 보이는 저 못 자국, 우리 설비실 문에도 있어.」
+
+맨 아래에는 급히 눌러쓴 한 줄이 있었다.
+
+「정우 아저씨가 갇힌 날 녹음 좀 들어 봐. 전화가 끊긴 다음부터.」`};
   }
   if(action==='whiteThread')return has('caseWhiteThread')?{line:'빗장 고정용 흰 실을 꺼낸 자리다.'}:{item:'caseWhiteThread',sound:'clothHide',note:'shadow-white-thread',line:'문턱돌과 함께 묶여 있던 흰 실. 미정 씨가 붙인 글씨가 남아 있어. 「문패를 먼저 달고, 빗장은 열린 쪽에 묶어 둘 것. 물에 갇힌 사람을 기다릴 때 그 집에서 하던 방식.」'};
   if(action==='threshold'){
@@ -84,7 +80,7 @@ export function fieldCaseAction(s, action, choice) {
       if(!has('caseNameplate'))return {line:'문 위에 낡은 못 하나만 남아 있다. 사진 옆에 접힌 헝겊이 있었지. 거기부터 살펴보자.'};
       if(choice!=='hang')return {line:'문 위 못의 녹 자국이 복례의 문패와 맞아. 먼저 이름부터 돌려놓자.',choices:[['복례의 문패를 건다','hang']]};
       flags.shadowNameHung=true;
-      return {line:'문패가 못에 걸렸다. 문턱 너머에서 세 번, 아주 천천히 두드렸다.',sound:'shadowKnock',remove:'caseNameplate'};
+      return {line:'문패가 못에 걸렸다. 문 안쪽에서 노인의 목소리가 들렸다. “누가 또 우리 집을 비었다고 그래. 나 여기 있는데.”',sound:'shadowKnock',remove:'caseNameplate'};
     }
     if(!flags.shadowLatchHeld){
       if(!has('caseWhiteThread'))return {line:'빗장을 열어도 저절로 돌아와. 근처 수선함에서 열린 채 묶을 흰 실을 찾아보자.'};
@@ -92,7 +88,7 @@ export function fieldCaseAction(s, action, choice) {
       flags.shadowLatchHeld=true;
       return {line:'실을 묶자 문턱 너머가 조용해졌다. 기다리고 있어. 내가 듣고 있다는 걸 알려 줄 차례야.',sound:'clothHide',remove:'caseWhiteThread'};
     }
-    if(choice!=='answer')return flags.shadowHouseEscaped?{line:'돌아온 문턱에서 다시 세 번 두드렸다. 안쪽에는 사람 하나가 겨우 설 만큼 자리가 비어 있다.',choices:[['세 번 두드리고 열린 문 앞에서 답한다','answer']]}:{line:'세 번 두드리자 문 저편에서 빗소리가 났다. 고개를 들자 지하 벽이 있던 자리에 낯선 마당이 보였다.',choices:[['세 번 두드리고 문 너머를 본다','answer']]};
+    if(choice!=='answer')return flags.shadowHouseEscaped?{line:'두 번째로 대문을 넘고서야 보였다. 문 안쪽엔 할머니가, 바깥엔 서윤이가 서 있다. 두 사람 사이로 정우 씨의 긴 팔이 뻗어 있다. 정우 씨가 문을 밀 때마다 팔이 빗장처럼 길어져 도로 문을 닫는다.\n\n그날도 누군가 밖에서 이걸 잡아 줬어야 했어. 내가 여기 있을게.',choices:[['세 번 두드리고 열린 문 앞에서 답한다','answer']]}:{line:'문틈으로 빗물이 쏟아졌다. 사진 속 마당이다. 대문 앞에서 서윤이가 맨발로 서 있다. 입술만 움직이는데 목소리가 내 등 뒤에서 들린다. “언니, 나 그날부터 계속 여기서 문 열어 주고 있어. 근데 나가도 자꾸 이 집이야.”',choices:[['세 번 두드리고 문 너머를 본다','answer']]};
     if(!flags.shadowHouseEscaped)return {enterHouse:true};
     return {release:true,line:'들었어요. 문 열어 놨어요. 이제 나오셔도 돼요.'};
   }

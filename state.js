@@ -1,15 +1,15 @@
-import {phases as casePhases} from './sealed-case-data.js?v=344f5b0fb41d';
-import {CASE_ITEMS} from './field-case.js?v=344f5b0fb41d';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=344f5b0fb41d';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=344f5b0fb41d';
-import {SHADOW_ITEMS} from './shadow-route.js?v=344f5b0fb41d';
-import {MEMENTOS} from './mementos.js?v=344f5b0fb41d';
-import {canPreserve} from './chapter1-route.js?v=344f5b0fb41d';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=344f5b0fb41d';
-import {validInvestigation} from './investigation.js?v=344f5b0fb41d';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=344f5b0fb41d';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=344f5b0fb41d";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=344f5b0fb41d";
+import {phases as casePhases} from './sealed-case-data.js?v=0a4eabaf7375';
+import {CASE_ITEMS} from './field-case.js?v=0a4eabaf7375';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=0a4eabaf7375';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=0a4eabaf7375';
+import {SHADOW_ITEMS} from './shadow-route.js?v=0a4eabaf7375';
+import {MEMENTOS} from './mementos.js?v=0a4eabaf7375';
+import {canPreserve} from './chapter1-route.js?v=0a4eabaf7375';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=0a4eabaf7375';
+import {validInvestigation} from './investigation.js?v=0a4eabaf7375';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=0a4eabaf7375';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=0a4eabaf7375";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=0a4eabaf7375";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),

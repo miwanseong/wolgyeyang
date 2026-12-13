@@ -1,7 +1,7 @@
-import {hauntEligible} from './haunt-causality.js?v=344f5b0fb41d';
-import {chooseRelayHunter,hollowStage} from './hollow-art.js?v=344f5b0fb41d';
-import {bindWatcher} from './encounters.js?v=344f5b0fb41d';
-import {canMove,findPath} from './world.js?v=344f5b0fb41d';
+import {hauntEligible} from './haunt-causality.js?v=0a4eabaf7375';
+import {chooseRelayHunter,hollowStage} from './hollow-art.js?v=0a4eabaf7375';
+import {bindWatcher} from './encounters.js?v=0a4eabaf7375';
+import {canMove,findPath} from './world.js?v=0a4eabaf7375';
 export class RandomHunt{
  constructor(random=Math.random){this.random=random;this.reset();}
  reset(s=null){this.state=s;this.delay=45+this.random()*45;this.rest=0;this.wasBusy=false;this.lastKind=null;this.watcherDelay=5;}

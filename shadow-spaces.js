@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=344f5b0fb41d';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=0a4eabaf7375';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,10,3,8],
@@ -22,7 +22,7 @@ export function addShadowSpaces(M,map,prop,door){
  archive.objects.push(prop('case-threshold','detail',18.15,19.8,'세 번 두드리는 옛 문턱',{caseAction:'threshold',ritualArt:true,solid:false,reach:65,mount:true,facing:'west',caseFacing:'west'}));
  exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-nameplate','detail',10.15,17.9,'헝겊에 싸 둔 옛 문패','nameplate',4,15,{solid:false});
- exhibit('case-cassette','detail',18.25,14.2,'R-24 카세트 케이스','cassette',4,14,{solid:false});
+ exhibit('case-cassette','detail',18.25,14.2,'R-24 카세트 케이스','cassette',4,14);
  exhibit('case-watch-chair','chair',7.6,13.2,'당직실의 나무 의자','chair',3,18,{roomHauntProp:'chair',back:9,front:6,reach:62});
  exhibit('case-watch-clock','detail',7.6,9.55,'당직실 벽시계','clock',5,11,{roomHauntProp:'clock',mount:true,facing:'north',solid:false});
  exhibit('case-report','cabinet',5.95,10.75,'사고 종결서 보관장','report',1,20);
@@ -70,8 +70,8 @@ export function addShadowSpaces(M,map,prop,door){
  }));
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
  Object.assign(wall,{name:'벽돌 사이의 옛 출입구',shadowEntry:true,reach:105});delete wall.exploreSealed;
- wall.description='철거 때 복도 쪽 문만 벽돌로 메웠다. 맞은편 점검문은 공동 세탁실 뒤 건조 마당 점검계단으로 내려가면 닿는다. 유난히 닳은 문턱돌은 아파트를 짓기 전 옛집에서 옮겨 왔다.';
- m.objects.push(door('shadow-archive-access',5.5,12,'옛 출입구 안쪽 점검문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true}));
+ wall.description='벽돌 사이로 물이 조금씩 배어 나온다. 손을 대자 안쪽에서 세 번, 손끝을 마주 두드렸다.';
+ m.objects.push(door('shadow-archive-access',5.5,12,'낡은 철문',caseMap,caseEntry,{facing:'east',doorType:'service',stopPursuit:true}));
 
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{smallBoiler:true,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
  put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{smallPump:true,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
