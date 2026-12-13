@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=533982effe0b';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=344f5b0fb41d';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,10,3,8],
@@ -22,20 +22,19 @@ export function addShadowSpaces(M,map,prop,door){
  archive.objects.push(prop('case-threshold','detail',18.15,19.8,'세 번 두드리는 옛 문턱',{caseAction:'threshold',ritualArt:true,solid:false,reach:65,mount:true,facing:'west',caseFacing:'west'}));
  exhibit('case-dispatch','detail',16.2,17.65,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
  exhibit('case-nameplate','detail',10.15,17.9,'헝겊에 싸 둔 옛 문패','nameplate',4,15,{solid:false});
- exhibit('case-cassette','detail',18.2,15.4,'달그락거리는 카세트 케이스','cassette',4,14,{solid:false});
+ exhibit('case-cassette','detail',18.25,14.2,'R-24 카세트 케이스','cassette',4,14,{solid:false});
  exhibit('case-watch-chair','chair',7.6,13.2,'당직실의 나무 의자','chair',3,18,{roomHauntProp:'chair',back:9,front:6,reach:62});
  exhibit('case-watch-clock','detail',7.6,9.55,'당직실 벽시계','clock',5,11,{roomHauntProp:'clock',mount:true,facing:'north',solid:false});
- exhibit('case-report','cabinet',6.35,10.65,'사고 종결서 보관장','report',1,20);
+ exhibit('case-report','cabinet',5.95,10.75,'사고 종결서 보관장','report',1,20);
  exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
- exhibit('case-review','desk',8.15,14.3,'기록 정리 작업대','review',3,30);
- exhibit('case-mijeong','desk',5.7,11.4,'초동 진술 열람대','mijeong',4,22);
- exhibit('case-log','monitor',17.6,10.7,'조작 기록 출력 단말','log',5,24);
- exhibit('case-dohyun','desk',20.6,10.7,'설비 소견 파일대','dohyun',6,22);
- exhibit('case-movement','cabinet',16.8,10.65,'출입 기록 보관장','movement',7,22);
- exhibit('case-audio','player',20.25,14.2,'비상 내선 재생기 R-24','audio',8,25);
- exhibit('case-switch','panel',22.65,12.25,'벽면 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
+ exhibit('case-review','desk',9.45,15.9,'기록 정리 작업대','review',3,30);
+ exhibit('case-mijeong','desk',6,15.9,'초동 진술 열람대','mijeong',4,22);
+ exhibit('case-log','monitor',19.35,10.7,'조작 기록 출력 단말','log',5,24);
+ exhibit('case-dohyun','desk',21.8,10.7,'설비 소견 파일대','dohyun',6,22);
+ exhibit('case-movement','cabinet',16.85,10.7,'출입 기록 보관장','movement',7,22);
+ exhibit('case-audio','player',20.1,14.2,'비상 내선 재생기 R-24','audio',8,25);
+ exhibit('case-switch','panel',22.65,12.25,'내선 보존 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
  exhibit('case-deletion','cabinet',21.8,16.05,'수정 이력 철제 서가','deletion',10,25);
- exhibit('case-exit-sign','detail',14.35,22.85,'복도 유도등',undefined,12,16,{solid:false,decorativeOnly:true});
  const house=M[houseMap]=map(houseMap,'문턱 너머 · 물 잠긴 옛집',34,26,'wood',[
   [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],
  ]);

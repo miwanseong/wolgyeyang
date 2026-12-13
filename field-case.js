@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=533982effe0b';
+import {phases, records} from './sealed-case-data.js?v=344f5b0fb41d';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -110,9 +110,9 @@ export function fieldCaseAction(s, action, choice) {
   if (index !== -1) {
     if (action!=='audio'&&index > stage) return {line:'자료가 봉인돼 있다. 앞선 기록에서 이어지는 번호를 먼저 확인하자.'};
     if (action === 'audio' && !flags.fieldCaseRead_audio && !flags.fieldCasePlayed) {
-      if (!flags.shadowRoomObserved)return {line:'재생 버튼 위에 손을 얹자, 옆 당직실에서 초침 소리가 들렸다. 아직 테이프가 돌아가기 전이다.'};
-      if (!has('caseCassette')) return {line:'테이프가 들어갈 자리가 비었다. 재생기 옆 케이스를 확인하자.'};
-      if (!flags.fieldCaseLine) return {line:'재생기가 켜지지 않는다. 도현의 장치 소견과 벽의 회선 선택반을 확인하자.'};
+      if (!flags.shadowRoomObserved)return {line:'재생 버튼을 누르려는데 왼쪽 당직실에서 의자 끄는 소리가 났어. 먼저 그 나무 의자부터 살펴보자.'};
+      if (!has('caseCassette')) return {line:'테이프가 들어갈 자리가 비었다. 재생기 바로 왼쪽에 있는 R-24 케이스를 열어 보자.'};
+      if (!flags.fieldCaseLine) return {line:'재생기가 켜지지 않는다. 오른쪽 벽 회선 선택반에서 내선 보존 스위치를 올려야겠어.'};
       return {replay:true};
     }
     flags['fieldCaseRead_' + action] = true;
@@ -133,8 +133,8 @@ export function fieldCaseAction(s, action, choice) {
 export function caseObjective(s) {
   if(s.flags.shadowReleased)return '폐쇄 설비 전실 · 그림자가 열어 둔 문으로 복도에 돌아간다';
   if(!s.flags.shadowSiteRead)return '폐쇄 설비 전실 · 아파트 공사 전 집터 기록을 살핀다';
-  if(!s.flags.fieldCaseLine)return '통신 조작실 · 내선 보존 회선을 켠다';
-  if(!s.flags.shadowRoomObserved&&!s.flags.fieldCasePlayed)return '야간 당직실 · 옆방에서 나는 소리의 출처를 확인한다';
+  if(!s.flags.fieldCaseLine)return '통신 조작실 · 오른쪽 벽에서 내선 보존 회선을 켠다';
+  if(!s.flags.shadowRoomObserved&&!s.flags.fieldCasePlayed)return '왼쪽 야간 당직실 · 나무 의자를 조사한다';
   if(!s.flags.fieldCasePlayed)return s.bag.includes('caseCassette')?'통신 조작실 · R-24 카세트를 재생한다':'통신 조작실 · 재생기 옆 카세트 케이스를 살핀다';
   if(s.flags.shadowRoomObserved&&!s.flags.shadowRoomChanged)return '야간 당직실 · 초침 소리가 나던 곳으로 돌아간다';
   return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';

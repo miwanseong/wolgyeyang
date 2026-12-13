@@ -1,4 +1,4 @@
-import {clearSegment} from './world.js?v=533982effe0b';
+import {clearSegment} from './world.js?v=344f5b0fb41d';
 
 export class HollowPressure{
  constructor(){this.reset();}
