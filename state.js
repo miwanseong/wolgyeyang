@@ -1,15 +1,15 @@
-import {phases as casePhases} from './sealed-case-data.js?v=e53a356eb4b8';
-import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=e53a356eb4b8';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=e53a356eb4b8';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=e53a356eb4b8';
-import {SHADOW_ITEMS} from './shadow-route.js?v=e53a356eb4b8';
-import {MEMENTOS} from './mementos.js?v=e53a356eb4b8';
-import {canPreserve} from './chapter1-route.js?v=e53a356eb4b8';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=e53a356eb4b8';
-import {validInvestigation} from './investigation.js?v=e53a356eb4b8';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=e53a356eb4b8';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=e53a356eb4b8";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=e53a356eb4b8";
+import {phases as casePhases} from './sealed-case-data.js?v=2dfefde2059f';
+import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=2dfefde2059f';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=2dfefde2059f';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=2dfefde2059f';
+import {SHADOW_ITEMS} from './shadow-route.js?v=2dfefde2059f';
+import {MEMENTOS} from './mementos.js?v=2dfefde2059f';
+import {canPreserve} from './chapter1-route.js?v=2dfefde2059f';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=2dfefde2059f';
+import {validInvestigation} from './investigation.js?v=2dfefde2059f';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=2dfefde2059f';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=2dfefde2059f";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=2dfefde2059f";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),

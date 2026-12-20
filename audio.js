@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=e53a356eb4b8';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=2dfefde2059f';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',
@@ -27,10 +27,10 @@ export const TRACKS = {
 export const FOOTSTEP_GROUPS={wood:['stepWood0','stepWood1','stepWood2','stepWood3'],carpet:['stepCarpet0','stepCarpet1','stepCarpet2','stepCarpet3'],water:['stepWater0','stepWater1'],concrete:['stepConcrete0','stepConcrete1','stepConcrete2','stepConcrete3']};
 const voiceFiles = Object.fromEntries([
   'tape-seoyun','tape-jeongwoo','tape-seoha','intercom-first','intercom-question',
-  'intercom-reply','surrender','preserve','denial','washer-startle','r24-intercom','jeongwoo-intro-seoha',...spokenVoiceIds,
+  'intercom-reply','surrender','preserve','denial','demolition-gasp','washer-startle','r24-intercom','jeongwoo-intro-seoha',...spokenVoiceIds,
 ].map(id=>['voice-'+id,'voice/'+id+'.ogg']));
 export const EFFECTS = {
-  returnBell:"door-bell.wav",
+  demolition:"demolition-rumble.ogg",returnBell:"door-bell.wav",
   shadowDryTick:"shadow-dry-tick.ogg",shadowLateTick:"shadow-late-tick.ogg",
   laundryRise:"laundry-rise.wav",laundryDrain:"laundry-drain.wav",
   ...voiceFiles,
@@ -70,7 +70,7 @@ export const EFFECTS = {
   glass: "sfx_glass_breaking.mp3",
 };
 const EFFECT_VARIANTS={paper:['paper','paperAlt'],dice:['dice']};
-export const EFFECT_MIX={mirrorScream:{gain:.6,duration:1.25,fade:.18,cooldown:5,duck:.55},chaseScream:{gain:.63,duration:1.25,fade:.14,cooldown:5,duck:.7},shutter:{gain:.8,duration:3.2,fade:.08,cooldown:3},checkSuccess:{gain:1.3,duration:1.5},checkFailure:{gain:1.3,duration:1.5},mirrorLaugh:{gain:.65,duration:1.8,fade:.1,cooldown:15,duck:.6},giggle:{gain:.4,duration:1.1,fade:.1,cooldown:45},doorClose:{gain:.8,duration:1.8,fade:.08},fireDoor:{gain:.7,duration:1,fade:.06},fireDoorClose:{gain:.65,duration:1,fade:.08},heartbeat:{gain:.65,duration:1,cooldown:.95},apparition:{gain:.65,duration:3,fade:.25,cooldown:12,duck:.75},rush:{gain:.7,duration:.7,fade:.06,cooldown:.6},scrape:{gain:.6,duration:.7,fade:.05,cooldown:.25},bloodDrip:{gain:.55,duration:.4,fade:.05,cooldown:.3},scream:{gain:.42,duration:2.4,fade:.2,cooldown:8,duck:.38},screamAlt:{gain:.55,duration:2.4,fade:.2,cooldown:8,duck:.38},whisper:{gain:.38,duration:4.8,fade:.3,cooldown:45,duck:.65},lighter:{gain:.8,duration:.6,cooldown:.65}};
+export const EFFECT_MIX={demolition:{gain:1,duration:6,fade:.3,duck:.06},mirrorScream:{gain:.6,duration:1.25,fade:.18,cooldown:5,duck:.55},chaseScream:{gain:.63,duration:1.25,fade:.14,cooldown:5,duck:.7},shutter:{gain:.8,duration:3.2,fade:.08,cooldown:3},checkSuccess:{gain:1.3,duration:1.5},checkFailure:{gain:1.3,duration:1.5},mirrorLaugh:{gain:.65,duration:1.8,fade:.1,cooldown:15,duck:.6},giggle:{gain:.4,duration:1.1,fade:.1,cooldown:45},doorClose:{gain:.8,duration:1.8,fade:.08},fireDoor:{gain:.7,duration:1,fade:.06},fireDoorClose:{gain:.65,duration:1,fade:.08},heartbeat:{gain:.65,duration:1,cooldown:.95},apparition:{gain:.65,duration:3,fade:.25,cooldown:12,duck:.75},rush:{gain:.7,duration:.7,fade:.06,cooldown:.6},scrape:{gain:.6,duration:.7,fade:.05,cooldown:.25},bloodDrip:{gain:.55,duration:.4,fade:.05,cooldown:.3},scream:{gain:.42,duration:2.4,fade:.2,cooldown:8,duck:.38},screamAlt:{gain:.55,duration:2.4,fade:.2,cooldown:8,duck:.38},whisper:{gain:.38,duration:4.8,fade:.3,cooldown:45,duck:.65},lighter:{gain:.8,duration:.6,cooldown:.65}};
 export class AudioDirector {
   constructor(onError = () => {}) {
     this.ctx = null;
@@ -108,7 +108,7 @@ export class AudioDirector {
     this.enabled = true;
     this.apply();
     this.play(cue);
-    for(const name of ["threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-redlight-intro","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
+    for(const name of ["demolition","voice-demolition-gasp","threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-redlight-intro","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
     if(!this.enabled){this.stopMotionLoops();this.stopVoice();}
