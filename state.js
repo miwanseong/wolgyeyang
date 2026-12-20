@@ -1,15 +1,15 @@
-import {phases as casePhases} from './sealed-case-data.js?v=6274a0d87eab';
-import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=6274a0d87eab';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=6274a0d87eab';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=6274a0d87eab';
-import {SHADOW_ITEMS} from './shadow-route.js?v=6274a0d87eab';
-import {MEMENTOS} from './mementos.js?v=6274a0d87eab';
-import {canPreserve} from './chapter1-route.js?v=6274a0d87eab';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=6274a0d87eab';
-import {validInvestigation} from './investigation.js?v=6274a0d87eab';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=6274a0d87eab';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=6274a0d87eab";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=6274a0d87eab";
+import {phases as casePhases} from './sealed-case-data.js?v=57f8a25ad4f3';
+import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=57f8a25ad4f3';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=57f8a25ad4f3';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=57f8a25ad4f3';
+import {SHADOW_ITEMS} from './shadow-route.js?v=57f8a25ad4f3';
+import {MEMENTOS} from './mementos.js?v=57f8a25ad4f3';
+import {canPreserve} from './chapter1-route.js?v=57f8a25ad4f3';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=57f8a25ad4f3';
+import {validInvestigation} from './investigation.js?v=57f8a25ad4f3';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=57f8a25ad4f3';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=57f8a25ad4f3";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=57f8a25ad4f3";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -127,7 +127,7 @@ export function restore(raw) {
     s.x=13.5*32;s.y=15.5*32;s.flags.relocated=true;
   }
   if(!canMove(worldFor(s),s.x,s.y)) {
-    if(s.layout===20&&!['shadowArchive','shadowHouse','apartment','unit102','unit103','unit104'].includes(s.map))throw Error("가구 내부의 저장 위치");
+    if(s.layout===20&&!['oldBoiler','shadowArchive','shadowHouse','apartment','unit102','unit103','unit104'].includes(s.map))throw Error("가구 내부의 저장 위치");
     let best=null;
     const map=worldFor(s);
     for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){

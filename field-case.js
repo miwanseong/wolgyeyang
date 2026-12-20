@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=6274a0d87eab';
+import {phases, records} from './sealed-case-data.js?v=57f8a25ad4f3';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -7,7 +7,7 @@ export const houseReturn=[22,21.4];
 export const caseEntry = [13, 21];
 export const caseReturn = [7.1, 12.2];
 export const caseHallEntry=[10.15,21];
-export const caseHallReturn=[6.5,11.5];
+export const caseHallReturn=[4.65,11.34];
 
 export function nearShadowDoor(s, door, distance) {
   return s.map === 'serviceHall' && !s.flags.chapter2
@@ -77,7 +77,9 @@ export function shadowJournal(s){
   return lines.length>1?lines.join('\n\n'):'';
 }
 
+const bookClue='「귀로부는 보일러 왼쪽 열쇠 인계함에 숨겼어. 펌프 오른쪽에서 전원을 내리고 왼쪽 벽의 걸쇠를 당겨. 맨 아래 줄, 왼쪽에서 세 번째 열쇠표 뒤야.」';
 export function updatedShadowNote(id,text){
+  if(id==='stair-book'&&!text.includes('열쇠표'))return text+'\n\n'+bookClue;
   if(id==='shadow-old-site'&&text.includes('정우 아저씨가 갇힌 날'))return siteRecord;
   if(id==='shadow-room-changed'&&text.includes('정우 씨가 안에서'))return chairMemory;
   if(id==='field-case-tape-origin'&&text.includes('상자 안에서'))return '미정의 쪽지 · 2024년 11월 4일. R-24는 정우가 설비 전실에서 걸었던 전화다. 녹음이 끝난 뒤 당직실에서 의자 끄는 소리가 들렸다.';
@@ -93,12 +95,31 @@ export function fieldCaseAction(s, action, choice) {
   if(s.map==='oldBoiler'){
     if(action==='stairBook')return {
       title:'서윤의 작은 수첩',item:'stairBook',note:'stair-book',
-      line:'2023년 11월 3일 · 서윤의 수첩\n\n「언니, 어제 설비실에서 길을 잃었어. 혹시 나 찾으러 오면 이 길로 와. 책상 오른쪽을 지나 왼쪽 철문으로 들어가. 거기서 보일러 쪽으로 쭉 가면 문이 하나 더 있어.」\n\n대문 그림 밑에 빨간 점이 셋 찍혀 있다.\n\n「처음엔 할머니가 날 따라오는 줄 알았어. 근데 내가 대문을 넘으려니까 내 소매를 잡고 그러셨어. 같이 가자고. 무서워서 나 혼자 뛰어나왔어. 다시 찾아가려고 실을 풀어 뒀어.」'
+      line:'2023년 11월 3일 · 서윤의 수첩\n\n「언니, 어제 설비실에서 길을 잃었어. 혹시 나 찾으러 오면 이 길로 와. 책상 오른쪽을 지나 왼쪽 철문으로 들어가. 거기서 보일러 쪽으로 쭉 가면 문이 하나 더 있어.」\n\n대문 그림 밑에 빨간 점이 셋 찍혀 있다.\n\n「처음엔 할머니가 날 따라오는 줄 알았어. 근데 내가 대문을 넘으려니까 내 소매를 잡고 그러셨어. 같이 가자고. 무서워서 나 혼자 뛰어나왔어. 다시 찾아가려고 실을 풀어 뒀어.」\n\n'+bookClue
     };
-    if(action==='returnCharm')return {
+    const collected=has('returnCharm')||s.flags.charmPlaced;
+    if(action==='keyPower'){
+      if(s.flags.keyPowerOff||collected)return {line:'열쇠 인계함 전원은 내려가 있다.'};
+      s.flags.keyPowerOff=true;
+      return {sound:'caseSwitch',line:'붉은 불이 꺼졌다. 보일러 건너편, 왼쪽 벽에서 금속이 풀리는 소리가 났다.'};
+    }
+    if(action==='keyLatch'){
+      if(s.flags.keyBoxOpen||collected)return {line:'걸쇠가 끝까지 내려가 있다. 위쪽 벽의 열쇠 인계함이 열려 있다.'};
+      if(!s.flags.keyPowerOff)return {line:'손잡이가 움직이지 않는다. 「순환 펌프 오른쪽에서 인계함 전원을 먼저 차단할 것.」',sound:'puzzleTurn'};
+      s.flags.keyBoxOpen=true;
+      return {line:'걸쇠를 당기자 위쪽 벽에 달린 인계함이 열렸다. 안에서 열쇠들이 한꺼번에 부딪쳤다.',sound:'fireDoor'};
+    }
+    if(action==='returnCharm'){
+      if(collected)return {line:'세 번째 열쇠표에 종이가 눌렸던 자국만 남았다.'};
+      if(!s.flags.keyBoxOpen)return {line:s.flags.keyPowerOff?'전원은 내려갔다. 인계함 아래 왼쪽 벽의 수동 걸쇠가 아직 걸려 있다.':'인계함 문이 잠겼다. 전원선이 오른쪽 순환 펌프 옆 스위치까지 이어져 있다.',sound:'puzzleTurn'};
+      if(!has('stairBook'))return {line:'열쇠표 뒷면마다 접은 종이가 붙어 있다. 함 안쪽에 서윤이 글씨가 있다. 「언니, 몇 번째였는지 잊어버릴까 봐 계단 옆 수첩에 그려 놨어.」'};
+      if(!choice)return {line:'두 줄로 걸린 열쇠마다 종이가 접혀 있다. 서윤이가 가리킨 열쇠표는 어느 쪽이었지?',choices:[['윗줄 세 번째','upper'],['아랫줄 두 번째','second'],['아랫줄 세 번째','third']]};
+      if(choice!=='third')return {line:'빈 종이다. 손을 떼자 바로 옆 열쇠가 혼자 흔들리기 시작했다.',sound:'shadowKnock'};
+      return {sound:'paper',
       title:'세 번 접은 부적',item:'returnCharm',note:'return-charm',
       line:'부적 뒷면에 서윤이가 연필로 화살표를 그렸다.\n\n「귀로부. 밖으로 나갈 문에 붙이는 거래. 맨 왼쪽 낡은 철문에 붙여 줘. 그쪽에서 보면 할머니 댁 대문에 달려 있을 거야.」'
     };
+    }
     if(action==='returnBell')return {
       title:'붉은 끈의 놋방울',item:'returnBell',note:'return-bell',sound:'returnBell',
       line:'방울을 떼자 복도 끝에서 끌리던 발소리가 뚝 멎었다. 끈에 감긴 종이를 폈다.\n\n「뒤에서 달려오는 소리가 들리면 이걸 울려. 잠깐은 멈춰. 그때 할머니 손을 꼭 잡고 뛰어.」'
@@ -136,7 +157,7 @@ export function fieldCaseAction(s, action, choice) {
     flags.shadowSiteRead=true;
     return {title:'옛 집터 사진과 서윤의 메모',note:'shadow-old-site',line:siteRecord};
   }
-  if(action==='whiteThread')return has('caseWhiteThread')||flags.shadowLatchHeld?{line:'빗장 고정용 흰 실을 꺼낸 자리다.'}:{item:'caseWhiteThread',sound:'clothHide',note:'shadow-white-thread',line:'반짇고리 안에 감아 둔 흰 실. 미정 씨가 붙인 글씨가 남아 있어. 「문패를 먼저 달고, 빗장은 열린 쪽에 묶어 둘 것. 물에 갇힌 사람을 기다릴 때 그 집에서 하던 방식.」'};
+  if(action==='whiteThread')return has('caseWhiteThread')||flags.shadowLatchHeld?{title:'빈 반짇고리',line:'실패가 있던 칸에 둥근 먼지 자국만 남았다.'}:{item:'caseWhiteThread',sound:'clothHide',note:'shadow-white-thread',line:'반짇고리 안에 감아 둔 흰 실. 미정 씨가 붙인 글씨가 남아 있어. 「문패를 먼저 달고, 빗장은 열린 쪽에 묶어 둘 것. 물에 갇힌 사람을 기다릴 때 그 집에서 하던 방식.」'};
   if(action==='threshold'){
     if(flags.shadowReleased){
       if(flags.shadowHouseEscaped)return {line:'흰 매듭이 열린 빗장을 잡고 있다. 이제 문 안쪽에서 아무 소리도 나지 않는다.'};
@@ -253,12 +274,17 @@ export function boilerObjective(s){
   }
   if(y>19)return s.bag.includes('stairBook')?'붉은 실을 따라 책상 오른쪽으로 올라간다':'계단 왼쪽 수첩을 살피고 붉은 실을 따라 올라간다';
   if(x>22.5){
-    if(x<25&&y>15&&y<18&&!s.bag.includes('returnCharm')&&!s.flags.charmPlaced)return '왼쪽 벽의 부적을 살핀 뒤 바로 위 매듭이 달린 문으로 간다';
+
     if(y>15.5)return '책상 위쪽에서 왼쪽 벽의 붉은 매듭을 찾는다';
     if(open)return '열린 인계 전실 문으로 왼쪽 통로에 들어간다';
     return '붉은 매듭 아래 인계 전실 문을 E로 연다';
   }
   if(x>15)return '붉은 실을 따라 왼쪽 보일러실까지 간다';
+  if(s.bag.includes('stairBook')&&!s.bag.includes('returnCharm')&&!s.flags.charmPlaced){
+    if(!s.flags.keyPowerOff)return '서윤의 수첩 · 순환 펌프 오른쪽에서 인계함 전원을 내린다';
+    if(!s.flags.keyBoxOpen)return '왼쪽 벽 · 인계함 수동 걸쇠를 당긴다';
+    return '보일러 왼쪽 · 인계함의 열쇠표를 조사한다';
+  }
   if(s.bag.includes('returnCharm'))return '보일러실 왼쪽 벽의 낡은 철문에 귀로부를 붙인다';
   return '보일러실 왼쪽 벽 · 낡은 철문을 E로 연다';
 }

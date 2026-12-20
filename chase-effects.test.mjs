@@ -47,3 +47,16 @@ test('eye chase pulses only nearby and puts a brief apparition on a reachable ro
  assert.equal(fx.figure,null);
  assert.equal(fx.intensity,0);
 });
+
+import {Pursuer} from './mechanics.js';
+test('the first moving frame under direct watch starts a charge faster than sprinting even with injuries',()=>{
+ for(const body of [{},{leg:true,legs:2}]){
+  const enemy=new Pursuer(),s={map:'hall',x:110,y:180,body};
+  Object.assign(enemy,{kind:'redlight',active:true,x:340,y:180,hollowTime:20,grace:0,phaseTime:5.99,lastPlayer:{x:111,y:180}});
+  enemy.update(hall,s,1/60);
+  assert(enemy.x<=332&&enemy.punish>0);
+  let caught=false;
+  for(let i=0;i<30;i++)if(enemy.update(hall,s,1/60)==='caught'){caught=true;break;}
+  assert(caught);
+ }
+});

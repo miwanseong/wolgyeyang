@@ -1,4 +1,4 @@
-import {sight} from './world.js?v=6274a0d87eab';
+import {sight} from './world.js?v=57f8a25ad4f3';
 // Installed luminaires, not a light permanently attached to the player.
 export const LAMPS={
  shadowHouse:[[22.1,18.7,112,'fault'],[23.7,9.8,119,'fault'],[14.5,6,136,'steady']],

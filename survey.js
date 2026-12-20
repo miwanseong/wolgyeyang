@@ -1,4 +1,4 @@
-import {lockerDate} from './locker-date.js?v=6274a0d87eab';
+import {lockerDate} from './locker-date.js?v=57f8a25ad4f3';
 
 // Use the per-save calendar seed so dying or loading cannot reroll either clue.
 export function surveyPattern(s){
@@ -113,7 +113,7 @@ export function inspectSurvey(s,o,{scene,sound,say,close,finish,record,complete}
  }
  function press(i){
   if(!panel.isConnected||haunt||keys.length===4||metal&&keys.includes(i))return;
-  keys.push(i);sound.effect(metal?'caseSwitch':'thud',.85,(positions[i][0]-100)/75);
+  keys.push(i);sound.effect(metal?'ratchet':'thud',.85,(positions[i][0]-100)/75);
   draw();controls();
   message(clue+'\n'+keys.map(n=>labels[n]).join('  ·  '));
   if(keys.length<4)return;
@@ -125,7 +125,7 @@ export function inspectSurvey(s,o,{scene,sound,say,close,finish,record,complete}
     function tighten(t){
      if(!panel.isConnected)return;
      if(t-start>=(5-keys.length)*340){
-      const i=keys.pop();sound.effect('caseSwitch',.7,(positions[i][0]-100)/75);
+      const i=keys.pop();sound.effect('ratchet',.7,(positions[i][0]-100)/75);
       draw();controls();
      }
      if(keys.length)frame=requestAnimationFrame(tighten);

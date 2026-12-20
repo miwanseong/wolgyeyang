@@ -51,7 +51,7 @@ test('archive controls can be used from their working side and legacy coordinate
   const review=map.objects.find(o=>o.id==='case-review');
   const control=map.objects.find(o=>o.id==='case-switch');
   assert.equal(nearestObject(map,{...s,x:review.x,y:review.y+26})?.id,review.id);
-  assert.notEqual(nearestObject(map,{...s,x:review.x,y:review.y-25})?.id,review.id);
+  assert.equal(nearestObject(map,{...s,x:review.x,y:review.y-25})?.id,review.id);
   assert.equal(nearestObject(map,{...s,x:control.x-27,y:control.y})?.id,control.id);
   assert.notEqual(nearestObject(map,{...s,x:control.x+10,y:control.y})?.id,control.id);
   const restored=restore(JSON.stringify({...s,x:11.5*32,y:11.5*32,flags:{fieldCaseSolved0:true}}));
@@ -234,4 +234,37 @@ test('the false survey door only appears after looking through the lens and alwa
    assert(findPath(room,s,target).length,o.id);
    assert.equal(nearestObject(room,{...s,...target})?.id,o.id);
  }
+});
+
+test('the handover door blocks both approaches while closed and remains solid after reloading',()=>{
+ const s=initial();s.map='oldBoiler';
+ const door=worldFor(s).objects.find(o=>o.id==='shadow-inner-door');
+ for(const side of [-1,1]){
+  s.x=door.x+side*40;s.y=door.y;
+  const target={x:door.x-side*40,y:door.y};
+  for(const open of [false,true,false]){
+   s.flags['open_'+door.id]=open;
+   const map=worldFor(restore(JSON.stringify(s)));
+   assert.equal(canMove(map,door.x,door.y),open);
+   assert.equal(findPath(map,s,target).length>0,open);
+   assert.equal(nearestObject(map,s)?.id,door.id);
+  }
+ }
+ s.x=door.x;
+ const recovered=restore(JSON.stringify(s));
+ assert(canMove(worldFor(recovered),recovered.x,recovered.y));
+});
+test('return charm requires the notebook, isolation switch, latch and the right key tag',()=>{
+ const s=initial();s.map='oldBoiler';
+ assert(!worldFor(s).objects.some(o=>o.id==='stair-charm'));
+ const take=(action,choice)=>fieldCaseAction(s,action,choice);
+ take('keyLatch');assert(!s.flags.keyBoxOpen);
+ assert(!take('returnCharm','third').item);
+ take('keyPower');take('keyLatch');assert(s.flags.keyBoxOpen);
+ assert(!take('returnCharm','third').item);
+ s.bag.push(take('stairBook').item);
+ assert(!take('returnCharm','second').item);
+ assert.equal(take('returnCharm','third').item,'returnCharm');
+ s.bag.push('returnCharm');assert(!take('returnCharm','third').item);
+ s.bag.pop();s.flags.charmPlaced=true;assert(!take('returnCharm','third').item);
 });

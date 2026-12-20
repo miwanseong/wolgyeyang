@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=6274a0d87eab';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=57f8a25ad4f3';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,13,3,5],[18,20,2,2],[20,20,6,5],
@@ -14,7 +14,7 @@ export function addShadowSpaces(M,map,prop,door){
   {x:16,y:10,w:7,h:7,name:'B1 · 통신 조작실'},
  ];
  const exhibit=(id,kind,x,y,name,caseAction,caseArt,w,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{
-  caseAction,caseArt,w,back:14,front:6,solid:true,reach:46,caseFacing:'north',...extra,
+  caseAction,caseArt,w,back:14,front:6,solid:true,reach:46,caseFacing:kind==='desk'||kind==='chair'?'around':'north',...extra,
  }));
  archive.objects.push(door('case-hall-return',8.5,20.6,'그림자가 열었던 문 · 후면 관리 복도로','serviceHall',caseHallReturn,{stopPursuit:true,doorType:'service',facing:'east'}));
  archive.objects.push(door('case-return',13,23,'퇴역 설비실로','oldBoiler',caseReturn,{stopPursuit:true,doorType:'service'}));
@@ -55,7 +55,7 @@ export function addShadowSpaces(M,map,prop,door){
  exhibit('case-dohyun','desk',21.8,10.7,'설비 소견 파일대','dohyun',6,22);
  exhibit('case-movement','cabinet',16.85,10.7,'출입 기록 보관장','movement',7,22);
  exhibit('case-audio','player',19.7,14.35,'비상 내선 재생기 R-24','audio',8,25);
- exhibit('case-switch','panel',22.65,12.25,'내선 보존 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
+ exhibit('case-switch','panel',23,12.65,'내선 보존 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
  exhibit('case-deletion','cabinet',22,15.4,'수정 이력 철제 서가','deletion',10,25);
  const house=M[houseMap]=map(houseMap,'문턱 너머 · 물 잠긴 옛집',34,26,'wood',[
   [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],
@@ -94,9 +94,9 @@ export function addShadowSpaces(M,map,prop,door){
  // One-tile door in a partition; an L-shaped approach keeps the cabinet out of view.
  for(let y=7;y<=19;y++)m.grid[y][22]=2;m.grid[14][22]=1;
  put('stair-book','detail',25.42,21.4,'계단 옆 서윤의 수첩',{caseAction:'stairBook',charmArt:2,solid:false,reach:64});
- put('stair-charm','detail',23.15,16.35,'벽에 꽂힌 부적',{caseAction:'returnCharm',charmArt:0,mount:true,solid:false,reach:58});
+
  put('stair-bell','detail',18.6,12.25,'문틀에 걸린 놋방울',{caseAction:'returnBell',charmArt:1,mount:true,solid:false,reach:80});
- put('shadow-inner-door','door',22.5,14.5,'옛 인계 전실 문',{internalDoor:true,cells:[[22,14]],facing:'east',doorType:'service',w:13,h:20});
+ put('shadow-inner-door','door',22.5,14.5,'옛 인계 전실 문',{internalDoor:true,solid:true,cells:[[22,14]],facing:'east',doorType:'service',w:13,h:20});
  m.objects.push(door('shadow-court-back',27,25,'점검계단 · 건조 마당으로','rearCourt',[18,7],{kind:'stairs',label:'건조 마당 ↑'}));
  M.rearCourt.objects.push(door('court-shadow-stair',18,4.5,'옛 설비실 점검계단','oldBoiler',[27,23],{kind:'stairs',stopPursuit:true,label:'옛 설비실 ↓'}));
  // The condemned asbestos room remains sealed; the dry service entrance leads
@@ -112,11 +112,11 @@ export function addShadowSpaces(M,map,prop,door){
  put('shadow-boiler-a','rack',8,6.5,'철거를 기다리는 소형 보일러',{smallBoiler:true,w:30,back:31,front:10,description:'가스 밸브가 봉인되고 주 전원이 분리된 퇴역 설비. 불을 붙이거나 다시 돌릴 수 없다.'});
  put('shadow-boiler-b','rack',13,6.5,'분리된 순환 펌프',{smallPump:true,w:22,back:24,front:10,description:'배관 끝에 마개가 씌워져 있다. 펌프 아래 받침은 벽 쪽에 고정돼 있다.'});
  put('shadow-carbon-envelope','detail',9,9,'미정의 옛 통신 인계 봉투',{caseAction:'carbon',caseArt:4,w:13,h:8,solid:false});
- put('shadow-linen-kit','cabinet',8.6,13.1,'왼쪽 설비실의 천 보수함',{roomCabinet:'storage',w:15,back:14,front:8,recoveryItem:'knotThreadCase',description:'배관 손잡이를 감던 낡은 천 뭉치. 안쪽 주머니에 매듭실 한 타래가 말려 있다.'});
- put('shadow-pipe','detail',10,4.5,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});
- put('shadow-circuit','panel',14.9,9.7,'열쇠 인계함 저전압 분리 스위치',{technical:7,w:12,back:17,front:8});
- put('shadow-latch','panel',13.5,15.55,'인계함 수동 걸쇠 손잡이',{technical:7,w:10,back:15,front:7});
- put('shadow-carbon-cabinet','cabinet',10,14,'옛 열쇠 인계함',{roomCabinet:'keys',facing:'north',w:18,back:20,front:8,description:'봉인 전 마지막 점검표. 지하 설비 전실 격리문은 바깥쪽 조작반에서만 복귀할 수 있었다. 현관 셔터와는 별도 회로라고 붉은 줄이 그어져 있다.'});
+ put('shadow-linen-kit','cabinet',10.55,5.77,'배관 아래 천 보수함',{roomCabinet:'storage',facing:'north',w:17,back:22,front:8,reach:46,recoveryItem:'knotThreadCase',description:'배관 손잡이를 감던 낡은 천 뭉치. 안쪽 주머니에 매듭실 한 타래가 말려 있다.'});
+ put('shadow-pipe','detail',10.55,4.25,'봉인된 배관과 수압계',{storyArt:5,mount:true,facing:'north',solid:false,decorativeOnly:true});
+ put('shadow-circuit','panel',15.05,4.94,'인계함 전원 차단 스위치',{caseAction:'keyPower',mount:true,solid:false,facing:'north',caseFacing:'north',w:14,reach:52});
+ put('shadow-latch','panel',5,8.35,'인계함 수동 걸쇠',{caseAction:'keyLatch',mount:true,solid:false,facing:'east',w:11,reach:44});
+ put('shadow-carbon-cabinet','cabinet',6,4.94,'벽에 고정된 옛 열쇠 인계함',{caseAction:'returnCharm',mount:true,solid:false,facing:'north',caseFacing:'north',roomCabinet:'keys',w:18,reach:53});
  put('shadow-workbench','desk',26,8,'철거 설비 점검 작업대',{standardDesk:true,w:28,back:20,front:10,description:'분리한 접점과 피복을 벗긴 통신선을 작은 트레이에 나눠 두었다. 보일러 부품과 서류는 섞여 있지 않다.'});
  put('shadow-toolcart','rack',28.5,12,'봉인함 B',{exploreArt:2,w:17,back:20,front:8,description:'투명 확인창이 달린 소형 비품 봉인함. 안은 비어 있다. 옆면에 ‘카세트는 전실 재생기 옆으로 옮김’이라고 적혀 있다.'});
  put('shadow-folded-cloth','detail',25,17,'기름 묻은 정비 천',{laundryTile:5,solid:false,decorativeOnly:true,floorCloth:true});

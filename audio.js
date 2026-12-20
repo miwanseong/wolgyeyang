@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=6274a0d87eab';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=57f8a25ad4f3';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',
@@ -34,6 +34,7 @@ export const EFFECTS = {
   shadowDryTick:"shadow-dry-tick.ogg",shadowLateTick:"shadow-late-tick.ogg",
   laundryRise:"laundry-rise.wav",laundryDrain:"laundry-drain.wav",
   ...voiceFiles,
+  ratchet:'ratchet-1.ogg',ratchet2:'ratchet-2.ogg',ratchet3:'ratchet-3.ogg',ratchet4:'ratchet-4.ogg',
   caseSwitch: "case-switch.wav", caseReplay: "case-replay.wav", caseSeal: "case-seal.wav",
  threadWrap:'action_thread_wrap.wav',threadTie:'action_thread_tie.wav',headRoll:'action_head_roll.wav',
  rain:'cc0_rain_loop.ogg',shutter:'cc0_shutter.wav',wardrobe:'cc0_wardrobe.wav',ventCover:'cc0_vent_cover.wav',clothHide:'cc0_cloth.wav',valve:'cc0_vent_cover.wav',
@@ -69,7 +70,7 @@ export const EFFECTS = {
   thud: "cc0_thud.wav",
   glass: "sfx_glass_breaking.mp3",
 };
-const EFFECT_VARIANTS={paper:['paper','paperAlt'],dice:['dice']};
+const EFFECT_VARIANTS={ratchet:['ratchet','ratchet2','ratchet3','ratchet4'],paper:['paper','paperAlt'],dice:['dice']};
 export const EFFECT_MIX={demolition:{gain:1,duration:6,fade:.3,duck:.06},mirrorScream:{gain:.6,duration:1.25,fade:.18,cooldown:5,duck:.55},chaseScream:{gain:.63,duration:1.25,fade:.14,cooldown:5,duck:.7},shutter:{gain:.8,duration:3.2,fade:.08,cooldown:3},checkSuccess:{gain:1.3,duration:1.5},checkFailure:{gain:1.3,duration:1.5},mirrorLaugh:{gain:.65,duration:1.8,fade:.1,cooldown:15,duck:.6},giggle:{gain:.4,duration:1.1,fade:.1,cooldown:45},doorClose:{gain:.8,duration:1.8,fade:.08},fireDoor:{gain:.7,duration:1,fade:.06},fireDoorClose:{gain:.65,duration:1,fade:.08},heartbeat:{gain:.65,duration:1,cooldown:.95},apparition:{gain:.65,duration:3,fade:.25,cooldown:12,duck:.75},rush:{gain:.7,duration:.7,fade:.06,cooldown:.6},scrape:{gain:.6,duration:.7,fade:.05,cooldown:.25},bloodDrip:{gain:.55,duration:.4,fade:.05,cooldown:.3},scream:{gain:.42,duration:2.4,fade:.2,cooldown:8,duck:.38},screamAlt:{gain:.55,duration:2.4,fade:.2,cooldown:8,duck:.38},whisper:{gain:.38,duration:4.8,fade:.3,cooldown:45,duck:.65},lighter:{gain:.8,duration:.6,cooldown:.65}};
 export class AudioDirector {
   constructor(onError = () => {}) {
@@ -108,7 +109,7 @@ export class AudioDirector {
     this.enabled = true;
     this.apply();
     this.play(cue);
-    for(const name of ["demolition","voice-demolition-gasp","threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-redlight-intro","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
+    for(const name of ["ratchet","ratchet2","ratchet3","ratchet4","demolition","voice-demolition-gasp","threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-redlight-intro","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
     if(!this.enabled){this.stopMotionLoops();this.stopVoice();}

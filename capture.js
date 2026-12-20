@@ -1,6 +1,6 @@
-import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=6274a0d87eab';
-import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=6274a0d87eab';
-import { restore } from './state.js?v=6274a0d87eab';
+import {isRelayGhost,RELAY_POSES} from './relay-ghosts.js?v=57f8a25ad4f3';
+import {HOLLOW_POSES,drawEyeCluster} from './hollow-art.js?v=57f8a25ad4f3';
+import { restore } from './state.js?v=57f8a25ad4f3';
 
 // Validate before ranking: a damaged newer slot must not hide a usable checkpoint.
 export function checkpoints(read) {
@@ -24,11 +24,11 @@ export function capturePose(seconds) {
 export class CaptureAnimation {
   constructor(canvas){
     this.canvas=canvas;this.ctx=canvas.getContext('2d');this.time=0;
-    this.head=new Image();this.head.src='assets/rolling-head.png?v=6274a0d87eab';
-    this.image=new Image();this.image.src='assets/capture-sequence.png?v=6274a0d87eab';
-    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=6274a0d87eab';
-    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=6274a0d87eab';
-    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=6274a0d87eab';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
+    this.head=new Image();this.head.src='assets/rolling-head.png?v=57f8a25ad4f3';
+    this.image=new Image();this.image.src='assets/capture-sequence.png?v=57f8a25ad4f3';
+    this.relay=new Image();this.relay.src='assets/relay-ghosts.png?v=57f8a25ad4f3';
+    this.watcher=new Image();this.watcher.src='assets/watcher-sprites.png?v=57f8a25ad4f3';
+    this.hollow=new Image();this.hollow.src='assets/hollow-hunter.png?v=57f8a25ad4f3';this.ready=Promise.all([this.head.decode().catch(()=>{}),this.relay.decode().catch(()=>{}),this.image.decode().catch(()=>{}),this.hollow.decode().catch(()=>{}),this.watcher.decode().catch(()=>{})]);
   }
   reset(kind="jeongwoo",stage=0){this.time=0;this.kind=kind;this.stage=stage;}
   draw(dt,reduced=false){

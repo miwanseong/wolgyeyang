@@ -1,12 +1,12 @@
-import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=6274a0d87eab';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=6274a0d87eab';
-import {addShadowSpaces} from './shadow-spaces.js?v=6274a0d87eab';
-import {addExploration} from './exploration.js?v=6274a0d87eab';
-import {addStorySpaces} from './story-spaces.js?v=6274a0d87eab';
-import {MEMENTOS} from './mementos.js?v=6274a0d87eab';
-import {applyArchitecture} from './architecture.js?v=6274a0d87eab';
-import { STORY } from "./story.js?v=6274a0d87eab";
-import { addRelayChapter } from "./chapter-world.js?v=6274a0d87eab";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=57f8a25ad4f3';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=57f8a25ad4f3';
+import {addShadowSpaces} from './shadow-spaces.js?v=57f8a25ad4f3';
+import {addExploration} from './exploration.js?v=57f8a25ad4f3';
+import {addStorySpaces} from './story-spaces.js?v=57f8a25ad4f3';
+import {MEMENTOS} from './mementos.js?v=57f8a25ad4f3';
+import {applyArchitecture} from './architecture.js?v=57f8a25ad4f3';
+import { STORY } from "./story.js?v=57f8a25ad4f3";
+import { addRelayChapter } from "./chapter-world.js?v=57f8a25ad4f3";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -579,6 +579,7 @@ export const ECHO_ZONES={
 };
 export const MAPS = M;
 function caseApproach(o,s){
+ if(o.caseFacing==='around')return true;
  if(o.caseFacing==='north')return s.y>=o.y+(o.mount?3:10)&&Math.abs(s.x-o.x)<=Math.max(21,(o.w||30)+6);
  if(o.caseFacing==='west')return s.x<=o.x-10&&Math.abs(s.y-o.y)<=23;
  return true;

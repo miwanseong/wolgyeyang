@@ -1,10 +1,10 @@
-import {crawlSpeed} from './crawl-animation.js?v=6274a0d87eab';
-import {hauntEligible} from './haunt-causality.js?v=6274a0d87eab';
-import {hollowStage} from './hollow-art.js?v=6274a0d87eab';
-import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=6274a0d87eab';
-import {redLightUpdate} from './encounters.js?v=6274a0d87eab';
-import {bodyState} from './body.js?v=6274a0d87eab';
-import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=6274a0d87eab";
+import {crawlSpeed} from './crawl-animation.js?v=57f8a25ad4f3';
+import {hauntEligible} from './haunt-causality.js?v=57f8a25ad4f3';
+import {hollowStage} from './hollow-art.js?v=57f8a25ad4f3';
+import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=57f8a25ad4f3';
+import {redLightUpdate} from './encounters.js?v=57f8a25ad4f3';
+import {bodyState} from './body.js?v=57f8a25ad4f3';
+import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=57f8a25ad4f3";
 export class StillnessHaunt {
   constructor(){this.reset();}
   reset(){this.map=null;this.still=0;this.cooldown=0;this.warned=false;this.active=0;this.origin=null;}
@@ -158,7 +158,7 @@ export class Pursuer {
     }
     if(!this.doorPlan)return false;
     const {door,approach}=this.doorPlan;
-    if(Math.hypot(this.x-approach.x,this.y-approach.y)>4)this.navigate(map,approach,dt,this.kind==='hollow'?100:95);
+    if(Math.hypot(this.x-approach.x,this.y-approach.y)>4)this.navigate(map,approach,dt,this.kind==='redlight'?480:this.kind==='hollow'?100:95);
     else {this.doorWait={id:door.id,time:0,delay:door.doorType==='fire'?5.5:3.5};this.doorEvent={id:door.id,opened:false};}
     return true;
   }
