@@ -1,12 +1,12 @@
-import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=1c8d76fc8651';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=1c8d76fc8651';
-import {addShadowSpaces} from './shadow-spaces.js?v=1c8d76fc8651';
-import {addExploration} from './exploration.js?v=1c8d76fc8651';
-import {addStorySpaces} from './story-spaces.js?v=1c8d76fc8651';
-import {MEMENTOS} from './mementos.js?v=1c8d76fc8651';
-import {applyArchitecture} from './architecture.js?v=1c8d76fc8651';
-import { STORY } from "./story.js?v=1c8d76fc8651";
-import { addRelayChapter } from "./chapter-world.js?v=1c8d76fc8651";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=d316d2fa55b0';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=d316d2fa55b0';
+import {addShadowSpaces} from './shadow-spaces.js?v=d316d2fa55b0';
+import {addExploration} from './exploration.js?v=d316d2fa55b0';
+import {addStorySpaces} from './story-spaces.js?v=d316d2fa55b0';
+import {MEMENTOS} from './mementos.js?v=d316d2fa55b0';
+import {applyArchitecture} from './architecture.js?v=d316d2fa55b0';
+import { STORY } from "./story.js?v=d316d2fa55b0";
+import { addRelayChapter } from "./chapter-world.js?v=d316d2fa55b0";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {

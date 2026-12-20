@@ -1,58 +1,59 @@
-import {nightDisplay,nightSeconds} from './demolition-clock.js?v=1c8d76fc8651';
-import {lockerDate,lockerMemo,calendarClue} from './locker-date.js?v=1c8d76fc8651';
-import {spokenVoice} from './spoken-dialogue.js?v=1c8d76fc8651';
-import {crowdLine} from './crowd.js?v=1c8d76fc8651';
-import {caseMap,caseHallEntry,caseHallReturn,houseMap,houseEntry,nearShadowDoor,canFollowShadow,boilerObjective,caseObjective,shadowJournal,fieldCaseAction} from './field-case.js?v=1c8d76fc8651';
-import {rememberTitle,mountTitle} from './title-memory.js?v=1c8d76fc8651';
-import {shadowEntryPose,shadowReleasePose,shadowDoorAnchor,SHADOW_ENTRY_DURATION} from './shadow-entry.js?v=1c8d76fc8651';
-import {clearGhostOverlays} from './ghost-visual.js?v=1c8d76fc8651';
-import {AchievementNotifications} from './achievements.js?v=1c8d76fc8651';
-import {checkGoals,secretDiscovery,renderDiscoveries,GOALS} from './discoveries.js?v=1c8d76fc8651';
-import {conversationBeat} from './conversation-flow.js?v=1c8d76fc8651';
-import {dialoguePages,dialogueMode} from './dialogue.js?v=1c8d76fc8651';
-import {ContactPanel,contactRequirements} from './contact-test.js?v=1c8d76fc8651';
-import {verifyShadowRecord,completeRelayClosure,relayClosureReady} from './shadow-route.js?v=1c8d76fc8651';
-import {planWasherRecoil,recoilPoint,washerLanding} from './washer-reaction.js?v=1c8d76fc8651';
-import {ThreadWrap,threadCount,dialogGlyphs} from './play-tools.js?v=1c8d76fc8651';
-import {callFor} from './phone-calls.js?v=1c8d76fc8651';
-import {assistResident} from './npc-threat.js?v=1c8d76fc8651';
-import {prepareExploration,explorationGate,explorationAction,explorationBeat,explorationObjective,tickWasher,canReleaseWasher} from './exploration.js?v=1c8d76fc8651';
-import {learnFamilyBinding,noteManifestation} from './haunt-causality.js?v=1c8d76fc8651';
-import {prepareStoryFlow,nextStoryBeat,chooseStormResponse,storyExitBlocked,storyAction,replaceWetLight,useEmergencyLight} from './story-flow.js?v=1c8d76fc8651';
-import {ensureRun,recordDeathReturn} from './return-memory.js?v=1c8d76fc8651';
-import {ThresholdHorror} from './threshold-horror.js?v=1c8d76fc8651';
-import {MEMENTOS,MEMENTO_MONOLOGUES,collectMemento,collectedMementos,claimMementoRewards} from './mementos.js?v=1c8d76fc8651';
-import {chooseRecordRoute,beginLockEvent,tickLockEvent,releaseLock,TRAP_DOORS,routeFilm} from './route-events.js?v=1c8d76fc8651';
-import {acquireRelayMap} from './chapter.js?v=1c8d76fc8651';
-import {npcCorruption,startNpcScream,FEAR_LINES,protagonistReaction,noticeNpc} from './resident-corruption.js?v=1c8d76fc8651';
-import {advanceDistortion} from './distortion.js?v=1c8d76fc8651';
-import {hollowStage} from './hollow-art.js?v=1c8d76fc8651';
-import {isRelayGhost} from './relay-ghosts.js?v=1c8d76fc8651';
-import {collectRecovery,discoverThread} from './body.js?v=1c8d76fc8651';
-import {ArrivalScene,ROSTER,ROSTER_FOOT,routeGate,canPreserve,firstListening} from './chapter1-route.js?v=1c8d76fc8651';
-import {MirrorView,MIRROR_REACTION} from './mirror.js?v=1c8d76fc8651';
-import {mirrorVisit,canUnseal104,followsThroughExit} from './encounters.js?v=1c8d76fc8651';
-import {bodyState,bodyDescription,captureConsequence,recoverLimb,canHoldLight,lowerLightForPickup,isRecoveryItem,pickupBlocked,stowLight,toggleLightPower} from './body.js?v=1c8d76fc8651';
-import {RandomHunt} from './random-hunt.js?v=1c8d76fc8651';
-import {RoomHaunts,rememberHide} from './haunting.js?v=1c8d76fc8651';
-import {travelSound} from './audio.js?v=1c8d76fc8651';
-import {footContacts} from './gait.js?v=1c8d76fc8651';
-import {Inventory,itemIcon,itemDescription} from './inventory.js?v=1c8d76fc8651';
-import {ReasoningPanel,comparisonView} from './reasoning.js?v=1c8d76fc8651';
-import {inPuddle,witnessesEntry} from './facility.js?v=1c8d76fc8651';
-import {sanity,strain,Hallucinations} from './mental.js?v=1c8d76fc8651';
-import {Atmosphere} from './atmosphere.js?v=1c8d76fc8651';
-import {CHARACTER,EQUIPMENT,equip,CHECKS,checkPreview,checkRewards,resolveCheck,checkText,investigationState} from './investigation.js?v=1c8d76fc8651';
-import {Crowd} from './crowd.js?v=1c8d76fc8651';
-import {FOLLOW_UP,RESIDENT_QUESTIONS,residentQuestions,residentActions,Residents,residentDialogue,residentExpression} from './residents.js?v=1c8d76fc8651';
-import { PuzzlePanel } from './puzzles.js?v=1c8d76fc8651';
-import { CaptureAnimation, checkpoints } from './capture.js?v=1c8d76fc8651';
-import { STORY, CINEMATICS, ORIGINALS, canSurrender,canSeekOriginal } from "./story.js?v=1c8d76fc8651";
-import { Scene, facingDirection,wallFacing,portalAnchor,doorGeometry } from "./scene.js?v=1c8d76fc8651";
-import { MAPS, sight, canMove, clearSegment, worldFor, nearestObject, ECHO_ZONES, findPath } from "./world.js?v=1c8d76fc8651";
-import { locomotion, Pursuer, StillnessHaunt, ProgressHaunt } from "./mechanics.js?v=1c8d76fc8651";
-import { enterChapterTwo,arrivalBodyLine, relayObjective, relayAction, migrateStorySave } from "./chapter.js?v=1c8d76fc8651";
-import { AudioDirector, TRACKS } from "./audio.js?v=1c8d76fc8651";
+import {inspectSurvey,surveyLocked} from './survey.js?v=d316d2fa55b0';
+import {nightDisplay,nightSeconds} from './demolition-clock.js?v=d316d2fa55b0';
+import {lockerDate,lockerMemo,calendarClue} from './locker-date.js?v=d316d2fa55b0';
+import {spokenVoice} from './spoken-dialogue.js?v=d316d2fa55b0';
+import {crowdLine} from './crowd.js?v=d316d2fa55b0';
+import {caseMap,caseHallEntry,caseHallReturn,houseMap,houseEntry,nearShadowDoor,canFollowShadow,boilerObjective,caseObjective,shadowJournal,fieldCaseAction} from './field-case.js?v=d316d2fa55b0';
+import {rememberTitle,mountTitle} from './title-memory.js?v=d316d2fa55b0';
+import {shadowEntryPose,shadowReleasePose,shadowDoorAnchor,SHADOW_ENTRY_DURATION} from './shadow-entry.js?v=d316d2fa55b0';
+import {clearGhostOverlays} from './ghost-visual.js?v=d316d2fa55b0';
+import {AchievementNotifications} from './achievements.js?v=d316d2fa55b0';
+import {checkGoals,secretDiscovery,renderDiscoveries,GOALS} from './discoveries.js?v=d316d2fa55b0';
+import {conversationBeat} from './conversation-flow.js?v=d316d2fa55b0';
+import {dialoguePages,dialogueMode} from './dialogue.js?v=d316d2fa55b0';
+import {ContactPanel,contactRequirements} from './contact-test.js?v=d316d2fa55b0';
+import {verifyShadowRecord,completeRelayClosure,relayClosureReady} from './shadow-route.js?v=d316d2fa55b0';
+import {planWasherRecoil,recoilPoint,washerLanding} from './washer-reaction.js?v=d316d2fa55b0';
+import {ThreadWrap,threadCount,dialogGlyphs} from './play-tools.js?v=d316d2fa55b0';
+import {callFor} from './phone-calls.js?v=d316d2fa55b0';
+import {assistResident} from './npc-threat.js?v=d316d2fa55b0';
+import {prepareExploration,explorationGate,explorationAction,explorationBeat,explorationObjective,tickWasher,canReleaseWasher} from './exploration.js?v=d316d2fa55b0';
+import {learnFamilyBinding,noteManifestation} from './haunt-causality.js?v=d316d2fa55b0';
+import {prepareStoryFlow,nextStoryBeat,chooseStormResponse,storyExitBlocked,storyAction,replaceWetLight,useEmergencyLight} from './story-flow.js?v=d316d2fa55b0';
+import {ensureRun,recordDeathReturn} from './return-memory.js?v=d316d2fa55b0';
+import {ThresholdHorror} from './threshold-horror.js?v=d316d2fa55b0';
+import {MEMENTOS,MEMENTO_MONOLOGUES,collectMemento,collectedMementos,claimMementoRewards} from './mementos.js?v=d316d2fa55b0';
+import {chooseRecordRoute,beginLockEvent,tickLockEvent,releaseLock,TRAP_DOORS,routeFilm} from './route-events.js?v=d316d2fa55b0';
+import {acquireRelayMap} from './chapter.js?v=d316d2fa55b0';
+import {npcCorruption,startNpcScream,FEAR_LINES,protagonistReaction,noticeNpc} from './resident-corruption.js?v=d316d2fa55b0';
+import {advanceDistortion} from './distortion.js?v=d316d2fa55b0';
+import {hollowStage} from './hollow-art.js?v=d316d2fa55b0';
+import {isRelayGhost} from './relay-ghosts.js?v=d316d2fa55b0';
+import {collectRecovery,discoverThread} from './body.js?v=d316d2fa55b0';
+import {ArrivalScene,ROSTER,ROSTER_FOOT,routeGate,canPreserve,firstListening} from './chapter1-route.js?v=d316d2fa55b0';
+import {MirrorView,MIRROR_REACTION} from './mirror.js?v=d316d2fa55b0';
+import {mirrorVisit,canUnseal104,followsThroughExit} from './encounters.js?v=d316d2fa55b0';
+import {bodyState,bodyDescription,captureConsequence,recoverLimb,canHoldLight,lowerLightForPickup,isRecoveryItem,pickupBlocked,stowLight,toggleLightPower} from './body.js?v=d316d2fa55b0';
+import {RandomHunt} from './random-hunt.js?v=d316d2fa55b0';
+import {RoomHaunts,rememberHide} from './haunting.js?v=d316d2fa55b0';
+import {travelSound} from './audio.js?v=d316d2fa55b0';
+import {footContacts} from './gait.js?v=d316d2fa55b0';
+import {Inventory,itemIcon,itemDescription} from './inventory.js?v=d316d2fa55b0';
+import {ReasoningPanel,comparisonView} from './reasoning.js?v=d316d2fa55b0';
+import {inPuddle,witnessesEntry} from './facility.js?v=d316d2fa55b0';
+import {sanity,strain,Hallucinations} from './mental.js?v=d316d2fa55b0';
+import {Atmosphere} from './atmosphere.js?v=d316d2fa55b0';
+import {CHARACTER,EQUIPMENT,equip,CHECKS,checkPreview,checkRewards,resolveCheck,checkText,investigationState} from './investigation.js?v=d316d2fa55b0';
+import {Crowd} from './crowd.js?v=d316d2fa55b0';
+import {FOLLOW_UP,RESIDENT_QUESTIONS,residentQuestions,residentActions,Residents,residentDialogue,residentExpression} from './residents.js?v=d316d2fa55b0';
+import { PuzzlePanel } from './puzzles.js?v=d316d2fa55b0';
+import { CaptureAnimation, checkpoints } from './capture.js?v=d316d2fa55b0';
+import { STORY, CINEMATICS, ORIGINALS, canSurrender,canSeekOriginal } from "./story.js?v=d316d2fa55b0";
+import { Scene, facingDirection,wallFacing,portalAnchor,doorGeometry } from "./scene.js?v=d316d2fa55b0";
+import { MAPS, sight, canMove, clearSegment, worldFor, nearestObject, ECHO_ZONES, findPath } from "./world.js?v=d316d2fa55b0";
+import { locomotion, Pursuer, StillnessHaunt, ProgressHaunt } from "./mechanics.js?v=d316d2fa55b0";
+import { enterChapterTwo,arrivalBodyLine, relayObjective, relayAction, migrateStorySave } from "./chapter.js?v=d316d2fa55b0";
+import { AudioDirector, TRACKS } from "./audio.js?v=d316d2fa55b0";
 import {
   initial,
   ITEMS,
@@ -64,7 +65,7 @@ import {
   canRepair,
   collectFuse,
   finish,
-} from "./state.js?v=1c8d76fc8651";
+} from "./state.js?v=d316d2fa55b0";
 const $ = (id) => document.getElementById(id),
   canvas = $("world");
 let state = initial(),
@@ -277,6 +278,7 @@ function playFirstTape() {
   next(0);
 }
 function closeDialog() {
+  $('survey-panel')?.remove();
   sound.stopVoice();
   dialogAdvance=null;dialogPageList=[];dialogFinalActions=[];
   $('dialog').classList.remove('cinematic-reaction');
@@ -301,7 +303,7 @@ function say(speaker, text, actions = [["계속", closeDialog]], voice = null) {
   $("speaker").textContent = speaker;
   const person=scene.npcs.find(n=>!n.ambient&&n.name===speaker),face=$("npc-portrait");
   $("portrait").hidden = speaker !== "서하";face.hidden=!person;
-  if(person){const corruption=npcCorruption(state),expression=corruption||residentExpression(state,person);face.style.backgroundImage=corruption?"url('assets/resident-corruption.png?v=1c8d76fc8651')":"url('assets/resident-portraits.png?v=1c8d76fc8651')";face.dataset.corruption=corruption;face.style.backgroundSize='400% 300%';face.style.backgroundPosition=`${expression*100/3}% ${person.column*50}%`;face.setAttribute('aria-label',person.name+' · '+(corruption?['','비명과 불안','얼굴 번짐','괴수화'][corruption]:['평상','경계','불안','후회'][expression]));face.dataset.expression=expression;face.dataset.person=person.id;}
+  if(person){const corruption=npcCorruption(state),expression=corruption||residentExpression(state,person);face.style.backgroundImage=corruption?"url('assets/resident-corruption.png?v=d316d2fa55b0')":"url('assets/resident-portraits.png?v=d316d2fa55b0')";face.dataset.corruption=corruption;face.style.backgroundSize='400% 300%';face.style.backgroundPosition=`${expression*100/3}% ${person.column*50}%`;face.setAttribute('aria-label',person.name+' · '+(corruption?['','비명과 불안','얼굴 번짐','괴수화'][corruption]:['평상','경계','불안','후회'][expression]));face.dataset.expression=expression;face.dataset.person=person.id;}
   dialogPageList=actions.length===0?[text]:dialoguePages(text);dialogPageIndex=0;dialogFinalActions=actions;
   $('dialog').hidden=false;showDialoguePage();
   updateSound();
@@ -440,7 +442,7 @@ function objective() {
   if(state.map==='oldBoiler'&&!enemy.active)return boilerObjective(state);
   if(state.map==='subsidence'){
     if(state.bag.includes('caseNameplate')||state.flags.shadowNameHung)return '남쪽 점검문 · 폐쇄 설비 전실로';
-    return state.flags.surveyStone?'동쪽 작업대 · 젖은 헝겊을 푼다':'북쪽 기초석 · 세 개의 못 자국을 살핀다';
+    return state.flags.surveyStone?'동쪽 작업대 · 젖은 헝겊을 푼다':state.flags.surveyViewed?'북쪽 기초석 · 문 안쪽의 노크에 답한다':'침하 조사 구역 · 옛집의 흔적을 조사한다';
   }
   if(state.map===caseMap&&!enemy.active)return caseObjective(state);
   prepareExploration(state);const exploring=explorationObjective(state);if(exploring&&!enemy.active)return exploring;
@@ -649,6 +651,19 @@ function interact() {
   if(canReleaseWasher(state,o,enemy.active||!!pursuerTrail)){state.flags.washerReleased=true;closeDialog();startExplorationShot({kind:'washerRelease',focus:o.id,line:'머리만… 떨어졌어. 나를 보고 있어. 빨리 여기서 벗어나야 해!',sound:'scrape',washerRelease:true});return;}
   if(o.ambient){o.wait=3;say('서하','저기요…',[['대답을 기다린다',()=>say('낯선 그림자',crowdLine(state.map,o.crowdIndex,state.flags.npcScreamHeard))]]);return;}
   const secret=secretDiscovery(state,o);if(secret){if(secret.sound)sound.effect(secret.sound);say('서하',secret.line);return;}
+  if(surveyLocked(state,o)||state.map==='subsidence'&&!state.flags.surveyStone&&
+      (o.caseAction==='level'||o.caseAction==='stone'&&state.flags.surveyViewed)){
+    if(pickupBlocked(state)&&o.to){say('서하','렌치를 돌리려면 손전등부터 내려놔야겠어.');return;}
+    inspectSurvey(state,o,{scene,sound,say,close:closeDialog,finish:finishTyping,record:addNote,complete:()=>{
+      if(o.to){
+        sound.effect('fireDoorClose',.65);
+        say('점검문','마지막 볼트가 바닥에 떨어졌다. 문 건너편에서도 똑같이 쇳조각 하나가 구른다.',[
+          ['철판을 밀고 들어간다',()=>{closeDialog();transition(o.to,o.spawn,o);}],
+          ['물러난다',closeDialog]]);
+      }else openFieldCase(o);
+    }});
+    return;
+  }
   if(o.caseAction){openFieldCase(o);return;}
   if(o.ondol==='shoes'){
     say(o.name,state.flags.houseWick?'아까는 방을 향해 있던 신발이 마당을 향해 있다. 신발 안에서 물이 흘러나온다.':'신발코가 방 안을 향해 있다. 바깥은 온통 진흙인데 밑창에는 흙 한 점 묻어 있지 않다.');
@@ -729,6 +744,15 @@ function interact() {
     return;
   }
   if (o.to) {
+    if(state.map==='subsidence'){
+      // The inner release bar drops the exterior brace, even on a legacy save.
+      const outside=o.to==='rearCourt'?'court-pump-door':'survey-access';
+      if(!state.flags['unbolted_'+outside]){
+        state.flags['unbolted_'+outside]=true;
+        sound.effect('caseSwitch',.7);
+        toast('안전 손잡이를 밀자 바깥 철판이 떨어졌다.');
+      }
+    }
     const locked=explorationGate(state,o);if(locked){sound.effect('puzzleTurn',.3);say('서하',locked);return;}
     if(storyExitBlocked(state,o)){say('서하','천장 부재가 내려앉았어. 위에서 계속 물이 새고 있어… 이 문으로 밀고 들어가면 안 돼. 동쪽 점검 통로를 봐야 해.');return;}
     if(o.requires==='relayShortcut'&&state.flags.routeB&&state.bag.includes('editPass')&&!state.flags.relayShortcut){state.flags.relayShortcut=true;sound.effect('drawer');toast('편집 관리카드로 연결문 잠금을 해제했다.');}
@@ -1350,10 +1374,10 @@ function showEvent(kind, title, caption, after = () => {}, hold = 900) {
   eventActive = true; keys.clear(); state.running = false;
   const screen = $("event-cg");
   const [src, alt] = {
-    capture: ['assets/event-capture.png?v=1c8d76fc8651','어두운 복도에서 붙잡힌 서하'],
-    memory: ['assets/event-memory.png?v=1c8d76fc8651','풀려 나온 카세트테이프와 서하'],
-    caseReplay: ['assets/case-reconstruction.png?v=1c8d76fc8651','바깥 조작반에서 바라본 닫힌 격리문과 비상 내선'],
-    caseSeal: ['assets/shadow-threshold-ending.png?v=1c8d76fc8651','지하 문턱 너머로 잠시 비치는 비 갠 옛집과 열린 빗장의 흰 매듭'],
+    capture: ['assets/event-capture.png?v=d316d2fa55b0','어두운 복도에서 붙잡힌 서하'],
+    memory: ['assets/event-memory.png?v=d316d2fa55b0','풀려 나온 카세트테이프와 서하'],
+    caseReplay: ['assets/case-reconstruction.png?v=d316d2fa55b0','바깥 조작반에서 바라본 닫힌 격리문과 비상 내선'],
+    caseSeal: ['assets/shadow-threshold-ending.png?v=d316d2fa55b0','지하 문턱 너머로 잠시 비치는 비 갠 옛집과 열린 빗장의 흰 매듭'],
   }[kind];
   $("event-image").src = src;
   $("event-image").alt = alt;
@@ -1729,6 +1753,11 @@ screenHand.addEventListener('animationend',()=>{screenHand.hidden=true;});
 function shadowFright(t){
   const f=state.flags;
   const x=state.x/32,y=state.y/32;
+  if(state.map==='subsidence'&&f.surveyViewed&&!f.surveyStone&&!f.surveyBehind&&x>12.6){
+    f.surveyBehind=true;
+    sound.effect('stepWater0',.86,-.9);
+    scene.surveyReflection={state,start:t};
+  }
   if(state.map==='subsidence'&&f.surveyStone&&!f.surveyEcho&&y>10.35&&!f.shadowReleased){
     f.surveyEcho=true;
     sound.effect('shadowKnock',.68,.83);
@@ -2129,6 +2158,11 @@ window.addEventListener("keydown", (e) => {
   if (k === "tab" && !dialog) {
     e.preventDefault();
     phone ? closePhone() : openPhone();
+    return;
+  }
+  if(dialog&&$('survey-panel')&&/^[1-4]$/.test(k)){
+    e.preventDefault();
+    if(!e.repeat)$('survey-panel').querySelectorAll('button')[Number(k)-1]?.click();
     return;
   }
   if (dialog && ['e',' ','enter'].includes(k)) {

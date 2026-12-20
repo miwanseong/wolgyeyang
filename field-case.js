@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=1c8d76fc8651';
+import {phases, records} from './sealed-case-data.js?v=d316d2fa55b0';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -108,7 +108,7 @@ export function fieldCaseAction(s, action, choice) {
   if(s.map==='subsidence'){
     if(action==='level')return {title:'측량 야장 · 지하 증축 공사',note:'survey-level',line:'침하 원인 조사. 펌프실 바닥을 걷어 내니 옛집 기초가 나왔다. 북쪽 기초석 옆에서 나무 문패를 수습해 동쪽 작업대에 보관했다.\n\n마지막 측정값 아래에 작은 글씨가 있다.\n「망원경에 자꾸 방 안이 보인다. 저쪽은 흙으로 막힌 벽인데.」'};
     if(action==='stone'){
-      s.flags.surveyStone=true;
+      if(!s.flags.surveyStone)return {line:'세 개의 구멍이 손끝에 꼭 맞는다. 돌 위를 훑던 가느다란 빛이 멈췄다. 왼쪽 측량기의 렌즈가 이쪽을 보고 있다.',sound:'scrape'};
       return {title:'기초석 밑에 끼인 작업 일지',note:'survey-stone',sound:'shadowKnock',line:'「1977년 수해로 헐린 집. 대문을 받치던 돌은 전실 동쪽으로 옮겨 다시 썼다. 못 세 개가 박힌 자리까지 꼭 맞았다.」\n\n종이를 빼자 못 구멍에서 검은 물이 흘러나온다. 물에 잠긴 손가락 세 개가 안쪽에서 돌을 짚는다.'};
     }
     if(action==='nameplate'&&!s.flags.surveyStone&&!has('caseNameplate')&&!s.flags.shadowNameHung)return {line:'헝겊이 젖어 작업대에 달라붙었다. 천 끝에서 뻗은 검은 실이 북쪽 기초석 밑으로 팽팽하게 당겨져 있다.',sound:'scrape'};

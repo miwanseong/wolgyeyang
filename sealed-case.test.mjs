@@ -1,3 +1,4 @@
+import {surveyPattern,submitSurvey,surveyLocked} from './survey.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {initial, restore} from './state.js';
@@ -91,6 +92,9 @@ test('physical evidence advances the story without a quiz and leads to a persist
   assert(!fieldCaseAction(s,'threshold','answer').release);
   s.map='subsidence';
   assert(!fieldCaseAction(s,'nameplate').item);
+  assert(!fieldCaseAction(s,'stone').note);
+  s.flags.surveyViewed=true;
+  assert(submitSurvey(s,worldFor(s).objects.find(o=>o.caseAction==='stone'),surveyPattern(s).stone));
   assert(fieldCaseAction(s,'stone').note);
   s.bag.push(fieldCaseAction(s,'nameplate').item);
   s.map=caseMap;
@@ -169,5 +173,42 @@ test('survey entrances connect both ways and all fixtures respond at their worki
    const result=fieldCaseAction({...initial(),map:id},o.caseAction);
    assert(result?.line,o.id);
   }
+ }
+});
+
+test('survey puzzles vary with the saved night, never accept the lens image verbatim and preserve progress',()=>{
+ const s=initial(),layouts=new Set(),patterns=new Set();
+ for(let day=1;day<=28;day++)for(let month=1;month<=12;month++){
+  s.lockerDate=String(day).padStart(2,'0')+String(month).padStart(2,'0');
+  const {bolts,reflection,stone}=surveyPattern(s);
+  layouts.add(bolts.join(''));patterns.add(stone.join(''));
+  assert.equal(new Set(bolts).size,4);
+  assert.equal(bolts[0]+bolts[1],3);
+  assert.equal(bolts[2]+bolts[3],3);
+  assert.deepEqual(stone,reflection.map(i=>2-i));
+  assert.equal(new Set(stone).size,3);
+ }
+ assert.equal(layouts.size,8);
+ assert(patterns.size>=6);
+ for(const map of ['rearCourt',caseMap]){
+  const night=initial();night.map=map;
+  const door=worldFor(night).objects.find(o=>o.to==='subsidence');
+  [night.x,night.y]=(map==='rearCourt'?[26,12]:[13.5,14.6]).map(n=>n*32);
+  const clues=surveyPattern(night);
+  assert(surveyLocked(night,door));
+  assert(!submitSurvey(night,door,[...clues.bolts].reverse()));
+  assert(surveyLocked(night,door));
+  assert(submitSurvey(night,door,clues.bolts));
+  const saved=restore(JSON.stringify(night));
+  assert(!surveyLocked(saved,door));
+  assert.deepEqual(surveyPattern(saved),clues);
+  saved.map='subsidence';[saved.x,saved.y]=door.spawn.map(n=>n*32);
+  const rock=worldFor(saved).objects.find(o=>o.caseAction==='stone');
+  assert(!submitSurvey(saved,rock,clues.stone));
+  saved.flags.surveyViewed=true;
+  assert(!submitSurvey(saved,rock,clues.reflection));
+  assert(!fieldCaseAction(saved,'nameplate').item);
+  assert(submitSurvey(saved,rock,clues.stone));
+  assert.equal(fieldCaseAction(restore(JSON.stringify(saved)),'nameplate').item,'caseNameplate');
  }
 });

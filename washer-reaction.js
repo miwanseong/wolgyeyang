@@ -1,4 +1,4 @@
-import{canMove,clearSegment,findPath}from'./world.js?v=1c8d76fc8651';
+import{canMove,clearSegment,findPath}from'./world.js?v=d316d2fa55b0';
 export const washerLanding=o=>({x:o.x,y:o.y+26});
 export function planWasherRecoil(map,s,o){
  const start={x:s.x,y:s.y},head=washerLanding(o),away=Math.atan2(s.y-o.y,s.x-o.x);let best=null;
