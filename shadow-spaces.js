@@ -1,40 +1,52 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=0c7d53bf5161';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=1c8d76fc8651';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
-  [9,17,9,6],[12,13,3,5],
+  [9,17,9,6],[12,13,3,5],[18,20,2,2],[20,20,6,5],
   [5,10,6,7],[11,13,1,3],
   [16,10,7,7],[15,13,1,3],
  ]);
  archive.chapter=1;archive.utilityWall=true;
  archive.rooms=[
+  {x:18,y:20,w:8,h:5,name:'B1 · 옛 돌문턱'},
   {x:9,y:18,w:9,h:5,name:'B1 · 폐쇄 설비 전실'},
   {x:12,y:13,w:3,h:5,name:'B1 · 점검 통로'},
   {x:5,y:10,w:6,h:7,name:'B1 · 야간 당직실'},
   {x:16,y:10,w:7,h:7,name:'B1 · 통신 조작실'},
  ];
  const exhibit=(id,kind,x,y,name,caseAction,caseArt,w,extra={})=>archive.objects.push(prop(id,kind,x,y,name,{
-  caseAction,caseArt,w,back:14,front:6,solid:true,reach:54,caseFacing:'north',...extra,
+  caseAction,caseArt,w,back:14,front:6,solid:true,reach:46,caseFacing:'north',...extra,
  }));
  archive.objects.push(door('case-hall-return',8.5,20.6,'그림자가 열었던 문 · 후면 관리 복도로','serviceHall',caseHallReturn,{stopPursuit:true,doorType:'service',facing:'east'}));
  archive.objects.push(door('case-return',13,23,'퇴역 설비실로','oldBoiler',caseReturn,{stopPursuit:true,doorType:'service'}));
+ archive.objects.push(door('survey-access',13.5,12.5,'침하 조사 구역으로','subsidence',[12,16],{facing:'north',doorType:'service',stopPursuit:true,reach:54}));
+ const survey=M.subsidence=map('subsidence','B1 · 침하 조사 구역',24,23,'concrete',[[5,10,6,4],[10,7,9,9],[10,16,4,2]]);
+ survey.chapter=1;survey.utilityWall=true;
+ const sample={caseArt:0,solid:true,caseFacing:'north',back:13,front:8,reach:50};
+ survey.objects.push(
+  door('survey-yard',4.5,12,'점검문 · 건조 마당으로','rearCourt',[26,12],{facing:'east',doorType:'fire',stopPursuit:true}),
+  door('survey-archive',12,18,'점검 통로 · 폐쇄 설비 전실로',caseMap,[13.5,14.6],{doorType:'service',stopPursuit:true}),
+  prop('survey-level','detail',11.4,8,'침하 측량기',{...sample,caseAction:'level',w:15}),
+  prop('survey-stone','detail',15,8.3,'못 자국이 세 개 난 기초석',{...sample,caseAction:'stone',w:31}),
+  prop('case-nameplate','detail',17.7,13.5,'헝겊에 싸인 나무 문패',{...sample,caseAction:'nameplate',w:19})
+ );
  exhibit('case-old-site','desk',11.45,17.9,'옛 집터의 사진과 서윤의 메모','oldSite',4,19);
- exhibit('case-white-thread','cabinet',15.65,17.9,'옛 문턱 보수함','whiteThread',1,15);
- archive.objects.push(prop('case-threshold','detail',18.15,19.8,'세 번 두드리는 옛 문턱',{caseAction:'threshold',ritualArt:true,solid:false,reach:65,mount:true,facing:'west',caseFacing:'west'}));
- exhibit('case-dispatch','detail',17.4,17.25,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
- exhibit('case-nameplate','detail',9.65,17.9,'헝겊에 싸 둔 옛 문패','nameplate',4,15);
- exhibit('case-cassette','detail',18.25,14.2,'R-24 카세트 케이스','cassette',4,14);
+ exhibit('case-white-thread','cabinet',24.8,20.8,'흰 실이 든 반짇고리','whiteThread',1,15);
+ archive.objects.push(prop('case-threshold','detail',22,20,'돌문턱 위의 옛 대문',{caseAction:'threshold',ritualArt:true,solid:false,reach:61,mount:true,facing:'north',caseFacing:'north'}));
+ exhibit('case-dispatch','detail',18.18,9.94,'구조대 현장 인수표','dispatch',2,18,{mount:true,facing:'north',solid:false});
+
+ exhibit('case-cassette','detail',17.2,14.35,'R-24 카세트 케이스','cassette',4,14);
  exhibit('case-watch-chair','chair',7.6,13.2,'당직실의 나무 의자','chair',3,18,{roomHauntProp:'chair',back:9,front:6,reach:62});
  exhibit('case-watch-clock','detail',7.6,9.55,'당직실 벽시계','clock',5,11,{roomHauntProp:'clock',mount:true,facing:'north',solid:false});
  exhibit('case-report','cabinet',5.95,10.75,'사고 종결서 보관장','report',1,20);
- exhibit('case-door','detail',9.45,10.2,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
+ exhibit('case-door','detail',9.45,9.94,'전실 양면 사진 게시판','door',2,21,{solid:false,mount:true,facing:'north'});
  exhibit('case-review','desk',9.45,15.9,'기록 정리 작업대','review',3,30);
- exhibit('case-mijeong','desk',6,15.9,'초동 진술 열람대','mijeong',4,22);
- exhibit('case-log','monitor',19.35,10.7,'조작 기록 출력 단말','log',5,24);
+ exhibit('case-mijeong','desk',6,15.4,'초동 진술 열람대','mijeong',4,22);
+ exhibit('case-log','monitor',19.65,10.7,'조작 기록 출력 단말','log',5,24);
  exhibit('case-dohyun','desk',21.8,10.7,'설비 소견 파일대','dohyun',6,22);
  exhibit('case-movement','cabinet',16.85,10.7,'출입 기록 보관장','movement',7,22);
- exhibit('case-audio','player',20.1,14.2,'비상 내선 재생기 R-24','audio',8,25);
+ exhibit('case-audio','player',19.7,14.35,'비상 내선 재생기 R-24','audio',8,25);
  exhibit('case-switch','panel',22.65,12.25,'내선 보존 회선 선택반','switch',9,11,{solid:false,mount:true,facing:'west',caseFacing:'west'});
- exhibit('case-deletion','cabinet',21.8,16.05,'수정 이력 철제 서가','deletion',10,25);
+ exhibit('case-deletion','cabinet',22,15.4,'수정 이력 철제 서가','deletion',10,25);
  const house=M[houseMap]=map(houseMap,'문턱 너머 · 물 잠긴 옛집',34,26,'wood',[
   [5,18,22,4],[23,9,4,10],[12,9,12,4],[12,5,5,5],
   [5,12,6,5],[7,16,3,3],[13,16,6,3],[17,7,5,3],
@@ -79,8 +91,8 @@ export function addShadowSpaces(M,map,prop,door){
  M.rearCourt.objects.push(door('court-shadow-stair',18,4.5,'옛 설비실 점검계단','oldBoiler',[27,23],{kind:'stairs',stopPursuit:true,label:'옛 설비실 ↓'}));
  // The condemned asbestos room remains sealed; the dry service entrance leads
  // only to the decommissioned equipment and handover vestibule on this side.
- M.serviceHall.objects.push(prop('case-route-slip','detail',9.3,7.25,'벽에 남은 야간 인계 쪽지',{
-  caseAction:'foreshadow',caseArt:2,caseFacing:'north',mount:true,facing:'north',w:19,solid:false,reach:62,
+ M.serviceHall.objects.push(prop('case-route-slip','detail',9.3,6.88,'벽에 남은 야간 인계 쪽지',{
+  caseAction:'foreshadow',caseArt:0,caseFacing:'north',mount:true,facing:'north',w:12,solid:false,reach:49,
  }));
  const wall=M.serviceHall.objects.find(o=>o.id==='service-condemned');
  Object.assign(wall,{name:'벽돌 사이의 옛 출입구',shadowEntry:true,reach:105});delete wall.exploreSealed;

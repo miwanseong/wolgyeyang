@@ -1,4 +1,4 @@
-import {pickupBlocked} from './body.js?v=0c7d53bf5161';
+import {pickupBlocked} from './body.js?v=1c8d76fc8651';
 // Side wings have physical purposes, supply chains and finite discoveries.
 export const EXPANSION_MAPS=['serviceHall','laundry','rearCourt','relayService','relayWorkshop','relayStore'];
 export function addExploration(M,map,prop,door){
@@ -40,7 +40,7 @@ export function addExploration(M,map,prop,door){
  put('rearCourt','court-key-cabinet','detail',24,6,'바닥에 떨어진 열쇠',{scatteredKeys:true,exploreAction:'unit104Key',solid:false,description:'점검실과 임시 문서실 표찰을 단 열쇠가 몇 개 떨어져 있다.'});
  put('rearCourt','court-planter','rack',23,7,'갈라진 화단',{exploreArt:7,w:24,back:18,front:8,description:'오래된 뿌리가 배수 방향으로 뻗었다. 화단 아래에 얕은 배수로가 있다.'});
  put('rearCourt','court-bench','bench',7,7,'접힌 우비를 둔 벤치',{exploreArt:5,w:25,back:12,front:8,exploreAction:'courtMemory'});
- put('rearCourt','court-pump-door','door',27.5,12,'침하로 폐쇄된 펌프실',{doorType:'fire',exploreSealed:'문틀 아래가 가라앉고 봉인 볼트가 박혀 있어. 안쪽은 침하 조사 구역이다. 힘으로 열면 무너질 수 있어.'});
+ link('rearCourt','court-pump-door',27.5,12,'침하 조사 구역 · 펌프실 점검문','subsidence',[6,12],{doorType:'fire',facing:'west',stopPursuit:true});
  put('rearCourt','court-crates','rack',25,18,'덮개를 씌운 주민 보관 상자',{exploreArt:6,w:22,back:18,front:8});
  put('relayService','service-parts-board','detail',5.5,4.5,'정비동 배치도',{facilityFrame:6,mount:true,facing:'north',solid:false,description:'서쪽 작업실: 계측·비품 열쇠. 동쪽 보관실: 밀봉된 커넥터. 송출층 데크는 같은 모델의 회선 어댑터만 사용할 것.'});
  put('relayService','service-toolcart','rack',25,16,'폐기 공구 운반함',{exploreArt:2,w:20,back:17,front:8});

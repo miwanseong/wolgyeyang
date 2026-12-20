@@ -89,7 +89,12 @@ test('physical evidence advances the story without a quiz and leads to a persist
   assert(fieldCaseAction(s,'chair').note);
   assert.match(caseObjective(s),/문턱/);
   assert(!fieldCaseAction(s,'threshold','answer').release);
-  s.bag.push(fieldCaseAction(s,'nameplate').item,fieldCaseAction(s,'whiteThread').item);
+  s.map='subsidence';
+  assert(!fieldCaseAction(s,'nameplate').item);
+  assert(fieldCaseAction(s,'stone').note);
+  s.bag.push(fieldCaseAction(s,'nameplate').item);
+  s.map=caseMap;
+  s.bag.push(fieldCaseAction(s,'whiteThread').item);
   assert(!fieldCaseAction(s,'threshold','answer').release);
   fieldCaseAction(s,'threshold','hang');
   assert(!fieldCaseAction(s,'threshold','answer').release);
@@ -134,4 +139,35 @@ test('a save from a removed archive room moves to the current corridor with stor
  assert(canMove(worldFor(loaded),loaded.x,loaded.y));
  assert(loaded.flags.relocated);
  assert(loaded.flags.shadowSiteRead);
+});
+
+test('survey entrances connect both ways and all fixtures respond at their working face',()=>{
+ const s=initial();
+ for(const origin of ['rearCourt',caseMap]){
+  s.map=origin;
+  const entry=worldFor(s).objects.find(o=>o.to==='subsidence');
+  [s.x,s.y]=entry.spawn.map(v=>v*32);
+  s.map=entry.to;
+  const map=worldFor(s);
+  assert(canMove(map,s.x,s.y));
+  assert.deepEqual(restore(JSON.stringify(s)).map,'subsidence');
+  const back=map.objects.find(o=>o.to===origin);
+  assert(canMove(worldFor({...s,map:origin}),...back.spawn.map(v=>v*32)));
+  for(const o of map.objects.filter(o=>o.caseAction)){
+   const point={x:o.x,y:o.y+32};
+   assert(findPath(map,s,point).length,o.id);
+   assert.equal(nearestObject(map,{...s,...point})?.id,o.id);
+   assert(fieldCaseAction(s,o.caseAction)?.line,o.id);
+  }
+ }
+ for(const id of ['serviceHall',caseMap]){
+  const map=worldFor({...s,map:id});
+  for(const o of map.objects.filter(o=>o.caseAction)){
+   const point=o.caseFacing==='west'?{x:o.x-32,y:o.y}:{x:o.x,y:o.y+32};
+   assert(canMove(map,point.x,point.y),o.id);
+   assert.equal(nearestObject(map,{...s,...point})?.id,o.id);
+   const result=fieldCaseAction({...initial(),map:id},o.caseAction);
+   assert(result?.line,o.id);
+  }
+ }
 });

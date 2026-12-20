@@ -20,8 +20,8 @@ export function shadowEntryPose(door,time){
 export function shadowReleasePose(door,time){
  const step=clamp((time-5.3)/1.65);
  return {
-  x:door.x-70+step*72,y:door.y+14-step*7,
-  direction:Math.atan2(-7,72),moving:time>=5.3&&step<1,distance:Math.hypot(72,7)*step,
+  x:door.x-18+step*18,y:door.y+69-step*69,
+  direction:Math.atan2(-69,18),moving:time>=5.3&&step<1,distance:Math.hypot(72,7)*step,
   opacity:Math.min(1,time*2)*Math.max(0,1-clamp((time-6.25)/1.05)),
   hidden:time>=7.3,
  };
