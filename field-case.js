@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=57f8a25ad4f3';
+import {phases, records} from './sealed-case-data.js?v=b01096900246';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -28,6 +28,7 @@ export const CASE_ITEMS={
   stairBook:'서윤의 작은 수첩',
   returnCharm:'귀로부 · 돌아올 문을 짚는 부적',
   returnBell:'붉은 끈의 놋방울',
+  adjustableWrench:'몽키 스패너',
 };
 
 export function caseStage(flags) {
@@ -93,6 +94,11 @@ export function fieldCaseAction(s, action, choice) {
     return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「야간 순찰자께. 복도에서 노크 소리가 나면 시간을 적어 주세요.」\n\n아래엔 날짜만 다르고 시각은 전부 같다. 00:19. 마지막 줄은 종이가 젖어 번졌다.`};
   }
   if(s.map==='oldBoiler'){
+    if(action==='wrenchDrawer'){
+      if(has('adjustableWrench'))return {line:'기름에 절은 천에 스패너 자국만 남았다.'};
+      if(choice==='take')return {item:'adjustableWrench',line:'조절 나사를 돌리자 굳어 있던 턱이 조금씩 벌어진다. 손잡이에 「침하 조사반」이라고 새겨져 있다.'};
+      return {sound:'drawer',line:'서랍 안쪽에 기름 묻은 천이 깔려 있다. 천을 들추자 묵직한 몽키 스패너가 나온다.',choices:[['몽키 스패너를 챙긴다','take']]};
+    }
     if(action==='stairBook')return {
       title:'서윤의 작은 수첩',item:'stairBook',note:'stair-book',
       line:'2023년 11월 3일 · 서윤의 수첩\n\n「언니, 어제 설비실에서 길을 잃었어. 혹시 나 찾으러 오면 이 길로 와. 책상 오른쪽을 지나 왼쪽 철문으로 들어가. 거기서 보일러 쪽으로 쭉 가면 문이 하나 더 있어.」\n\n대문 그림 밑에 빨간 점이 셋 찍혀 있다.\n\n「처음엔 할머니가 날 따라오는 줄 알았어. 근데 내가 대문을 넘으려니까 내 소매를 잡고 그러셨어. 같이 가자고. 무서워서 나 혼자 뛰어나왔어. 다시 찾아가려고 실을 풀어 뒀어.」\n\n'+bookClue

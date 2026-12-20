@@ -1,4 +1,4 @@
-import {lockerDate} from './locker-date.js?v=57f8a25ad4f3';
+import {lockerDate} from './locker-date.js?v=b01096900246';
 
 // Use the per-save calendar seed so dying or loading cannot reroll either clue.
 export function surveyPattern(s){
@@ -15,7 +15,7 @@ export function surveyLocked(s,o){
 }
 export function submitSurvey(s,o,keys){
  const stone=o.caseAction==='stone'&&s.map==='subsidence';
- if(stone?!s.flags.surveyViewed:!surveyLocked(s,o))return false;
+ if(stone?!s.flags.surveyViewed:!surveyLocked(s,o)||!s.bag.includes('adjustableWrench'))return false;
  const expected=surveyPattern(s)[stone?'stone':'bolts'];
  if(keys.length!==expected.length||!expected.every((v,i)=>v===keys[i])){
    s.flags.surveyDisturbed=true;
@@ -44,7 +44,7 @@ export function inspectSurvey(s,o,{scene,sound,say,close,finish,record,complete}
  const labels=metal?['왼쪽 위','오른쪽 위','왼쪽 아래','오른쪽 아래']:['왼쪽','가운데','오른쪽'];
  let keys=[],playing=false,frame=0,lit=-1,haunt=false;
  const title=metal?'점검문 · 봉인 철판':scope?'측량기 · 접안렌즈':'기초석 · 세 개의 못 자국';
- const clue=metal?'철판에 짧은 렌치가 매달려 있다. 테두리에 새긴 해체 지침이 보인다.\n「붉은 칠부터. 한 쌍씩 대각선으로 풀 것. 남은 쌍은 '+(plan.bolts[2]<2?'위':'아래')+'부터.」':
+ const clue=metal?'몽키 스패너의 턱을 볼트 머리에 맞췄다. 테두리에 새긴 해체 지침이 보인다.\n「붉은 칠부터. 한 쌍씩 대각선으로 풀 것. 남은 쌍은 '+(plan.bolts[2]<2?'위':'아래')+'부터.」':
   scope?'렌즈 너머에 대문이 보인다. 저기는 막힌 벽인데.\n서윤의 메모 「언니, 안에서 두드리면 밖에서 받아 줘. 이 렌즈는 좌우가 뒤집혀 보여.」':
   '돌을 짚자 렌즈 너머에서 들었던 소리가 멎었다. 네 번. 이번엔 이쪽에서 두드릴 차례다.';
  function leave(){cancelAnimationFrame(frame);close();}
@@ -132,7 +132,7 @@ export function inspectSurvey(s,o,{scene,sound,say,close,finish,record,complete}
     }
     frame=requestAnimationFrame(tighten);
    }
-   message(metal?'철판이 한쪽으로 기울었다. 렌치를 놓자 반대편에서 누가 볼트를 도로 조인다.':'한 번 더. 이번엔 돌이 아니라 내 등에서 소리가 났다.');
+   message(metal?'철판이 한쪽으로 기울었다. 스패너를 떼자 반대편에서 누가 볼트를 도로 조인다.':'한 번 더. 이번엔 돌이 아니라 내 등에서 소리가 났다.');
    return;
   }
   leave();complete();

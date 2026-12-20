@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=57f8a25ad4f3';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=b01096900246';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,13,3,5],[18,20,2,2],[20,20,6,5],
@@ -117,7 +117,7 @@ export function addShadowSpaces(M,map,prop,door){
  put('shadow-circuit','panel',15.05,4.94,'인계함 전원 차단 스위치',{caseAction:'keyPower',mount:true,solid:false,facing:'north',caseFacing:'north',w:14,reach:52});
  put('shadow-latch','panel',5,8.35,'인계함 수동 걸쇠',{caseAction:'keyLatch',mount:true,solid:false,facing:'east',w:11,reach:44});
  put('shadow-carbon-cabinet','cabinet',6,4.94,'벽에 고정된 옛 열쇠 인계함',{caseAction:'returnCharm',mount:true,solid:false,facing:'north',caseFacing:'north',roomCabinet:'keys',w:18,reach:53});
- put('shadow-workbench','desk',26,8,'철거 설비 점검 작업대',{standardDesk:true,w:28,back:20,front:10,description:'분리한 접점과 피복을 벗긴 통신선을 작은 트레이에 나눠 두었다. 보일러 부품과 서류는 섞여 있지 않다.'});
+ put('shadow-workbench','desk',26,8,'정비 작업대 · 공구 서랍',{caseAction:'wrenchDrawer',caseFacing:'around',standardDesk:true,w:28,back:20,front:10,description:'분리한 접점과 피복을 벗긴 통신선을 작은 트레이에 나눠 두었다. 보일러 부품과 서류는 섞여 있지 않다.'});
  put('shadow-toolcart','rack',28.5,12,'봉인함 B',{exploreArt:2,w:17,back:20,front:8,description:'투명 확인창이 달린 소형 비품 봉인함. 안은 비어 있다. 옆면에 ‘카세트는 전실 재생기 옆으로 옮김’이라고 적혀 있다.'});
  put('shadow-folded-cloth','detail',25,17,'기름 묻은 정비 천',{laundryTile:5,solid:false,decorativeOnly:true,floorCloth:true});
  put('shadow-hide','desk',26,17,'점검 책상 아래',{standardDesk:true,hide:true,hideKind:'desk',w:24,back:20,front:10,description:'가림판 아래로 몸을 낮출 수 있다.'});
