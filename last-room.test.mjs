@@ -10,7 +10,9 @@ test('the reflection clears the threshold before the latch and immersion',()=>{
  assert.equal(before.depth,0);
  assert.equal(before.pace,1);
  assert(lastRoomFrame(6.5).closed);
- assert.match(floodLine(lastRoomFrame(7),true),/빗장/);
+ for(const t of [7,11,13])assert.equal(floodLine(lastRoomFrame(t),true),'');
+ for(let t=0;t<22;t+=.1)for(const near of [true,false])assert(!floodLine(lastRoomFrame(t),near).includes('['));
+ assert(floodCues.some(([,effect])=>effect==='omenKnock'));
  const mid=lastRoomFrame(13);
  assert(mid.depth>0&&mid.depth<1&&mid.pace>0&&mid.pace<1);
  assert.equal(lastRoomFrame(18.5).depth,1);

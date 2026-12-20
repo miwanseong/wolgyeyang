@@ -1,7 +1,7 @@
 // The world and player keep moving underneath the falling ceiling.
 export function demolition({world,scene,sound,screen,live,done}){
  const view=screen.querySelector('canvas'),c=view.getContext('2d');
- const card=screen.querySelector('article'),caption=screen.querySelector('output');
+ const card=screen.querySelector('article');
  card.hidden=true;screen.hidden=false;screen.focus();
  const W=view.width=800,H=view.height=460;
  c.imageSmoothingEnabled=false;
@@ -68,8 +68,6 @@ export function demolition({world,scene,sound,screen,live,done}){
    c.restore();
    c.fillStyle='rgba(0,0,0,'+ease((t-3.48)*3)+')';c.fillRect(0,0,W,H);
   }
-  const text=t< -2.4?'[멀리서 쇠를 내리치는 소리]':t< -.35?'서하　벌써 여섯 시야…?':t<.35?'':t<1.28?'서하　흐읏…!':t<2.5?'[유리창이 깨지는 소리]':t<3.6?'[천장이 무너지는 소리]':'';
-  if(caption.textContent!==text)caption.textContent=text;
   if(t<5.7){requestAnimationFrame(draw);return;}
   done();card.hidden=false;
   screen.querySelector('button').focus();

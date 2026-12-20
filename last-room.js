@@ -20,11 +20,10 @@ export const floodCues=[
 export function floodLine(f,near){
  if(f.t<1)return '';
  if(f.t<3.85)return '서하　…잠깐. 저거, 내 그림자잖아.';
- if(!f.closed)return near?'서하　기다려!':'[발소리가 문 쪽으로 멀어진다]';
- if(f.t<7.9)return '[문밖에서 빗장이 걸리는 소리]';
+ if(!f.closed)return near?'서하　기다려!':'';
+ if(f.t<7.9)return '';
  if(f.t<10.4)return '서하　열어 주세요! 저 아직 안 나갔어요!';
- if(f.t<12.5)return near?'[문 너머에서 누가 숨을 고른다]':'[물이 발목을 덮는다]';
- if(f.t<14.5)return '[문밖에서 세 번. 내가 두드리던 박자다.]';
+ if(f.t<14.5)return '';
  if(f.t<16.9)return '문밖의 내 목소리　네. 제가 직접 확인했어요.';
  if(f.t<18.65)return '문밖의 내 목소리　안에 아무도 없어요.';
  return '';
