@@ -1,12 +1,12 @@
-import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=d316d2fa55b0';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=d316d2fa55b0';
-import {addShadowSpaces} from './shadow-spaces.js?v=d316d2fa55b0';
-import {addExploration} from './exploration.js?v=d316d2fa55b0';
-import {addStorySpaces} from './story-spaces.js?v=d316d2fa55b0';
-import {MEMENTOS} from './mementos.js?v=d316d2fa55b0';
-import {applyArchitecture} from './architecture.js?v=d316d2fa55b0';
-import { STORY } from "./story.js?v=d316d2fa55b0";
-import { addRelayChapter } from "./chapter-world.js?v=d316d2fa55b0";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=e53a356eb4b8';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=e53a356eb4b8';
+import {addShadowSpaces} from './shadow-spaces.js?v=e53a356eb4b8';
+import {addExploration} from './exploration.js?v=e53a356eb4b8';
+import {addStorySpaces} from './story-spaces.js?v=e53a356eb4b8';
+import {MEMENTOS} from './mementos.js?v=e53a356eb4b8';
+import {applyArchitecture} from './architecture.js?v=e53a356eb4b8';
+import { STORY } from "./story.js?v=e53a356eb4b8";
+import { addRelayChapter } from "./chapter-world.js?v=e53a356eb4b8";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -566,7 +566,7 @@ for(const m of Object.values(M))for(const o of m.objects){
  if(o.mount&&!o.facing){const x=Math.floor(o.x/32),y=Math.floor(o.y/32);o.facing=m.grid[y+1]?.[x]===1?'north':m.grid[y-1]?.[x]===1?'south':m.grid[y]?.[x+1]===1?'east':'west';}
 }
 export function wallAnchor(map,o){
- if(o.kind==='stairs'||o.barrier||o.internalDoor)return {x:o.x,y:o.y};
+ if(o.falseGate||o.kind==='stairs'||o.barrier||o.internalDoor)return {x:o.x,y:o.y};
  let best=null;const ox=Math.floor(o.x/32),oy=Math.floor(o.y/32);
  for(let y=oy-3;y<=oy+3;y++)for(let x=ox-3;x<=ox+3;x++)if(map.grid[y]?.[x]===2){const d=Math.hypot(x+.5-o.x/32,y+.5-o.y/32);if(!best||d<best.d)best={x,y,d};}
  return best?{x:best.x*32+16,y:best.y*32+16}:{x:o.x,y:o.y};

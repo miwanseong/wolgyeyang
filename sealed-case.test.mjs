@@ -212,3 +212,26 @@ test('survey puzzles vary with the saved night, never accept the lens image verb
   assert.equal(fieldCaseAction(restore(JSON.stringify(saved)),'nameplate').item,'caseNameplate');
  }
 });
+
+test('the false survey door only appears after looking through the lens and always permits retreat',()=>{
+ const s=initial();
+ Object.assign(s,{map:'subsidence',x:17.75*32,y:8.3*32});
+ const entrance=worldFor(s);
+ assert.notEqual(nearestObject(entrance,s)?.id,'reflection-in');
+ s.flags.surveyViewed=true;
+ const door=nearestObject(entrance,s);
+ assert.equal(door.id,'reflection-in');
+ s.map=door.to;
+ [s.x,s.y]=door.spawn.map(n=>n*32);
+ const room=worldFor(s);
+ assert(canMove(room,s.x,s.y));
+ const exit=nearestObject(room,restore(JSON.stringify(s)));
+ assert.equal(exit.id,'reflection-out');
+ assert(canMove(entrance,...exit.spawn.map(n=>n*32)));
+ for(const o of room.objects.filter(o=>o.surveyCopy)){
+   const target={x:o.x,y:o.y+32};
+   assert(canMove(room,target.x,target.y),o.id);
+   assert(findPath(room,s,target).length,o.id);
+   assert.equal(nearestObject(room,{...s,...target})?.id,o.id);
+ }
+});

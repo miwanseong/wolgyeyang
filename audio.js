@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=d316d2fa55b0';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=e53a356eb4b8';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',

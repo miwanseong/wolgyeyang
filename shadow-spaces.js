@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=d316d2fa55b0';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=e53a356eb4b8';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,13,3,5],[18,20,2,2],[20,20,6,5],
@@ -22,7 +22,17 @@ export function addShadowSpaces(M,map,prop,door){
  const survey=M.subsidence=map('subsidence','B1 · 침하 조사 구역',24,23,'concrete',[[5,10,6,4],[10,7,9,9],[10,16,4,2]]);
  survey.chapter=1;survey.utilityWall=true;
  const sample={caseArt:0,solid:true,caseFacing:'north',back:13,front:8,reach:50};
+ const falseDoor={falseGate:true,caseFacing:'north',mount:true,facing:'north',solid:false,reach:57,w:29};
+ const reflection=M.surveyMirror=map('surveyMirror','B1 · 침하 조사 구역',24,23,'concrete',[[10,7,9,9]]);
+ reflection.chapter=1;reflection.utilityWall=true;
+ reflection.objects.push(
+  door('reflection-out',11.25,7,'젖은 발자국이 이어지는 문','subsidence',[17.75,8.55],{...falseDoor,stopPursuit:true}),
+  prop('reflection-level','detail',17.6,8,'거꾸로 선 측량기',{...sample,surveyCopy:'level',w:15}),
+  prop('reflection-stone','detail',14,8.3,'물에 잠긴 기초석',{...sample,surveyCopy:'stone',w:31}),
+  prop('reflection-book','desk',11.3,13.5,'대피 확인 명부',{...sample,surveyCopy:'review',w:28})
+ );
  survey.objects.push(
+  door('reflection-in',17.75,7,'벽에 없던 문','surveyMirror',[11.25,8.55],{...falseDoor,visibleWhen:'surveyViewed',stopPursuit:true}),
   door('survey-yard',4.5,12,'점검문 · 건조 마당으로','rearCourt',[26,12],{facing:'east',doorType:'fire',stopPursuit:true}),
   door('survey-archive',12,18,'점검 통로 · 폐쇄 설비 전실로',caseMap,[13.5,14.6],{doorType:'service',stopPursuit:true}),
   prop('survey-level','detail',11.4,8,'침하 측량기',{...sample,caseAction:'level',w:15}),

@@ -1,14 +1,14 @@
-import {hauntEligible} from './haunt-causality.js?v=d316d2fa55b0';
-import {chooseRelayHunter,hollowStage} from './hollow-art.js?v=d316d2fa55b0';
-import {bindWatcher} from './encounters.js?v=d316d2fa55b0';
-import {canMove,findPath} from './world.js?v=d316d2fa55b0';
+import {hauntEligible} from './haunt-causality.js?v=e53a356eb4b8';
+import {chooseRelayHunter,hollowStage} from './hollow-art.js?v=e53a356eb4b8';
+import {bindWatcher} from './encounters.js?v=e53a356eb4b8';
+import {canMove,findPath} from './world.js?v=e53a356eb4b8';
 export class RandomHunt{
  constructor(random=Math.random){this.random=random;this.reset();}
  reset(s=null){this.state=s;this.delay=45+this.random()*45;this.rest=0;this.wasBusy=false;this.lastKind=null;this.watcherDelay=5;}
  spare(seconds=100){this.rest=Math.max(this.rest,seconds);this.delay=110+this.random()*80;}
  update(map,s,dt,enemy,allowed=true){
   if(this.state!==s)this.reset(s);
-  if(s.ending||['shadowArchive','shadowHouse','subsidence'].includes(s.map)||s.bag.includes('relayExport'))return false;
+  if(s.ending||['shadowArchive','shadowHouse','subsidence','surveyMirror'].includes(s.map)||s.bag.includes('relayExport'))return false;
   if(!allowed||s.hidden)return false;
   if(enemy.active){this.wasBusy=true;return false;}
   if(this.wasBusy){this.wasBusy=false;this.rest=Math.max(this.rest,s.flags.chapter2?45:12);}
