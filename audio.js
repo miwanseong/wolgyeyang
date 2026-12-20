@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=b01096900246';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=9ddb3966c04c';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',
@@ -109,7 +109,7 @@ export class AudioDirector {
     this.enabled = true;
     this.apply();
     this.play(cue);
-    for(const name of ["ratchet","ratchet2","ratchet3","ratchet4","demolition","voice-demolition-gasp","threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-redlight-intro","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
+    for(const name of ["ratchet","ratchet2","ratchet3","ratchet4","demolition","voice-demolition-gasp","threadWrap","threadTie","headRoll","voice-shadow-answer","voice-watcher-first","voice-washer-startle","voice-washer-aftermath","chaseScream","mirrorScream","scream","screamAlt","whisper","lighter","door","doorClose","paper","heartbeat","mirrorLaugh","giggle","apparition","omenKnock","shadowKnock","dice","checkSuccess","checkFailure","rain","stepWater0","stepWater1",...Object.values(FOOTSTEP_GROUPS).flat()])this.loadEffect(name).catch(()=>{});
   }
   apply() {
     if(!this.enabled){this.stopMotionLoops();this.stopVoice();}

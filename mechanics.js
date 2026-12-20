@@ -1,10 +1,10 @@
-import {crawlSpeed} from './crawl-animation.js?v=b01096900246';
-import {hauntEligible} from './haunt-causality.js?v=b01096900246';
-import {hollowStage} from './hollow-art.js?v=b01096900246';
-import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=b01096900246';
-import {redLightUpdate} from './encounters.js?v=b01096900246';
-import {bodyState} from './body.js?v=b01096900246';
-import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=b01096900246";
+import {crawlSpeed} from './crawl-animation.js?v=9ddb3966c04c';
+import {hauntEligible} from './haunt-causality.js?v=9ddb3966c04c';
+import {hollowStage} from './hollow-art.js?v=9ddb3966c04c';
+import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=9ddb3966c04c';
+import {redLightUpdate} from './encounters.js?v=9ddb3966c04c';
+import {bodyState} from './body.js?v=9ddb3966c04c';
+import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=9ddb3966c04c";
 export class StillnessHaunt {
   constructor(){this.reset();}
   reset(){this.map=null;this.still=0;this.cooldown=0;this.warned=false;this.active=0;this.origin=null;}
@@ -63,7 +63,7 @@ export class Pursuer {
   }
   reset() {
     this.active = false;
-    this.rollDistance=0;this.walkDistance=0;this.walking=false;this.hollowStage=0;this.hiddenTime=0;this.kind="jeongwoo";this.arena=null;this.intro=false;this.hollowTime=0;this.doorWait=null;this.doorPlan=null;this.doorProbeAt=0;this.doorEvent=null;this.phaseTime=0;this.signal=null;this.revealVoicePending=false;this.houseTurnHeard=false;this.punish=0;this.lastPlayer=null;
+    this.rollDistance=0;this.walkDistance=0;this.walking=false;this.hollowStage=0;this.hiddenTime=0;this.kind="jeongwoo";this.arena=null;this.intro=false;this.hollowTime=0;this.doorWait=null;this.doorPlan=null;this.doorProbeAt=0;this.doorEvent=null;this.phaseTime=0;this.signal=null;this.houseTurnHeard=false;this.punish=0;this.lastPlayer=null;
     this.x = 0;
     this.y = 0;
     this.path = [];
