@@ -19,3 +19,21 @@ test('a closed door prevents contact across it',()=>{
  Object.assign(enemy,{x:120,y:96,active:true,kind:'washer'});
  assert.notEqual(enemy.update(map,s,.016),'caught');
 });
+
+const floor={id:'hall',w:12,h:12,grid:Array.from({length:12},()=>Array(12).fill(1)),objects:[]};
+for(const kind of ['jeongwoo','hollow','listener','usher','threshold','washer']){
+ test(kind+' catches before or immediately after movement despite spawn grace',()=>{
+  const s={x:144,y:144,flags:{},map:'hall'};
+  const e=Object.assign(new Pursuer(),{active:true,kind,x:169,y:144,grace:4,hollowTime:20});
+  assert.equal(e.update(floor,s,.016),'caught');
+  e.x=190;e.mode='chase';e.target=s;e.navigate=()=>{e.x=169;};
+  assert.equal(e.update(floor,s,.016),'caught');
+  e.stunned=1;
+  assert.equal(e.update(floor,s,.016),null);
+  e.stunned=0;s.hidden=true;
+  assert.notEqual(e.update(floor,s,.016),'caught');
+  s.hidden=false;
+  const gate={id:'gate',x:156,y:144,internalDoor:true,solid:true,w:3,h:26,kind:'door'};
+  assert.notEqual(e.update({...floor,objects:[gate],openDoors:new Set()},s,.016),'caught');
+ });
+}

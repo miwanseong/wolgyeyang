@@ -60,3 +60,16 @@ test('the first moving frame under direct watch starts a charge faster than spri
   assert(caught);
  }
 });
+
+test('watcher contact is safe until movement under a full gaze',()=>{
+ const s={map:'hall',x:145,y:190,flags:{}};
+ const e=Object.assign(new Pursuer(),{active:true,kind:'redlight',x:165,y:190,hollowTime:30,phaseTime:5.2,grace:4,lastPlayer:{x:144,y:190}});
+ assert.equal(e.update(hall,s,.016),null);
+ assert.equal(e.signal,'turn');
+ e.phaseTime=6;
+ assert.equal(e.update(hall,s,.016),null);
+ assert.equal(e.signal,'watch');
+ assert.equal(e.punish,0);
+ s.x++;
+ assert.equal(e.update(hall,s,.016),'caught');
+});

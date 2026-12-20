@@ -1,10 +1,10 @@
-import {crawlSpeed} from './crawl-animation.js?v=9ddb3966c04c';
-import {hauntEligible} from './haunt-causality.js?v=9ddb3966c04c';
-import {hollowStage} from './hollow-art.js?v=9ddb3966c04c';
-import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=9ddb3966c04c';
-import {redLightUpdate} from './encounters.js?v=9ddb3966c04c';
-import {bodyState} from './body.js?v=9ddb3966c04c';
-import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=9ddb3966c04c";
+import {crawlSpeed} from './crawl-animation.js?v=b4d8ef2e9d3e';
+import {hauntEligible} from './haunt-causality.js?v=b4d8ef2e9d3e';
+import {hollowStage} from './hollow-art.js?v=b4d8ef2e9d3e';
+import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=b4d8ef2e9d3e';
+import {redLightUpdate} from './encounters.js?v=b4d8ef2e9d3e';
+import {bodyState} from './body.js?v=b4d8ef2e9d3e';
+import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=b4d8ef2e9d3e";
 export class StillnessHaunt {
   constructor(){this.reset();}
   reset(){this.map=null;this.still=0;this.cooldown=0;this.warned=false;this.active=0;this.origin=null;}
@@ -57,6 +57,16 @@ export function locomotion(s, dx, dy, sprint, dt, map) {
   }
   return [s.x - oldX, s.y - oldY];
 }
+// Ground contact, measured from the feet. The crawling body and eye cluster
+// reach farther sideways than the upright pursuers.
+const contactWidth={jeongwoo:38,hollow:36,washer:26,threshold:28,listener:29,usher:31};
+function touchesPlayer(enemy,map,s){
+  if(s.hidden)return false;
+  const dx=(enemy.x-s.x)/(contactWidth[enemy.kind]??26);
+  const dy=(enemy.y-s.y)/(enemy.kind==='washer'?26:30);
+  return dx*dx+dy*dy<=1&&clearSegment(map,enemy,s);
+}
+
 export class Pursuer {
   constructor() {
     this.reset();
@@ -167,15 +177,22 @@ export class Pursuer {
     this.walking=false;this.age+=dt;
     this.hiddenTime=s.hidden&&!s.hideSpot?.witnessed?(this.hiddenTime||0)+dt:0;
     if(this.hiddenTime>=6){this.active=false;this.mode='gone';return 'escaped';}
+    if(this.intro)return null;
+    this.stunned=Math.max(0,this.stunned-dt);
+    if(this.stunned){this.motion='search';return null;}
+    if(this.kind==='redlight')return redLightUpdate(this,map,s,dt,clearSegment);
+    if(touchesPlayer(this,map,s))return 'caught';
+    const result=this.pursue(map,s,dt);
+    if(!result&&touchesPlayer(this,map,s))return 'caught';
+    return result;
+  }
+  pursue(map,s,dt){
     if(this.kind==='washer'){
       this.target={x:s.x,y:s.y};this.mode='chase';this.motion='crawl';
-      const touches=()=>!s.hidden&&Math.hypot(this.x-s.x,this.y-s.y)<=26&&clearSegment(map,this,s);
-      if(touches())return 'caught';
       if(this.pressureDoor(map,s,dt))return null;
       const oldX=this.x,oldY=this.y;
       this.navigate(map,this.target,dt,245);
       this.rollDistance=(this.rollDistance||0)+Math.hypot(this.x-oldX,this.y-oldY);
-      if(touches())return 'caught';
       if(this.age>24){this.active=false;return 'escaped';}
       return null;
     }
@@ -184,9 +201,8 @@ export class Pursuer {
       this.target={x:s.x,y:s.y};
       this.mode='chase';this.motion='crawl';
       this.navigate(map,this.target,dt,bodyState(s).leg?48:132);
-      return !this.grace&&Math.hypot(s.x-this.x,s.y-this.y)<21&&clearSegment(map,this,s)?'caught':null;
+      return null;
     }
-    if(this.kind==='redlight')return redLightUpdate(this,map,s,dt,clearSegment);
     if(this.kind==='hollow'){this.hollowStage=hollowStage(s);this.hollowTime-=dt;if(this.hollowTime<=0){this.active=false;this.mode='gone';return 'escaped';}}
     if(s.hidden&&s.flags.chapter2&&s.hideSpot?.witnessed){
       const h=s.hideSpot;this.mode='chase';this.motion='search';this.lost=0;
@@ -198,8 +214,6 @@ export class Pursuer {
 
     if(isRelayGhost(this.kind))return relayGhostUpdate(this,map,s,dt,clearSegment);
     this.grace = Math.max(0, this.grace - dt);
-    this.stunned = Math.max(0, this.stunned - dt);
-    if (this.stunned) {this.motion="search";return null;}
     const d = Math.hypot(s.x - this.x, s.y - this.y),
       visible =
         !s.hidden && d < (this.kind==='hollow'?260:s.flashlight ? 300 : 180) && sight(map, this, s),
@@ -231,8 +245,6 @@ export class Pursuer {
       const speed=this.kind==='hollow'?(this.mode!=='chase'?38:bodyState(s).legs===2?48:bodyState(s).leg?92:118):this.motion==='rise'?25:this.motion==='windup'?12:this.motion==='lunge'?170:this.mode==='chase'?125:85;
       this.navigate(map,this.target,dt,speed);
     }
-    if (!this.grace && !s.hidden && Math.hypot(s.x - this.x, s.y - this.y) < 20 && clearSegment(map,this,s))
-      return "caught";
     return null;
   }
 }

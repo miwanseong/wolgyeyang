@@ -1,6 +1,6 @@
 export const SCARE_TILE_WIDTH=72;
 export const SCARE_TILE_HEIGHT=96;
-export const SCARE_SHEET='assets/hallway-scream-sprites.png?v=9ddb3966c04c';
+export const SCARE_SHEET='assets/hallway-scream-sprites.png?v=b4d8ef2e9d3e';
 
 export function drawScareSprite(ctx,image,frame,x,y,height){
  const width=height*SCARE_TILE_WIDTH/SCARE_TILE_HEIGHT;

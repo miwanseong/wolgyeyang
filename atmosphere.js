@@ -1,4 +1,4 @@
-import {rememberedHides} from './haunting.js?v=9ddb3966c04c';
+import {rememberedHides} from './haunting.js?v=b4d8ef2e9d3e';
 // Photograph-derived floor plan and procedural weather. No story objectives leak here.
 export class Atmosphere{
  constructor(sound){this.sound=sound;this.lastStorm=0;this.flash=0;this.rain=null;this.lastMini=-Infinity;this.miniKey=null;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}

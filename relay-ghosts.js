@@ -1,4 +1,4 @@
-import {canMove,findPath} from './world.js?v=9ddb3966c04c';
+import {canMove,findPath} from './world.js?v=b4d8ef2e9d3e';
 export const RELAY_KINDS=['listener','usher'];
 export const isRelayGhost=kind=>RELAY_KINDS.includes(kind);
 export const RELAY_POSES=[[67,12,241,442],[468,21,213,433],[815,11,274,443],[1192,19,330,437],[58,471,303,515],[434,471,275,515],[831,472,255,514],[1175,472,330,514]];
@@ -13,7 +13,7 @@ export function relayGhostUpdate(e,map,s,dt,clear){
  e.motion=e.mode==='chase'?'walk':'search';
  if(e.pressureDoor(map,s,dt))return null;
  if(e.target)e.navigate(map,e.target,dt,s.body?.legs===2?32:s.body?.leg?55:e.mode==='search'?38:e.kind==='listener'?112:96);
- if(!e.grace&&!s.hidden&&distance<20&&line)return 'caught';return null;
+ return null;
 }
 
 export function relayWalkFrame(e){const side=Math.abs(Math.cos(e.facing||0))>.65,back=!side&&Math.sin(e.facing||0)<0;return{frame:Math.floor((e.walkDistance||0)/14)%4,row:(e.kind==='usher'?2:0)+(side?1:0),back,flip:side&&Math.cos(e.facing||0)<0};}

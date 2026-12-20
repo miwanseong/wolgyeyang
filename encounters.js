@@ -13,7 +13,7 @@ export function redLightUpdate(enemy,map,s,dt,clear){
  if(enemy.signal!==old)enemy.signalEvent=enemy.signal;
  const moving=enemy.lastPlayer&&Math.hypot(s.x-enemy.lastPlayer.x,s.y-enemy.lastPlayer.y)>.12;
  enemy.lastPlayer={x:s.x,y:s.y};
- if(!enemy.punish&&enemy.signal==='watch'&&moving&&!s.hidden&&!enemy.grace&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<=460&&clear(map,enemy,s)){
+ if(!enemy.punish&&enemy.signal==='watch'&&moving&&!s.hidden&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<=460&&clear(map,enemy,s)){
    enemy.punish=3;
    enemy.repath=0;
  }
@@ -24,7 +24,7 @@ export function redLightUpdate(enemy,map,s,dt,clear){
   }
  }
  enemy.mode=enemy.punish?'chase':'search';
- const touches=()=>enemy.punish&&!enemy.grace&&!s.hidden&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<=25&&clear(map,enemy,s);
+ const touches=()=>enemy.punish&&!s.hidden&&Math.hypot(s.x-enemy.x,s.y-enemy.y)<=25&&clear(map,enemy,s);
  if(touches())return 'caught';
  if((enemy.punish||enemy.doorWait)&&!s.hidden){enemy.target={x:s.x,y:s.y};if(enemy.pressureDoor?.(map,s,dt)){enemy.punish=Math.max(enemy.punish,1);return null;}}
  if(enemy.punish&&!s.hidden){

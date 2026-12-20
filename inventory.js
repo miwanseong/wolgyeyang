@@ -1,19 +1,19 @@
-import {CASE_ITEMS} from './field-case.js?v=9ddb3966c04c';
-import {SHADOW_DESCRIPTION} from './shadow-route.js?v=9ddb3966c04c';
-import {itemGroup,threadCount} from './play-tools.js?v=9ddb3966c04c';
-import {MEMENTOS} from './mementos.js?v=9ddb3966c04c';
-import {isRecoveryItem} from './body.js?v=9ddb3966c04c';
-import {bodyDescription,bodyState} from './body.js?v=9ddb3966c04c';
-import {CHARACTER,EQUIPMENT,SLOTS,investigationState,equip} from './investigation.js?v=9ddb3966c04c';
+import {CASE_ITEMS} from './field-case.js?v=b4d8ef2e9d3e';
+import {SHADOW_DESCRIPTION} from './shadow-route.js?v=b4d8ef2e9d3e';
+import {itemGroup,threadCount} from './play-tools.js?v=b4d8ef2e9d3e';
+import {MEMENTOS} from './mementos.js?v=b4d8ef2e9d3e';
+import {isRecoveryItem} from './body.js?v=b4d8ef2e9d3e';
+import {bodyDescription,bodyState} from './body.js?v=b4d8ef2e9d3e';
+import {CHARACTER,EQUIPMENT,SLOTS,investigationState,equip} from './investigation.js?v=b4d8ef2e9d3e';
 export const ITEM_ART={caseNameplate:4,caseWhiteThread:7,serviceCarbon:4,laundryKey:0,rearKey:0,partsKey:0,deckCoupler:11,courtSlip:4,spareLight:1,relayAuditKey:0,key:0,serviceKey:0,unit104Key:0,archiveKey:0,flashlight:1,fuse:2,tape:3,relayExport:3,notice:4,receipt:4,evidence:4,auditMemo:4,pumpLog:4,relayCopy:4,restoredRoster:4,rosterScrap:4,inspectionPhotos:10,memoryMeal:4,memoryOrange:4,memoryStitch:7,memoryClock:4,memoryThanks:5,memoryScript:4,lighter:6,relayBadge:8,editPass:8,relayWheel:9,recorder:11,watch:12,headset:13,vest:14,lens:15,tester:11};
 export function itemArtIndex(id){return isRecoveryItem(id)?7:ITEM_ART[id]??4;}
-export function itemIcon(id){const cell=itemArtIndex(id),picture=document.createElement('span');picture.className='item-art';picture.setAttribute('aria-hidden','true');picture.style.backgroundPosition=`${cell%4*100/3}% ${Math.floor(cell/4)*100/3}%`;const memory=['memoryMeal','memoryOrange','memoryStitch','memoryClock','memoryThanks','memoryScript'].indexOf(id);if(memory>=0){picture.style.backgroundImage="url('"+new URL('assets/memento-illustrations.png?v=9ddb3966c04c',import.meta.url).href+"')";picture.style.backgroundSize='300% 200%';picture.style.backgroundPosition=`${memory%3*50}% ${Math.floor(memory/3)*100}%`;}if(EQUIPMENT[id]){const cell=['headset','vest','watch','recorder','lens','tester'].indexOf(id);picture.style.backgroundImage="url('"+new URL('assets/equipment-icons.png?v=9ddb3966c04c',import.meta.url).href+"')";picture.style.backgroundSize='300% 200%';picture.style.backgroundPosition=`${cell%3*50}% ${Math.floor(cell/3)*100}%`;}const charm=['returnCharm','returnBell','stairBook'].indexOf(id);
+export function itemIcon(id){const cell=itemArtIndex(id),picture=document.createElement('span');picture.className='item-art';picture.setAttribute('aria-hidden','true');picture.style.backgroundPosition=`${cell%4*100/3}% ${Math.floor(cell/4)*100/3}%`;const memory=['memoryMeal','memoryOrange','memoryStitch','memoryClock','memoryThanks','memoryScript'].indexOf(id);if(memory>=0){picture.style.backgroundImage="url('"+new URL('assets/memento-illustrations.png?v=b4d8ef2e9d3e',import.meta.url).href+"')";picture.style.backgroundSize='300% 200%';picture.style.backgroundPosition=`${memory%3*50}% ${Math.floor(memory/3)*100}%`;}if(EQUIPMENT[id]){const cell=['headset','vest','watch','recorder','lens','tester'].indexOf(id);picture.style.backgroundImage="url('"+new URL('assets/equipment-icons.png?v=b4d8ef2e9d3e',import.meta.url).href+"')";picture.style.backgroundSize='300% 200%';picture.style.backgroundPosition=`${cell%3*50}% ${Math.floor(cell/3)*100}%`;}const charm=['returnCharm','returnBell','stairBook'].indexOf(id);
  if(charm>=0){
-   picture.style.backgroundImage="url('"+new URL('assets/return-charms.png?v=9ddb3966c04c',import.meta.url).href+"')";
+   picture.style.backgroundImage="url('"+new URL('assets/return-charms.png?v=b4d8ef2e9d3e',import.meta.url).href+"')";
    picture.style.backgroundSize='200% 200%';
    picture.style.backgroundPosition=(charm%2*100)+'% '+Math.floor(charm/2)*100+'%';
  }
- const caseIndex=Object.keys(CASE_ITEMS).slice(0,4).indexOf(id);if(caseIndex>=0){picture.style.backgroundImage="url('"+new URL('assets/field-case-items.png?v=9ddb3966c04c',import.meta.url).href+"')";picture.style.backgroundSize='400% 100%';picture.style.backgroundPosition=`${caseIndex*100/3}% center`;}if(id==='deckCoupler'||id==='adjustableWrench'){picture.style.backgroundImage="url('"+new URL(id==='adjustableWrench'?'assets/adjustable-wrench.svg?v=9ddb3966c04c':'assets/deck-coupler.png?v=9ddb3966c04c',import.meta.url).href+"')";picture.style.backgroundSize='contain';picture.style.backgroundPosition='center';picture.style.backgroundRepeat='no-repeat';}return picture;}
+ const caseIndex=Object.keys(CASE_ITEMS).slice(0,4).indexOf(id);if(caseIndex>=0){picture.style.backgroundImage="url('"+new URL('assets/field-case-items.png?v=b4d8ef2e9d3e',import.meta.url).href+"')";picture.style.backgroundSize='400% 100%';picture.style.backgroundPosition=`${caseIndex*100/3}% center`;}if(id==='deckCoupler'||id==='adjustableWrench'){picture.style.backgroundImage="url('"+new URL(id==='adjustableWrench'?'assets/adjustable-wrench.svg?v=b4d8ef2e9d3e':'assets/deck-coupler.png?v=b4d8ef2e9d3e',import.meta.url).href+"')";picture.style.backgroundSize='contain';picture.style.backgroundPosition='center';picture.style.backgroundRepeat='no-repeat';}return picture;}
 export function itemDescription(id){return DESCRIPTIONS[id]||(isRecoveryItem(id)?'잃은 팔이나 다리 하나를 되찾는 매듭실. 소지품에서 사용할 수 있다.':'조사해서 얻은 물건.');}
 
 const DESCRIPTIONS={
