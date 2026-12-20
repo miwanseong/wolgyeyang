@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=0a4eabaf7375';
+import {phases, records} from './sealed-case-data.js?v=1158b7d1311f';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -55,6 +55,7 @@ export function fieldCaseAction(s, action, choice) {
   if(action==='cassette')return has('caseCassette')||flags.fieldCasePlayed?{line:'재생기에 넣으려고 꺼낸 카세트의 케이스다.'}:{item:'caseCassette',note:'field-case-tape-origin',line:'재생기 옆에 R-24 카세트가 놓여 있어. 테이프는 멈춰 있는데… 상자 안에서 누가 세 번 두드렸어.'};
   if(action==='nameplate')return has('caseNameplate')||flags.shadowNameHung?{line:'문패가 놓여 있던 자리에 물자국만 남았다.'}:{item:'caseNameplate',sound:'paper',note:'shadow-nameplate',line:'헝겊 속에 복례의 문패가 들어 있어. 바깥에서 본 그림자가 손을 댔던 자리와 못 구멍이 맞겠다.'};
   if(action==='oldSite'){
+    if(flags.shadowReleased)return {title:'고쳐 쓴 대피 명부',line:'‘빈집’ 위에 내가 그은 선이 남아 있다. 그 아래 한복례, 한 사람. 사진을 기울이자 문 밖에 나란히 놓인 흰 고무신 한 켤레가 보였다.'};
     flags.shadowSiteRead=true;
     return {title:'철거 전 집터 기록과 서윤의 메모',note:'shadow-old-site',line:`1977년 여름. 물에 잠긴 골목 끝집. 대문에는 흰 실이 감겨 있고, 문패엔 한복례라고 쓰여 있다. 사진 아래 대피 명부에는 ‘빈집’ 두 글자뿐이다.
 
@@ -128,10 +129,14 @@ export function fieldCaseAction(s, action, choice) {
 
 export function caseObjective(s) {
   if(s.flags.shadowReleased)return '폐쇄 설비 전실 · 그림자가 열어 둔 문으로 복도에 돌아간다';
+  if(s.flags.shadowHouseEscaped)return '옛 문턱 · 손을 놓기 전에 세 번 답한다';
+  if(s.flags.shadowLatchHeld)return '옛 문턱 · 빗장 너머에서 들리는 노크에 답한다';
+  if(s.flags.shadowNameHung)return s.bag.includes('caseWhiteThread')?'옛 문턱 · 열린 빗장을 묶는다':'전실 오른쪽 보수함에서 흰 실을 꺼낸다';
   if(!s.flags.shadowSiteRead)return '폐쇄 설비 전실 · 아파트 공사 전 집터 기록을 살핀다';
   if(!s.flags.fieldCaseLine)return '통신 조작실 · 오른쪽 벽에서 내선 보존 회선을 켠다';
   if(!s.flags.shadowRoomObserved&&!s.flags.fieldCasePlayed)return '왼쪽 야간 당직실 · 나무 의자를 조사한다';
   if(!s.flags.fieldCasePlayed)return s.bag.includes('caseCassette')?'통신 조작실 · R-24 카세트를 재생한다':'통신 조작실 · 재생기 옆 카세트 케이스를 살핀다';
   if(s.flags.shadowRoomObserved&&!s.flags.shadowRoomChanged)return '야간 당직실 · 초침 소리가 나던 곳으로 돌아간다';
+  if(!s.bag.includes('caseNameplate'))return '옛 문턱에 걸 문패 · 전실 사진 왼쪽의 헝겊을 푼다';
   return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';
 }
