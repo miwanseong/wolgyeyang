@@ -1,4 +1,4 @@
-import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=1158b7d1311f';
+import {caseMap,caseEntry,caseReturn,caseHallReturn,houseMap,houseReturn} from './field-case.js?v=b684d41de8cd';
 export function addShadowSpaces(M,map,prop,door){
  const archive=M[caseMap]=map(caseMap,'B1 · 폐쇄 설비 전실',28,26,'stone',[
   [9,17,9,6],[12,13,3,5],
