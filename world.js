@@ -1,12 +1,12 @@
-import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=b684d41de8cd';
-import {placeBathroomFixtures} from './fixture-rendering.js?v=b684d41de8cd';
-import {addShadowSpaces} from './shadow-spaces.js?v=b684d41de8cd';
-import {addExploration} from './exploration.js?v=b684d41de8cd';
-import {addStorySpaces} from './story-spaces.js?v=b684d41de8cd';
-import {MEMENTOS} from './mementos.js?v=b684d41de8cd';
-import {applyArchitecture} from './architecture.js?v=b684d41de8cd';
-import { STORY } from "./story.js?v=b684d41de8cd";
-import { addRelayChapter } from "./chapter-world.js?v=b684d41de8cd";
+import {seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote} from './locker-date.js?v=944c8443301e';
+import {placeBathroomFixtures} from './fixture-rendering.js?v=944c8443301e';
+import {addShadowSpaces} from './shadow-spaces.js?v=944c8443301e';
+import {addExploration} from './exploration.js?v=944c8443301e';
+import {addStorySpaces} from './story-spaces.js?v=944c8443301e';
+import {MEMENTOS} from './mementos.js?v=944c8443301e';
+import {applyArchitecture} from './architecture.js?v=944c8443301e';
+import { STORY } from "./story.js?v=944c8443301e";
+import { addRelayChapter } from "./chapter-world.js?v=944c8443301e";
 export const TILE = 32;
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
 function map(id, name, w, h, floor, rects) {
@@ -585,7 +585,8 @@ function caseApproach(o,s){
 }
 export function nearestObject(map,s){
  const score=o=>Math.hypot(o.x-s.x,o.y-s.y)-(o.chapterAction?10:0);
- return map.objects.filter(o=>!o.partOf&&!o.decorativeOnly&&(!o.visibleWhen||s.flags?.[o.visibleWhen])&&Math.hypot(o.x-s.x,o.y-s.y)<(o.reach||(o.kind==='stairs'?76:70))&&caseApproach(o,s)&&sight(map,s,o)).sort((a,b)=>score(a)-score(b))[0]||null;
+ return map.objects.filter(o=>!o.partOf&&!o.decorativeOnly&&
+   !(o.charmArt!==undefined&&(s.bag?.includes(o.caseAction)||o.caseAction==='returnCharm'&&s.flags?.charmPlaced))&&(!o.visibleWhen||s.flags?.[o.visibleWhen])&&Math.hypot(o.x-s.x,o.y-s.y)<(o.reach||(o.kind==='stairs'?76:70))&&caseApproach(o,s)&&sight(map,s,o)).sort((a,b)=>score(a)-score(b))[0]||null;
 }
 export function fixtureVisual(o,s){
  if(o.fixture==='fuse-source')return {sheet:'supply',index:s.flags.fuseTaken||s.flags.power||s.bag.includes('fuse')?2:1};

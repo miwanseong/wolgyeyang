@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=b684d41de8cd';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=944c8443301e';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',
@@ -30,6 +30,7 @@ const voiceFiles = Object.fromEntries([
   'intercom-reply','surrender','preserve','denial','washer-startle','r24-intercom','jeongwoo-intro-seoha',...spokenVoiceIds,
 ].map(id=>['voice-'+id,'voice/'+id+'.ogg']));
 export const EFFECTS = {
+  returnBell:"door-bell.wav",
   shadowDryTick:"shadow-dry-tick.ogg",shadowLateTick:"shadow-late-tick.ogg",
   laundryRise:"laundry-rise.wav",laundryDrain:"laundry-drain.wav",
   ...voiceFiles,

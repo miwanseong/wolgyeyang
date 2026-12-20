@@ -1,4 +1,4 @@
-import {phases, records} from './sealed-case-data.js?v=b684d41de8cd';
+import {phases, records} from './sealed-case-data.js?v=944c8443301e';
 
 export const caseMap = 'shadowArchive';
 export const houseMap='shadowHouse';
@@ -25,6 +25,9 @@ export const CASE_ITEMS={
   caseReceipt:'R-24 재조사 접수증',
   caseNameplate:'복례의 낡은 문패',
   caseWhiteThread:'문빗장에 감는 흰 실',
+  stairBook:'서윤의 작은 수첩',
+  returnCharm:'귀로부 · 돌아올 문을 짚는 부적',
+  returnBell:'붉은 끈의 놋방울',
 };
 
 export function caseStage(flags) {
@@ -38,6 +41,18 @@ export function fieldCaseAction(s, action, choice) {
     return {title:'야간 인계 쪽지',note:'field-case-foreshadow',line:`미정의 글씨. 「야간 순찰자께. 복도에서 노크 소리가 나면 시간을 적어 주세요.」\n\n아래엔 날짜만 다르고 시각은 전부 같다. 00:19. 마지막 줄은 종이가 젖어 번졌다.`};
   }
   if(s.map==='oldBoiler'){
+    if(action==='stairBook')return {
+      title:'서윤의 작은 수첩',item:'stairBook',note:'stair-book',
+      line:'「언니, 내가 내려갔던 길을 적어 둘게. 책상 오른쪽을 지나 왼쪽 철문으로 들어가. 거기서 보일러 쪽으로 쭉 가면 문이 하나 더 있어.」\n\n대문 그림 밑에 빨간 점이 셋 찍혀 있다.\n\n「처음엔 할머니가 날 따라오는 줄 알았어. 집에 가는 길을 몰라서 내 소매를 잡은 거였어. 그래서 돌아오는 길에 실을 풀어 뒀어.」'
+    };
+    if(action==='returnCharm')return {
+      title:'세 번 접은 부적',item:'returnCharm',note:'return-charm',
+      line:'부적 뒷면에 서윤이가 연필로 화살표를 그렸다.\n\n「귀로부. 밖으로 나갈 문에 붙이는 거래. 맨 왼쪽 낡은 철문에 붙여 줘. 그쪽에서 보면 할머니 댁 대문에 달려 있을 거야.」'
+    };
+    if(action==='returnBell')return {
+      title:'붉은 끈의 놋방울',item:'returnBell',note:'return-bell',sound:'returnBell',
+      line:'방울을 떼자 복도 끝에서 끌리던 발소리가 뚝 멎었다. 끈에 감긴 종이를 폈다.\n\n「뒤에서 달려오는 소리가 들리면 이걸 울려. 잠깐은 멈춰. 그때 할머니 손을 꼭 잡고 뛰어.」'
+    };
     if(action==='carbon')return has('serviceCarbon')?{line:'탄소 인수지를 꺼낸 자리다.'}:{item:'serviceCarbon',sound:'paper',note:'field-case-separate-carbon',line:'미정 씨 글씨야. 「2023년 11월 4일, 23:44, 지하 내선 재수신. 응답석 01.」 정우가 숨진 해의 인계 기록과는 다른 봉투야. 취소 뒤에 전화가 한 번 더 왔었다고?'};
   }
   if (s.map !== caseMap) return null;
@@ -139,4 +154,23 @@ export function caseObjective(s) {
   if(s.flags.shadowRoomObserved&&!s.flags.shadowRoomChanged)return '야간 당직실 · 초침 소리가 나던 곳으로 돌아간다';
   if(!s.bag.includes('caseNameplate'))return '옛 문턱에 걸 문패 · 전실 사진 왼쪽의 헝겊을 푼다';
   return '폐쇄 설비 전실 · 세 번 두드리는 옛 문턱을 조사한다';
+}
+
+export function boilerObjective(s){
+  const x=s.x/32,y=s.y/32;
+  const open=s.flags['open_shadow-inner-door'];
+  if(s.flags.returnToCourt){
+    if(x<22.5)return open?'오른쪽 인계 전실 문을 통과한다':'오른쪽 인계 전실 문을 E로 연다';
+    return '책상 오른쪽 아래로 내려가 점검계단을 오른다';
+  }
+  if(y>19)return s.bag.includes('stairBook')?'붉은 실을 따라 책상 오른쪽으로 올라간다':'계단 왼쪽 수첩을 살피고 붉은 실을 따라 올라간다';
+  if(x>22.5){
+    if(x<25&&y>15&&y<18&&!s.bag.includes('returnCharm')&&!s.flags.charmPlaced)return '왼쪽 벽의 부적을 살핀 뒤 바로 위 매듭이 달린 문으로 간다';
+    if(y>15.5)return '책상 위쪽에서 왼쪽 벽의 붉은 매듭을 찾는다';
+    if(open)return '열린 인계 전실 문으로 왼쪽 통로에 들어간다';
+    return '붉은 매듭 아래 인계 전실 문을 E로 연다';
+  }
+  if(x>15)return '붉은 실을 따라 왼쪽 보일러실까지 간다';
+  if(s.bag.includes('returnCharm'))return '보일러실 왼쪽 벽의 낡은 철문에 귀로부를 붙인다';
+  return '보일러실 왼쪽 벽 · 낡은 철문을 E로 연다';
 }
