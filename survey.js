@@ -1,4 +1,4 @@
-import {lockerDate} from './locker-date.js?v=ebbcdc20dfbf';
+import {lockerDate} from './locker-date.js?v=e5996860cb69';
 
 // Use the per-save calendar seed so dying or loading cannot reroll either clue.
 export function surveyPattern(s){

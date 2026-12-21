@@ -1,4 +1,4 @@
-import {spokenVoiceIds} from './spoken-dialogue.js?v=ebbcdc20dfbf';
+import {spokenVoiceIds} from './spoken-dialogue.js?v=e5996860cb69';
 export function travelSound(portal){return portal?.kind==='stairs'?null:'door';}
 export const TRACKS = {
   shadowRoutine:'shadow-clock-room.ogg',
@@ -189,13 +189,23 @@ export class AudioDirector {
       const source=this.ctx.createBufferSource(),gain=this.ctx.createGain();source.buffer=buffer;source.loop=true;gain.gain.value=0;gain.gain.setTargetAtTime(this.crowdTarget,this.ctx.currentTime,.4);source.connect(gain).connect(this.fxBus);source.onended=()=>{source.disconnect();gain.disconnect();};source.start();this.crowdGain=gain;this.crowdSource=source;this.crowdSourceKey=key;
     }).catch(()=>this.error('배경 군중 음원을 불러오지 못했습니다.')).finally(()=>{if(token===this.crowdToken)this.crowdLoadingKey=null;});
   }
+  // Keep the room and music behind the testimony. The evidence strike stays dry.
+  testimonyMix(mode){
+    if(!this.ctx)return;
+    if(mode==='off')this.ducks.delete('testimony');
+    else this.ducks.set('testimony',mode==='hold'?0:.48);
+    this.testimonyHeld=mode==='hold';
+    const now=this.ctx.currentTime,fade=this.testimonyHeld?.03:.22;
+    this.musicBus.gain.setTargetAtTime(this.musicLevel*Math.min(1,...this.ducks.values()),now,fade);
+    this.rainGain?.gain.setTargetAtTime(this.testimonyHeld?0:this.rainTarget||0,now,fade);
+  }
   weatherLevel(level=0){
     if(!this.ctx||!this.enabled)level=0;
     this.rainTarget=level;
-    if(this.rainGain)this.rainGain.gain.setTargetAtTime(level,this.ctx.currentTime,.6);
+    if(this.rainGain)this.rainGain.gain.setTargetAtTime(this.testimonyHeld?0:level,this.ctx.currentTime,.6);
     if(!level||this.rainSource||this.rainLoading)return;
     this.rainLoading=this.loadEffect('rain').then(buffer=>{
-      const source=this.ctx.createBufferSource(),gain=this.ctx.createGain();source.buffer=buffer;source.loop=true;gain.gain.value=0;gain.gain.setTargetAtTime(this.rainTarget,this.ctx.currentTime,.8);source.connect(gain).connect(this.fxBus);source.start();this.rainSource=source;this.rainGain=gain;
+      const source=this.ctx.createBufferSource(),gain=this.ctx.createGain();source.buffer=buffer;source.loop=true;gain.gain.value=0;gain.gain.setTargetAtTime(this.testimonyHeld?0:this.rainTarget,this.ctx.currentTime,.8);source.connect(gain).connect(this.fxBus);source.start();this.rainSource=source;this.rainGain=gain;
     }).catch(()=>this.error('빗소리를 불러오지 못했습니다.')).finally(()=>this.rainLoading=null);
   }
   stopMotionLoop(name){

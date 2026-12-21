@@ -1,11 +1,11 @@
-import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=ebbcdc20dfbf';
-import {prepareExploration,explorationObjective} from './exploration.js?v=ebbcdc20dfbf';
-import {learnFamilyBinding} from './haunt-causality.js?v=ebbcdc20dfbf';
-import {prepareStoryFlow,storyObjective} from './story-flow.js?v=ebbcdc20dfbf';
-import {bodyState,pickupBlocked} from './body.js?v=ebbcdc20dfbf';
-import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=ebbcdc20dfbf";
-import { MAPS, sight, worldFor } from "./world.js?v=ebbcdc20dfbf";
-import { take, note } from "./state.js?v=ebbcdc20dfbf";
+import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=e5996860cb69';
+import {prepareExploration,explorationObjective} from './exploration.js?v=e5996860cb69';
+import {learnFamilyBinding} from './haunt-causality.js?v=e5996860cb69';
+import {prepareStoryFlow,storyObjective} from './story-flow.js?v=e5996860cb69';
+import {bodyState,pickupBlocked} from './body.js?v=e5996860cb69';
+import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=e5996860cb69";
+import { MAPS, sight, worldFor } from "./world.js?v=e5996860cb69";
+import { take, note } from "./state.js?v=e5996860cb69";
 export const RELAY_MAPS=['relayYard','relayEntry','relayArchive','relayPlant','relaySignal','relayDrain'];
 const arrivalNote='2026년 11월 4일 새벽 2시 13분 · 산북 시설중계소\n3년 전 월계아파트 지하 화재로 동생 서윤이가 죽었다. 그날 관리실에 있던 나는 문이 열렸다고 말하고 시설팀 출동을 취소했다. 119 신고는 그날 자정을 넘겨서야 들어갔다.\n아파트 테이프가 23시 43분에서 47분으로 건너뛴다. 그 사이 무슨 일이 있었을까? 아파트 전화를 녹음하는 이곳에 해린 씨가 원본을 보관하고 있다.';
 export function migrateStorySave(s){
@@ -68,7 +68,7 @@ export const records={
   "dutyNote": [
     "relayDuty",
     "열쇠 인수표에 끼워 둔 미정의 수첩",
-    "정우가 적은 인수표\n「미정이 예비 열쇠를 가져옴. 열쇠가 돌아갔으므로 문이 열림.」\n\n미정의 수첩\n「두 손으로 밀어도 꼼짝을 안 했다. 열쇠로 풀리는 건 손잡이뿐이었다. 그 위에 빗장이 하나 더 있었다.」"
+    "열쇠 인수표 · 작성자 관리소장 정우\n「미정이 예비 열쇠를 가져옴. 열쇠가 돌아갔으므로 문이 열림.」\n인계자 서명란은 비어 있다.\n\n미정의 수첩\n「두 손으로 밀어도 꼼짝을 안 했다. 열쇠로 풀리는 건 손잡이뿐이었다. 그 위에 빗장이 하나 더 있었다.」"
   ],
   "incoming": [
     "relayIncoming",

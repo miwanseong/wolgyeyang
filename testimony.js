@@ -1,154 +1,395 @@
-import {CASES,EVIDENCE,comparisonView,availableEvidence,confront} from './reasoning.js?v=ebbcdc20dfbf';
-import {RESIDENTS} from './residents.js?v=ebbcdc20dfbf';
+import {CASES,EVIDENCE,comparisonView,availableEvidence,confront} from './reasoning.js?v=e5996860cb69';
+import {RESIDENTS} from './residents.js?v=e5996860cb69';
 
-// Each report has one marked phrase per line. Marking never depends on the solution.
+// The questions lead into the corresponding statements, including on replay.
 export const testimony={
  haerin:{
-  marks:['시설팀 출동을 취소했다','전화는 없었다','목록을 정리해 넘겼다'],
-  rebuttal:'잠깐만요. 제가 출동을 취소한 건 11시 43분이에요. 바로 1분 뒤에 지하에서 또 전화가 왔잖아요.',
-  reply:'…그 전화, 제가 목록에서 뺐어요. 시험 방송으로 바꿔 놓으면 아무도 안 물어볼 줄 알았어요.'
+  marks:['출동을 취소하셨죠','전화는 없었어요','직접 목록을 정리해서'],
+  prompts:['제가 시설팀을 돌려보낸 게 몇 시였죠?','그다음에… 지하에서 또 연락이 왔나요?','그날 통화 목록은 누가 넘겼어요?'],
+  rebuttal:'그럼 이건 뭐예요? 제가 출동을 취소한 지 딱 1분 뒤에, 지하에서 제 자리로 전화가 왔잖아요.',
+  reply:'…제가 뺐어요. 시험 방송으로 돌려놓으면 아무도 그 전화를 찾지 않을 줄 알았어요.'
  },
  mijeong:{
-  marks:['문이 열렸다','예비 열쇠를 가져왔다','인수를 마쳤다'],
-  rebuttal:'이모, 여기 문이 열렸다고 적혀 있어요. 그런데 수첩엔 아무리 밀어도 안 열렸다고 쓰셨잖아요.',
-  reply:'그래. 내가 두 손으로 밀어 봤어. 문은 꿈쩍도 안 했어. 그걸 열렸다고 적어 놨더라.'
+  marks:['문이 열렸다','예비 열쇠를 가져왔다','관리소장 정우'],
+  prompts:['정우 소장은 그 문이 어떻게 됐다고 썼지?','열쇠를 가져온 건 누구였지?','잠깐, 이건 누구 글씨지?'],
+  rebuttal:'이모, 여기 문이 열렸다고 적혀 있어요. 그런데 두 손으로 밀어도 안 열렸다면서요?',
+  reply:'그래. 손잡이 위에 빗장이 하나 더 있었어. 그걸 내 눈으로 봤는데… 어떻게 거기다 서명을 하니.'
  },
  dohyun:{
-  marks:['소리가 들렸다','내려가지는 않았다','펌프 운전 중'],
-  rebuttal:'소리를 들은 게 45분이죠? 그때는 펌프가 멈춘 지 벌써 5분이나 됐어요.',
-  reply:'맞습니다. 세 번씩 철문을 치는 소리였어요. 정우 소장이 겁을 줘서… 제가 보고서를 고쳤습니다.'
+  marks:['쿵쿵 소리가 났어요','내려가 보진 못했습니다','배수펌프가 돌아가는'],
+  prompts:['그날 복도에서 뭘 들으셨어요?','직접 가 보셨어요?','그럼 대체 무슨 소리였을까요?'],
+  rebuttal:'11시 45분이라고 하셨죠? 그땐 펌프가 멈춘 지 벌써 5분이나 됐어요.',
+  reply:'…세 번씩 끊어서 치더라고요. 철문을요. 정우 소장이 시키는 대로 보고서를 고쳤습니다.'
  }
 };
 export function canChallenge(s,id){
  const v=comparisonView(s,id);
  return v.sourceReady&&v.evidenceReady&&!s.flags['deduced_'+id];
 }
-const number=i=>String(i+1).padStart(2,'0');
+// A replay never removes a deduction from a real save, even on cancel.
+export function reviewState(s,id){
+ if(!s.flags['deduced_'+id])return s;
+ return {...s,flags:{...s.flags,['deduced_'+id]:false},notes:s.notes.slice()};
+}
+const number=i=>String(i).padStart(2,'0');
+const wrap=(n,length)=>(n+length)%length;
+const tags={callback:'23:44  지하 내선 수신',pump:'23:40 — 23:50  정지',key:'두 손으로 밀어도 꼼짝을 안 했다'};
 function node(parent,tag,cls,text){
  const el=document.createElement(tag);el.className=cls;
  if(text!==undefined)el.textContent=text;
  parent.append(el);return el;
 }
-function button(parent,cls,text,fn){
- const b=node(parent,'button',cls,text);b.type='button';b.onclick=fn;return b;
-}
-function mark(parent,text,phrase){
- const [before,after]=text.split(phrase);
- parent.append(before);node(parent,'em','',phrase);parent.append(after);
+function button(parent,cls,text,fn,label){
+ const b=node(parent,'button',cls,text);b.type='button';b.onclick=fn;
+ if(label)b.setAttribute('aria-label',label);
+ return b;
 }
 export class Testimony{
  constructor(root,sound){this.root=root;this.sound=sound;}
  open(s,id,{live=false,back,done,reduced}){
-  this.s=s;this.id=id;this.live=live;this.back=back;this.done=done;
-  this.root.classList.toggle('still',!!reduced);
-  this.index=0;this.sound('paper');this.draw('lines');
+  this.clear();
+  this.s=reviewState(s,id);
+  this.replay=this.s!==s;
+  Object.assign(this,{id,live,back,done,reduced,report:CASES[id],script:testimony[id]});
+  this.keys=availableEvidence(s);
+  this.index=0;this.paused=!!reduced;this.line=0;
+  const root=this.root;
+  root.replaceChildren();root.hidden=false;root.tabIndex=-1;
+  root.classList.toggle('still',!!reduced);
+  root.style.setProperty('--row',RESIDENTS.find(r=>r.id===id).column*50+'%');
+  const shot=node(root,'div','td-shot');
+  node(shot,'div','td-location');
+  this.camera=node(shot,'div','td-camera');
+  const top=node(shot,'div','td-top');
+  node(top,'span','td-source',(this.replay?'다시 보기  ·  ':'')+this.report.title).id='testimony-title';
+  this.exit=button(top,'td-exit','나가기  ×',()=>this.cancel());
+  this.scene=node(shot,'div','td-scene');
+  this.scene.setAttribute('aria-live','polite');
+  this.scene.setAttribute('aria-atomic','true');
+  this.transport=node(shot,'div','td-transport');
+  button(this.transport,'td-prev','‹',()=>this.seek(-1),'이전 발언');
+  this.position=node(this.transport,'span','td-count');
+  this.play=button(this.transport,'td-pause','',()=>this.pause());
+  button(this.transport,'td-next','›',()=>this.seek(1),'다음 발언');
+  this.meter=node(shot,'div','td-meter');
+  this.ticks=this.report.lines.map(()=>node(this.meter,'span',''));
+  this.deck=node(root,'div','td-deck');
+  this.shelf=node(this.deck,'div','td-shelf');
+  this.left=button(this.shelf,'td-arrow','‹',()=>this.cycle(-1),'이전 증거');
+  this.paper=button(this.shelf,'td-paper','',e=>{
+   if(!e.detail||!this.dragged)this.activate();
+  });
+  this.paper.onpointerdown=e=>this.grab(e);
+  this.paper.onpointermove=e=>this.drag(e);
+  this.paper.onpointerup=e=>this.release(e);
+  this.paper.onlostpointercapture=()=>this.drop();
+  this.right=button(this.shelf,'td-arrow','›',()=>this.cycle(1),'다음 증거');
+  this.action=button(this.deck,'td-action','',()=>this.activate());
+  this.hints=node(root,'div','td-hints');
+  this.message=node(this.hints,'span','td-message');
+  this.message.setAttribute('role','status');
+  this.shortcut=node(this.hints,'span','td-keys');
+  this.evidence();
+  this.sound.effect('caseSwitch',.6);
+  if(this.sound.ctx)for(const key of ['thud','caseSeal','rush','paper','paperAlt','heartbeat','caseReplay','fireDoor','omenKnock'])
+   this.sound.loadEffect(key).catch(()=>{});
+  this.visibility=()=>{if(document.hidden&&this.playing()&&!this.paused)this.pause();};
+  document.addEventListener('visibilitychange',this.visibility);
+  root.focus({preventScroll:true});
+  this.shot(0,false);
+ }
+ clear(){
+  this.drop();clearTimeout(this.timer);clearTimeout(this.echo);
+  if(this.visibility)document.removeEventListener('visibilitychange',this.visibility);
+  this.root.getAnimations({subtree:true}).forEach(a=>a.cancel());
  }
  leave(completed=false){
+  this.clear();
+  this.sound.testimonyMix('off');
   this.root.hidden=true;this.root.replaceChildren();
   (completed?this.done:this.back)();
  }
- cancel(){
-  if(this.step==='answer')this.leave(true);
-  else if(this.step==='proof'){this.index=this.line;this.draw('lines');}
-  else this.leave();
+ playing(){return this.step==='lines'||this.step==='question';}
+ phase(step){
+  this.root.dataset.step=this.step=step;
+  this.transport.hidden=!this.playing();
+  this.meter.hidden=!this.playing();
+  this.root.classList.toggle('paused',this.playing()&&this.paused);
+  this.exit.textContent=step==='proof'?'지목 취소  ×':this.playing()?'나가기  ×':'계속  ›';
+  this.exit.disabled=this.action.disabled=step==='impact';
+  this.paper.disabled=!['lines','proof'].includes(step);
+  this.left.disabled=this.right.disabled=this.keys.length===1||['impact','answer','reply'].includes(step);
+  this.exit.hidden=step==='impact';
+  this.action.classList.toggle('pending',step==='impact');
+  this.message.textContent='';
+  this.shortcut.textContent=this.playing()?'← → 발언   ·   ↑ ↓ 증거   ·   Space 정지 / 재생':step==='proof'?'↑ ↓ 증거   ·   Esc 지목 취소':'';
+  this.sound.testimonyMix(step==='proof'||step==='impact'?'hold':'play');
  }
- present(k){
-  const result=confront(this.s,this.id,this.line,k);
-  if(!result.ok){
-   this.sound('checkFailure');
-   this.feedback.textContent=result.reason;
-   this.feedback.classList.remove('miss');void this.feedback.offsetWidth;
-   this.feedback.classList.add('miss');
-   this.feedback.scrollIntoView({block:'nearest'});return;
-  }
-  this.sound('stamp');this.proof=k;this.draw('answer');
+ // Only the clock changes on pause. A pinned statement keeps its original DOM
+ // coordinates until the selected evidence has struck the exact words.
+ pause(){
+  if(!this.playing())return;
+  this.paused=!this.paused;
+  if(this.paused){
+   clearTimeout(this.timer);this.remaining=Math.max(0,this.end-performance.now());
+  }else this.run(this.remaining);
+  this.controls();
  }
- draw(step){
-  const {root,id,s}=this,c=CASES[id],script=testimony[id];
-  const answer=step==='answer',lines=step==='lines';
-  root.hidden=false;root.replaceChildren();root.dataset.step=this.step=step;
-  const stage=node(root,'div','testimony-stage');
-  const head=node(stage,'header','testimony-bar');
-  node(head,'b','',answer?'대조 완료':lines?'진술 검토':'증거 제시');
-  node(head,'span','',c.title);
-  button(head,'testimony-back',answer?'계속  ↵':lines?'나가기  Esc':'다시 고르기  Esc',()=>this.cancel());
-  const layout=node(stage,'div','testimony-layout');
-  const portrait=node(layout,'div','testimony-portrait');
-  if(answer)portrait.classList.add('challenger');
-  else{
-   const who=RESIDENTS.find(r=>r.id===id);
-   portrait.style.setProperty('--row',who.column*50+'%');
-  }
-  const caption=node(portrait,'div','testimony-name');
-  node(caption,'small','',answer?'관리실  01':c.role);
-  node(caption,'strong','',answer?'서하':c.person);
-  const body=node(layout,'div','testimony-body');
-  node(body,'h2','',answer?'기록이 달라요.':c.question).id='testimony-title';
-  this.choices=[];
-  if(lines){
-   node(body,'p','testimony-direct','의심스러운 문장을 하나 지목하세요.');
-   c.lines.forEach((text,i)=>{
-    const b=button(body,'testimony-line','',()=>{
-     this.sound('puzzleTurn');this.line=i;this.index=0;this.draw('proof');
-    });
-    b.style.setProperty('--n',i);
-    node(b,'span','testimony-num',number(i));
-    mark(node(b,'span',''),text,script.marks[i]);
-    this.choices.push(b);
-   });
-  }else{
-   const quote=node(body,'blockquote','');
-   mark(quote,c.lines[this.line],script.marks[this.line]);
-   if(!answer){
-    node(body,'p','testimony-direct','이 문장과 모순되는 증거를 골라 제시하세요.');
-    const list=node(body,'div','testimony-list');
-    availableEvidence(s).forEach((key,i)=>{
-     const e=EVIDENCE[key],b=button(list,'testimony-proof','',()=>this.present(key));
-     node(b,'span','testimony-num',number(i));
-     const text=node(b,'span','');
-     node(text,'strong','',e.name);node(text,'span','',e.text);
-     this.choices.push(b);
-    });
-    this.feedback=node(body,'p','testimony-feedback');
-    this.feedback.setAttribute('role','status');
-    
-   }else{
-    const cut=node(layout,'div','testimony-cut');
-    cut.setAttribute('aria-hidden','true');
-    node(cut,'span','',id==='haerin'?'전화가 왔어요.':id==='mijeong'?'문은 닫혀 있었어요.':'펌프는 멈춰 있었어요.');
-    const e=EVIDENCE[this.proof];
-    const evidence=node(body,'div','testimony-match');
-    node(evidence,'small','',e.name);
-    node(evidence,'p','',e.text);
-    node(body,'p','testimony-rebuttal',script.rebuttal);
-    this.choices.push(button(body,'testimony-continue',this.live?c.person+'의 대답 듣기  →':'사건 수첩에 기록됨  ✓',()=>this.leave(true)));
+ controls(){
+  this.root.classList.toggle('paused',!!this.paused);
+  this.play.textContent=this.paused?'▶':'Ⅱ';
+  this.play.setAttribute('aria-label',this.paused?'재생':'일시 정지');
+ }
+ run(ms){
+  this.remaining=ms;
+  if(this.paused)return;
+  this.end=performance.now()+ms;
+  this.timer=setTimeout(()=>this.step==='question'?this.shot(this.line,false):this.shot(this.line+1,true),ms);
+ }
+ seek(dir){
+  if(!this.playing())return;
+  this.sound.effect('caseSwitch',.42);
+  this.shot(this.line+(this.step==='question'&&dir===1?0:dir),false);
+ }
+ frame(seoha,expression,name,role){
+  this.camera.replaceChildren();
+  const face=node(this.camera,'div','td-face');
+  face.style.setProperty('--expression',expression*100/3+'%');
+  if(this.scene.firstChild&&!this.reduced&&this.playing()){
+   const text=this.scene.querySelector('.td-question,.td-line');
+   if(text){
+    const trail=node(this.root,'div','td-trail');
+    const box=text.getBoundingClientRect(),css=getComputedStyle(text);
+    trail.setAttribute('aria-hidden','true');
+    trail.textContent=text.textContent;
+    Object.assign(trail.style,{top:box.top+'px',left:box.left+'px',width:box.width+'px',font:css.font,letterSpacing:css.letterSpacing});
+    const pan=trail.animate([{opacity:.25},{opacity:0,transform:'translateX('+(seoha?12:-12)+'vw)'}],300);
+    pan.onfinish=()=>trail.remove();
    }
   }
-  const footer=node(stage,'footer','testimony-footer');
-  node(footer,'span','',answer?'모순 확인  /  사건 수첩에 기록됨':lines?'01   문장 지목    →    02   증거 제시':'01   문장 지목  ✓     /     02   증거 제시');
-  node(footer,'span','',answer?'Enter  계속':'↑ ↓  이동     E  선택     1–'+this.choices.length+'  바로 선택');
-  this.choices.forEach((b,i)=>{
-   b.onfocus=()=>{this.index=i;};
-   b.onpointermove=e=>{if(e.pointerType==='mouse'&&document.activeElement!==b)b.focus({preventScroll:true});};
+  this.root.dataset.side=seoha?'right':'left';
+  this.scene.replaceChildren();
+  const label=node(this.scene,'div','td-who');
+  node(label,'b','',name);node(label,'span','',role);
+ }
+ shot(line,question){
+  clearTimeout(this.timer);
+  const c=this.report;
+  this.line=wrap(line,c.lines.length);
+  this.phase(question?'question':'lines');
+  this.controls();
+  this.position.textContent=number(this.line+1)+' / '+number(c.lines.length);
+  const duration=question?2850:5700;
+  this.ticks.forEach((t,i)=>{
+   t.replaceChildren();t.classList.toggle('past',i<this.line);
+   if(i===this.line)node(t,'i','').style.animationDuration=duration+'ms';
   });
-  (this.choices[this.index]||head.querySelector('button')).focus({preventScroll:true});
-  root.scrollTop=0;
+  if(question){
+   this.frame(true,0,'서하',this.live&&this.id!=='mijeong'?'':'수첩을 읽으며');
+   node(this.scene,'p','td-question',this.script.prompts[this.line]);
+   this.action.textContent='답변 보기  ›';
+   this.message.textContent='다음 발언을 기다리거나 직접 넘기세요.';
+   if(this.line===0)this.sound.effect('caseReplay',.26);
+   return this.run(duration);
+  }
+  const reading=this.id==='mijeong';
+  this.frame(false,[0,1,0][this.line],reading?'정우의 인수표':c.person,reading?(this.live?'미정과 대조 중':'미정의 당직 기록'):this.live?c.role:'진술 기록');
+  const text=c.lines[this.line],phrase=this.script.marks[this.line];
+  const [before,after]=text.split(phrase);
+  const b=button(this.scene,'td-line','',()=>this.pin(),text+' 지목');
+  node(b,'span','td-prefix',before);
+  const end=node(b,'span',after.trim().length<=3?'td-end':'');
+  this.mark=node(end,'em','td-mark',phrase);
+  node(end,'span','td-tail',after);
+  this.lineButton=b;
+  this.feedback=node(this.scene,'div','td-feedback');
+  this.feedback.setAttribute('role','status');
+  this.action.textContent='이 말 지목하기';
+  this.message.textContent='금빛 구절을 누르거나 증거를 끌어다 놓으세요.';
+  this.sound.effect('paper',.32,-.28);
+  this.run(duration);
+ }
+ pin(){
+  if(this.step!=='lines')return;
+  clearTimeout(this.timer);
+  this.phase('proof');
+  this.lineButton.disabled=true;
+  this.action.textContent='증거 제시';
+  this.message.textContent='지목한 말과 모순되는 증거를 고르세요.';
+  this.sound.effect('caseSwitch',.7);
+  this.sound.effect('heartbeat',.6);
+  this.root.focus({preventScroll:true});
+ }
+ cancel(){
+  if(this.step==='impact')return;
+  if(this.step==='proof'){this.shot(this.line,false);this.root.focus({preventScroll:true});}
+  else if(this.playing())this.leave();
+  else this.activate();
+ }
+ evidence(){
+  const e=EVIDENCE[this.keys[this.index]];
+  this.paper.replaceChildren();
+  const count=node(this.paper,'span','td-index');
+  node(count,'small','','증거');
+  node(count,'b','',number(this.index+1)+' / '+number(this.keys.length));
+  const info=node(this.paper,'span','td-record');
+  this.title=node(info,'strong','',e.name);
+  node(info,'span','',e.text);
+ }
+ cycle(dir){
+  if((!this.playing()&&this.step!=='proof')||this.keys.length<2||this.pointer)return;
+  this.index=wrap(this.index+dir,this.keys.length);
+  this.sound.effect('paper',.42,.35*dir);
+  this.evidence();
+  if(this.step==='proof')this.feedback.textContent='';
+ }
+ // Tapping a record still works. Dragging it onto the current phrase
+ // combines pin and present, without advancing playback under the pointer.
+ grab(e){
+  if(!e.isPrimary||e.button!==0||!['lines','proof'].includes(this.step))return;
+  this.dragged=false;
+  this.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,resume:this.playing()&&!this.paused};
+  if(this.pointer.resume)this.pause();
+  this.paper.setPointerCapture(e.pointerId);
+ }
+ drag(e){
+  const p=this.pointer;
+  if(!p||p.id!==e.pointerId)return;
+  if(!this.dragged){
+   if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<9)return;
+   this.dragged=true;
+   if(this.playing())this.pin();
+   p.stamp=node(this.root,'div','td-drag',this.title.textContent);
+   p.stamp.setAttribute('aria-hidden','true');
+  }
+  const r=this.mark.getBoundingClientRect();
+  p.over=e.clientX>=r.left-18&&e.clientX<=r.right+18&&e.clientY>=r.top-22&&e.clientY<=r.bottom+22;
+  this.mark.classList.toggle('aim',p.over);
+  p.stamp.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-140%) rotate(-4deg)';
+ }
+ release(e){
+  if(this.pointer?.id!==e.pointerId)return;
+  this.drag(e);
+  const hit=this.pointer.over;
+  this.drop();
+  if(hit)this.present(true);
+ }
+ drop(){
+  const p=this.pointer;
+  if(!p)return;
+  p.stamp?.remove();
+  this.mark?.classList.remove('aim');
+  this.pointer=null;
+  if(p.resume){
+   if(this.playing())this.pause();
+   else this.paused=false;
+  }
+ }
+ activate(){
+  switch(this.step){
+   case 'question':return this.shot(this.line,false);
+   case 'lines':return this.pin();
+   case 'proof':return this.present();
+   case 'answer':return this.live?this.response(true):this.leave(true);
+   case 'reply':return this.leave(true);
+  }
+ }
+ present(direct=false){
+  const proof=this.keys[this.index];
+  const result=confront(this.s,this.id,this.line,proof);
+  if(!result.ok){
+   this.sound.effect('checkFailure',.48);
+   this.feedback.textContent=result.reason;
+   if(!this.reduced)this.mark.animate([{left:'0'},{left:'-7px'},{left:'5px'},{left:'0'}],230);
+   return;
+  }
+  this.phase('impact');
+  this.feedback.textContent='';
+  this.action.textContent='기록 대조 중';
+  this.root.focus({preventScroll:true});
+  if(this.reduced||direct){this.hit(proof);return;}
+  const from=this.title.getBoundingClientRect(),to=this.mark.getBoundingClientRect();
+  const slip=node(this.root,'div','td-slip',tags[proof]);
+  slip.setAttribute('aria-hidden','true');
+  slip.style.left=(to.left+to.width/2)+'px';
+  slip.style.top=(to.top+to.height/2)+'px';
+  const x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2;
+  this.sound.effect('rush',.56);
+  const flight=slip.animate([
+   {transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate(6deg) scale(.55)',opacity:0},
+   {opacity:1,offset:.2},
+   {transform:'translate(-50%,-50%) rotate(-5deg) scale(1.1)',opacity:1}
+  ],{duration:430,easing:'cubic-bezier(.38,0,.78,.25)',fill:'both'});
+  flight.onfinish=()=>{slip.remove();this.hit(proof);};
+ }
+ hit(proof){
+  this.sound.effect('thud',.95);
+  this.sound.effect('caseSeal',.6);
+  this.echo=setTimeout(()=>{
+   if(proof==='callback')this.sound.phoneEnd();
+   else this.sound.effect(proof==='key'?'fireDoor':'omenKnock',.55);
+  },370);
+  this.root.classList.add('struck');
+  this.action.textContent='모순 확인';
+  this.camera.firstChild.style.setProperty('--expression','66.66667%');
+  const imprint=node(this.scene,'div','td-imprint',tags[proof]);
+  imprint.setAttribute('role','status');
+  if(!this.reduced)this.scatter();
+  this.timer=setTimeout(()=>this.response(false),this.reduced?850:1750);
+ }
+ scatter(){
+  // Measure each glyph, so the tear starts on the text even when a phone wraps it.
+  const range=document.createRange(),text=this.mark.firstChild;
+  const rect=this.root.getBoundingClientRect();
+  const pieces=node(this.root,'div','td-pieces');
+  pieces.setAttribute('aria-hidden','true');
+  pieces.style.font=getComputedStyle(this.mark).font;
+  for(let i=0;i<text.length;i++){
+   if(!text.data[i].trim())continue;
+   range.setStart(text,i);range.setEnd(text,i+1);
+   const r=range.getBoundingClientRect();
+   for(let j=0;j<3;j++){
+    const bit=node(pieces,'span',j?'td-fleck':'td-letter',j?'':text.data[i]);
+    bit.style.left=(r.left-rect.left+(j?r.width/2:0))+'px';
+    bit.style.top=(r.top-rect.top+(j?r.height/2:0))+'px';
+    const dx=(Math.random()-.5)*300,dy=30+Math.random()*160;
+    bit.animate([{transform:'translate(0,0)',opacity:1},
+      {transform:'translate('+dx*.6+'px,-'+dy*.57+'px) rotate('+dx+'deg)',opacity:.88,offset:.34},
+      {transform:'translate('+dx+'px,'+dy+'px) rotate('+dx*2+'deg)',opacity:0}],
+     {duration:540+Math.random()*380,easing:'ease-out',fill:'both'});
+   }
+  }
+ }
+ response(reply){
+  this.root.querySelector('.td-pieces')?.remove();
+  this.root.classList.remove('struck');
+  this.phase(reply?'reply':'answer');
+  const c=this.report;
+  this.frame(!reply,3,reply?c.person:'서하',reply?c.role:this.live?'':'사건 수첩');
+  node(this.scene,'p','td-response',reply?this.script.reply:
+   this.live?this.script.rebuttal:c.conclusion);
+  this.message.textContent=this.replay?'다시 보기  ·  사건 수첩':'사건 수첩에 기록했습니다.';
+  this.action.textContent=reply||!this.live?'계속  ›':c.person+'의 대답 듣기  ›';
+  this.root.focus({preventScroll:true});
  }
  key(e,k){
   e.preventDefault();
-  if(k==='escape'){if(!e.repeat)this.cancel();return;}
-  const choices=this.choices;
+  if(this.step==='impact'||e.repeat)return;
+  if(this.pointer){if(k==='escape')this.drop();return;}
+  if(k==='escape')return this.cancel();
   if(k==='tab'){
-   const all=[...this.root.querySelectorAll('button')];
-   all[(all.indexOf(document.activeElement)+(e.shiftKey?-1:1)+all.length)%all.length].focus();return;
+   const all=[...this.root.querySelectorAll('button:enabled')].filter(b=>b.getClientRects().length);
+   const at=all.indexOf(document.activeElement);
+   all[at<0?(e.shiftKey?all.length-1:0):wrap(at+(e.shiftKey?-1:1),all.length)].focus();
+   return;
   }
-  if(!choices.length)return;
-  if(['arrowup','arrowleft','arrowdown','arrowright','w','s'].includes(k)){
-   const d=['arrowup','arrowleft','w'].includes(k)?-1:1;
-   choices[(this.index+d+choices.length)%choices.length].focus();return;
-  }
-  if(e.repeat)return;
-  if(/^[1-5]$/.test(k)&&this.step!=='answer')choices[Number(k)-1]?.click();
-  if(['e','enter',' '].includes(k)&&this.root.contains(document.activeElement))document.activeElement.click();
+  if(k===' '&&this.playing())return this.pause();
+  if(k==='enter'&&document.activeElement.matches('#testimony button'))return document.activeElement.click();
+  if(['e','enter',' '].includes(k))return this.activate();
+  if(this.playing()&&['arrowleft','arrowright','a','d'].includes(k))
+   return this.seek(['arrowleft','a'].includes(k)?-1:1);
+  if(['arrowup','arrowleft','w','a'].includes(k))return this.cycle(-1);
+  if(['arrowdown','arrowright','s','d'].includes(k))return this.cycle(1);
+  if(/^[1-5]$/.test(k)&&this.keys[Number(k)-1])this.cycle(Number(k)-1-this.index);
  }
 }

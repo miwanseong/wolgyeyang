@@ -1,10 +1,10 @@
-import {crawlSpeed} from './crawl-animation.js?v=ebbcdc20dfbf';
-import {hauntEligible} from './haunt-causality.js?v=ebbcdc20dfbf';
-import {hollowStage} from './hollow-art.js?v=ebbcdc20dfbf';
-import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=ebbcdc20dfbf';
-import {redLightUpdate} from './encounters.js?v=ebbcdc20dfbf';
-import {bodyState} from './body.js?v=ebbcdc20dfbf';
-import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=ebbcdc20dfbf";
+import {crawlSpeed} from './crawl-animation.js?v=e5996860cb69';
+import {hauntEligible} from './haunt-causality.js?v=e5996860cb69';
+import {hollowStage} from './hollow-art.js?v=e5996860cb69';
+import {isRelayGhost,relayGhostUpdate,nextPatrolTarget} from './relay-ghosts.js?v=e5996860cb69';
+import {redLightUpdate} from './encounters.js?v=e5996860cb69';
+import {bodyState} from './body.js?v=e5996860cb69';
+import { canMove, sight, findPath, clearSegment, doorOpen } from "./world.js?v=e5996860cb69";
 export class StillnessHaunt {
   constructor(){this.reset();}
   reset(){this.map=null;this.still=0;this.cooldown=0;this.warned=false;this.active=0;this.origin=null;}

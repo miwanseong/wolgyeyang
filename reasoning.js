@@ -1,12 +1,31 @@
 export const EVIDENCE={callback:{name:'23:44 · 통화 목록 사본',text:'취소 1분 뒤 지하에서 관리실로 전화가 왔다.',available:s=>s.bag.includes('serviceCarbon')||s.bag.includes('auditMemo')||s.flags.relayErasure||s.flags.relayLastVoice},pump:{name:'펌프 정지 운전표',text:'아파트 지하 배수펌프가 23:40부터 23:50까지 멈춰 있었다.',available:s=>s.bag.includes('pumpLog')},key:{name:'미정의 당직 수첩',text:'열쇠는 돌았지만 문은 움직이지 않았다. 미정이 직접 적은 관찰이다.',available:s=>s.flags.relayDuty||s.bag.includes('boltSketch')},ack:{name:'관리실 화면 기록',text:'명령은 전달됐다. 열림 신호는 없었다.',available:s=>s.flags.relayCancel},lock:{name:'23:47 잠금 유지 회신',text:'정우가 수동으로 잠금 유지를 다시 명령했다.',available:s=>s.flags.relayOverride}};
 export const CASES={
- haerin:{person:'해린',role:'통화 목록 담당',meet:'접수동 안내실에서 해린과 대화한다.',question:'그날 밤, 해린은 무슨 기록을 넘겼을까?',context:'해린은 화재 당일 통화 목록을 정리했다. 목록에서 빠진 통화가 있는지 조사하자.',source:s=>!!s.flags.relayRegistered,title:'해린의 처리 보고',lines:['23:43 시설팀 출동을 취소했다.','취소 뒤 다시 걸려 온 전화는 없었다.','통화 목록을 정리해 넘겼다.'],target:1,evidence:'callback',conclusion:'취소 1분 뒤 전화가 또 왔다. 해린이 넘긴 목록에는 그 전화가 빠져 있다.'},
- dohyun:{person:'도현',role:'설비 기사',meet:'지하 설비동 정비실에서 도현에게 말을 건다.',question:'밤 11시 45분, 복도에서 무슨 소리가 났을까?',context:'도현은 처음에 사람이 문을 두드렸다고 적었다. 이튿날 바뀐 진술을 확인하자.',source:s=>!!s.flags.relayPressure,title:'도현의 수정 설비 보고',lines:['당시 복도에서 소리가 들렸다.','확인하러 문 앞으로 내려가지는 않았다.','펌프 운전 중의 규칙적인 진동이었다.'],target:2,evidence:'pump',conclusion:'펌프가 멎은 지 5분 뒤에 소리가 났다. 펌프 소리일 수는 없다. 누가 문을 두드렸는지는 이 자료로 알 수 없다.'},
- mijeong:{person:'미정',role:'야간 경비',meet:'접수동 당직실에서 미정을 만난다.',question:'미정이 서명하지 않은 이유는 뭘까?',context:'정우는 인수표를 썼고, 문 앞에서 직접 열쇠를 돌린 사람은 미정이었다.',source:s=>!!s.flags.relayDuty,title:'정우가 쓴 열쇠 인수 요약',lines:['열쇠가 돌아갔으므로 문이 열렸다.','미정이 예비 열쇠를 가져왔다.','예비 열쇠 인수를 마쳤다.'],target:0,evidence:'key',conclusion:'미정의 열쇠로 손잡이는 풀렸다. 위에 덧댄 빗장은 그대로였다. 정우가 적은 개방 기록과 다르다.'}
+ haerin:{person:'해린',role:'통화 목록 담당',meet:'접수동 안내실에서 해린과 대화한다.',question:'그날 밤, 해린은 무슨 기록을 넘겼을까?',context:'해린은 화재 당일 통화 목록을 정리했다. 목록에서 빠진 통화가 있는지 조사하자.',source:s=>!!s.flags.relayRegistered,title:'해린의 처리 보고',lines:['밤 11시 43분에 출동을 취소하셨죠.','그 뒤로 지하에서 걸려 온 전화는 없었어요.','제가 직접 목록을 정리해서 넘겼어요.'],target:1,evidence:'callback',conclusion:'취소 1분 뒤 전화가 또 왔다. 해린이 넘긴 목록에는 그 전화가 빠져 있다.'},
+ dohyun:{person:'도현',role:'설비 기사',meet:'지하 설비동 정비실에서 도현에게 말을 건다.',question:'밤 11시 45분, 복도에서 무슨 소리가 났을까?',context:'도현은 처음에 사람이 문을 두드렸다고 적었다. 이튿날 바뀐 진술을 확인하자.',source:s=>!!s.flags.relayPressure,title:'도현의 수정 설비 보고',lines:['11시 45분쯤, 복도에서 쿵쿵 소리가 났어요.','무서워서 내려가 보진 못했습니다.','그 소리요? 배수펌프가 돌아가는 소리였어요.'],target:2,evidence:'pump',conclusion:'펌프가 멎은 지 5분 뒤에 소리가 났다. 펌프 소리일 수는 없다. 누가 문을 두드렸는지는 이 자료로 알 수 없다.'},
+ mijeong:{person:'미정',role:'야간 경비',meet:'접수동 당직실에서 미정을 만난다.',question:'미정이 서명하지 않은 이유는 뭘까?',context:'정우는 인수표를 썼고, 문 앞에서 직접 열쇠를 돌린 사람은 미정이었다.',source:s=>!!s.flags.relayDuty,title:'정우가 쓴 열쇠 인수 요약',lines:['열쇠가 돌아갔으므로 문이 열렸다.','미정이 예비 열쇠를 가져왔다.','인수표 작성자는 관리소장 정우다.'],target:0,evidence:'key',conclusion:'미정의 열쇠로 손잡이는 풀렸다. 위에 덧댄 빗장은 그대로였다. 정우가 적은 개방 기록과 다르다.'}
 };
 export function knownCases(s){return Object.keys(CASES).filter(id=>s.flags['talked_'+id]);}
 export function availableEvidence(s){return Object.keys(EVIDENCE).filter(k=>EVIDENCE[k].available(s));}
-export function confront(s,id,line,evidence){const c=CASES[id];if(!c||!knownCases(s).includes(id)||!c.source(s)||!availableEvidence(s).includes(evidence))return{ok:false,reason:'먼저 실제 증거를 수집해야 한다.'};if(s.flags['deduced_'+id])return{ok:true,already:true,text:c.conclusion};if(line!==c.target||evidence!==c.evidence)return{ok:false,reason:line!==c.target?'“'+c.lines[line]+'” 이 문장을 뒤집을 만한 내용은 없다. '+c.question:({haerin:'전화가 없었다는 말은 취소 이후에 걸려 온 전화 기록으로 확인하자.',mijeong:'조작 화면만으로 문이 움직였는지는 알 수 없다. 열쇠를 쓴 사람이 직접 본 일을 찾아보자.',dohyun:'그때 펌프가 작동 중이었는지 확인할 자료가 필요하다.'})[id]};s.flags['deduced_'+id]=true;if(!s.notes.some(n=>n.id==='deduction_'+id))s.notes.push({id:'deduction_'+id,text:c.title+' · '+c.conclusion});return{ok:true,text:c.conclusion};}
+// A failed proof should explain what the selected record establishes, without
+// confirming which statement to pick or assuming the player chose a different item.
+const limits={
+ callback:'통화 시각과 발신지만 확인할 수 있어.',
+ pump:'배수펌프가 멈춘 시간만 적혀 있어.',
+ key:'미정 이모가 문 앞에서 본 일이야.',
+ ack:'기계가 명령을 받았다는 기록이야. 실제로 문이 움직였는지는 알 수 없어.',
+ lock:'정우가 잠금 유지를 누른 건 11시 47분이야.'
+};
+export function confront(s,id,line,evidence){
+ const c=CASES[id];
+ if(!c||!knownCases(s).includes(id)||!c.source(s)||!availableEvidence(s).includes(evidence))
+  return {ok:false,reason:'먼저 실제 증거를 수집해야 한다.'};
+ if(s.flags['deduced_'+id])return {ok:true,already:true,text:c.conclusion};
+ if(line!==c.target||evidence!==c.evidence)
+  return {ok:false,reason:limits[evidence]+' 이 말과는 모순되지 않아.'};
+ s.flags['deduced_'+id]=true;
+ if(!s.notes.some(n=>n.id==='deduction_'+id))s.notes.push({id:'deduction_'+id,text:c.title+' · '+c.conclusion});
+ return {ok:true,text:c.conclusion};
+}
 export const COMPARISON_GUIDES={
  haerin:{source:'접수동 해린의 인계대를 조사하면 처리 보고를 읽을 수 있다.',missing:'해린에게 수정 전 목록을 요청하거나 기록동의 수정 이력 서랍을 조사한다.',summary:'취소 뒤에 전화가 또 왔어. 「재통화가 없었다」는 목록과 실제 기록이 달라.'},
  mijeong:{source:'접수동 당직실에서 미정의 수첩을 읽는다.',missing:'미정의 당직 수첩에서 문 앞에서 직접 본 내용을 확인한다.',summary:'열쇠가 돌아간 것과 문이 열린 건 다른 일이야. 미정은 문이 안 움직였다고 적었어.'},
@@ -108,9 +127,10 @@ export class ReasoningPanel{
     card(c.title,'“'+v.claim+'”');
     card(v.evidence.name,v.evidence.text);
     card('확인한 모순',c.conclusion);
+    if(v.evidenceReady)button(body,'진술 검토 다시 보기',()=>this.challenge(id)).className='comparison-confirm';
    }else{
     if(!v.evidenceReady)card('더 필요한 단서',v.missing);
-    else button(body,'진술 검토  ·  의심스러운 문장 지목하기',()=>this.challenge(id)).className='comparison-confirm';
+    else button(body,'진술 검토  ·  의심스러운 말 짚기',()=>this.challenge(id)).className='comparison-confirm';
    }
   }
   tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
