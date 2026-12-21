@@ -14,6 +14,5 @@ export function hauntEligible(s,kind){
 export function noteManifestation(s,kind){const r=HAUNT_REASONS[kind];if(!r)return;if(!s.notes.some(n=>n.id==='manifestation_'+kind))s.notes.push({id:'manifestation_'+kind,text:r.title+'\n남아 있는 흔적: '+r.anchor+'\n'+(s.flags.familyTruthKnown?r.text:'언제 나타날지 알 수 없다. 남은 기록과 관련이 있는지, 끝나지 않은 명령이 있는지 더 확인해야 한다.')});}
 export function learnFamilyBinding(s){
  if(!s.flags.relayLastVoice)return false;s.flags.familyTruthKnown=true;for(const [kind,r]of Object.entries(HAUNT_REASONS)){const n=s.notes.find(n=>n.id==='manifestation_'+kind);if(n)n.text=r.title+'\n원본과 목격을 대조한 서하의 정리: '+r.text;}
- if(!s.notes.some(n=>n.id==='seoyun-unanswered'))s.notes.push({id:'seoyun-unanswered',text:'서윤의 마지막 요청은 「문 앞에 와 줘」였다. 문은 열리지 않았지만 수신자인 내가 현장 확인과 처리 완료를 남기고 통화를 끊었다. 죽음 자체가 아니라,받은 사람이 끝났다고 덮은 채 답하지 않은 구조 요청에 서윤의 목소리와 형체가 묶였다. 피난문·통화 원본·내 확인 서명이 그 연결점이다. 그래서 원본을 보관한 중계소와 수신자인 나에게도 나타난다. 서윤은 봉쇄를 반복하는 정우와 다르다. 통화를 끝까지 듣고,누락한 내 응답까지 남기고,그 말이 틀렸다고 내가 직접 인정해야 마지막 요청이 더 이상 혼자 반복되지 않는다.'});return true;
+ if(!s.notes.some(n=>n.id==='seoyun-unanswered'))s.notes.push({id:'seoyun-unanswered',text:'서윤이는 문 앞에 와 달라고 했다. 41초에서 녹음이 끝나도 세 번씩 계속 들리는 노크. 어릴 때도 내가 세 번 받아 줄 때까지 방문 앞에서 기다리곤 했다. 그날 밤부터 계속 내 대답을 기다리고 있는 걸까?'});return true;
 }
-export function familyEnding(s,id){if(!s.flags.familyTruthKnown)return null;if(s.flags.storyAcceptedCall&&!s.flags.relayRedacted&&['signal','fragment'].includes(id))return['처음 끝난 통화','「문은 열리지 않았어. 네 말을 듣고도 내가 끊었어.」\n진술을 마친 뒤,꺼진 수화기에서 처음으로 통화 종료음이 났다. 반사된 서윤은 문을 두드리지 않았다.\n「응. 이번에는 들었네.」 손잡이를 잡았던 손이 천천히 놓였다.',''];return null;}

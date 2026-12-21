@@ -1,15 +1,15 @@
-import {phases as casePhases} from './sealed-case-data.js?v=b4d8ef2e9d3e';
-import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=b4d8ef2e9d3e';
-import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=b4d8ef2e9d3e';
-import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=b4d8ef2e9d3e';
-import {SHADOW_ITEMS} from './shadow-route.js?v=b4d8ef2e9d3e';
-import {MEMENTOS} from './mementos.js?v=b4d8ef2e9d3e';
-import {canPreserve} from './chapter1-route.js?v=b4d8ef2e9d3e';
-import {bodyState,validBody,pickupBlocked} from './body.js?v=b4d8ef2e9d3e';
-import {validInvestigation} from './investigation.js?v=b4d8ef2e9d3e';
-import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=b4d8ef2e9d3e';
-import { MAPS, canMove, worldFor, sight } from "./world.js?v=b4d8ef2e9d3e";
-import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=b4d8ef2e9d3e";
+import {phases as casePhases} from './sealed-case-data.js?v=9c1e78f1b9f9';
+import {CASE_ITEMS,updatedShadowNote} from './field-case.js?v=9c1e78f1b9f9';
+import {nightSeconds,NIGHT_SECONDS} from './demolition-clock.js?v=9c1e78f1b9f9';
+import {chooseLockerDate,lockerDate,seoyunLockerNote,seoyunBedNote,seoyunBedsideNote,seoyunLetterNote,lockerMemo,calendarClue} from './locker-date.js?v=9c1e78f1b9f9';
+import {SHADOW_ITEMS} from './shadow-route.js?v=9c1e78f1b9f9';
+import {MEMENTOS} from './mementos.js?v=9c1e78f1b9f9';
+import {canPreserve} from './chapter1-route.js?v=9c1e78f1b9f9';
+import {bodyState,validBody,pickupBlocked} from './body.js?v=9c1e78f1b9f9';
+import {validInvestigation} from './investigation.js?v=9c1e78f1b9f9';
+import { validPuzzles, reconcilePuzzles } from './puzzles.js?v=9c1e78f1b9f9';
+import { MAPS, canMove, worldFor, sight } from "./world.js?v=9c1e78f1b9f9";
+import { STORY, canSurrender,canSeekOriginal } from "./story.js?v=9c1e78f1b9f9";
 export const VERSION = 2;
 export const initial = (previousLockerDate) => ({
   lockerDate: chooseLockerDate(previousLockerDate),
@@ -59,9 +59,9 @@ export const ITEMS = {
   tape: "녹음테이프",
   evidence: "철거 전 입주 기록",
   relayBadge: "산북중계소 기록동 출입증",
-  relayCopy: "접수·취소·잠금 유지 시각 대조 사본",
+  relayCopy: "월계아파트 녹음 색인 사본",
   relayWheel: "냉각 밸브의 수동 핸들",
-  relayExport: "원본 대조 로그와 23:44 통화를 담은 증거 매체",
+  relayExport: "제출용 녹음과 조작 기록 봉투",
 };
 export function take(s, key) {
   if(pickupBlocked(s))return false;if (!s.bag.includes(key))s.bag.push(key);return true;

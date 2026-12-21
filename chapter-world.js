@@ -38,7 +38,7 @@ export function addRelayChapter(M,map,prop,door){
  link('relayEntry','relay-entry-archive',14,6,'연결 통로 · 기록동','relayArchive',[49,32],{requires:'relayBadge'});
  link('relayEntry','relay-entry-plant',32,9,'내려가는 계단 · 설비동','relayPlant',[49,32],{kind:'stairs',label:'B1 ↓'});
  action('relayEntry','relay-register','desk',13,11,'해린의 야간 인계대','register','인수 대상: 월계동 신고 접수 원본. 기록동 출입증은 인계대 서랍에 남겨 두었다.',{w:38,back:30,front:14});
- detail('relayEntry','relay-register-printer',4,18,11,'접수실 프린터','23:41 접수 / 23:43 취소 / 23:47 원격 잠금 유지. 세 장 모두 같은 번호를 가리킨다.');
+ detail('relayEntry','relay-register-printer',4,18,11,'접수실 프린터','23:41 접수 / 23:43 취소 / 23:47 원격 잠금 유지. 세 장 모두 월계아파트 지하 화재로 분류돼 있다.');
  wall('relayEntry','relay-entry-board',5,12,6.5,'시설 구역 안내','1층 안내·접수 / 북측 연결 통로 기록동 / 당직실 계단 지하 설비동. 직원 전용 구역은 출입증을 제시하십시오.');
  furniture('relayEntry','relay-entry-chair','chair',13,13,'접수대 회전 의자','의자는 바깥 문을 등지고 있다.',{swivel:true,w:12,h:10});
  shelf('relayEntry','relay-entry-files',18,17,0);
@@ -88,7 +88,7 @@ export function addRelayChapter(M,map,prop,door){
  link('relaySignal','relay-signal-back',47,33,'계단 · 설비동','relayPlant',[39,8],{kind:'stairs',label:'설비동 ↓'});
  link('relaySignal','relay-shortcut-out',32,6,'비상 연결문 · 접수동','relayEntry',[41,8],{unlockShortcut:true});
  link('relayEntry','relay-shortcut-in',41,6,'안쪽에서 잠긴 송출층 연결문','relaySignal',[32,8],{requires:'relayShortcut'});
- action('relaySignal','relay-last-voice','player',13,13,'서윤의 마지막 회신','lastVoice','건물에서 들은 녹음 이후의 목소리. 서윤은 신고가 취소된 뒤에도 회신을 기다렸다.',{facilityFrame:4,w:46,back:30,front:16});
+ action('relaySignal','relay-last-voice','player',13,13,'통화 원본 재생기','lastVoice','건물에서 들은 녹음 이후의 목소리. 서윤은 신고가 취소된 뒤에도 회신을 기다렸다.',{facilityFrame:4,w:46,back:30,front:16});
  wall('relaySignal','relay-booth-curtain',0,13,6.5,'청취실 차음 커튼','문 밖의 소리를 가리기 위한 커튼. 안쪽 소리는 복도로 새고 있다.',{decor:0,fixture:'curtain'});
  furniture('relaySignal','relay-booth-chair','chair',13,16,'회신을 기다리는 의자','서윤이 앉았던 의자가 아니다. 서하가 앉을 자리다.',{swivel:true,w:12,h:10});
  detail('relaySignal','relay-mic-reel',7,18,19,'마이크 케이블','선은 제어실 벽 안쪽으로 이어진다.');

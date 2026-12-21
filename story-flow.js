@@ -14,12 +14,12 @@ export function nextStoryBeat(s){
  if(s.map==='relayArchive'){
   if(f.relayIncoming&&!f.storyIntakeSeen)return'intakeDoor';
   if(f.relayCancel&&!f.storyVerifierSeen)return'cancelEyes';
-  if(s.bag.includes('relayCopy')&&!f.storyArchiveAlarm)return'archiveAlarm';
+  if(s.bag.includes('relayCopy')&&(f.relayErasure||f.routeB)&&!f.storyArchiveAlarm)return'archiveAlarm';
   if(f.storyArchiveAlarm&&!f.storyDrainEscaped&&!f.storyHelpWitness&&!f.storyProtectRecord)return'archiveChoice';
   if(f.storyProtectRecord&&!f.storyFell&&!f.storyDrainEscaped&&s.x>=FALL_ZONE.x&&s.x<FALL_ZONE.x+FALL_ZONE.w&&s.y>=FALL_ZONE.y&&s.y<FALL_ZONE.y+FALL_ZONE.h)return'floorFall';
  }
  if(s.map==='relayPlant'&&f.relayPower&&!f.storyPowerReturn)return'powerReturn';
- if(s.map==='relaySignal'&&f.relayLastVoice&&(!f.storyVoiceReaction||!f.storyAcceptedCall&&!f.storyRefusedCall))return'voiceReaction';
+ if(s.map==='relaySignal'&&f.relayLastVoice&&(!f.storyVoiceReviewed&&!f.storyAcceptedCall&&!f.storyRefusedCall))return'voiceReaction';
  if(s.map==='relaySignal'&&s.bag.includes('relayExport')&&!f.relayRedacted&&!f.relayClosure&&!f.relayFinalCallSeen&&f.relayErasure)return'finalCall';
  return null;
 }
@@ -45,8 +45,8 @@ export function storyObjective(s){
  return null;
 }
 export function stormEndingBeat(s){
- if(s.flags.storyHelpWitness)return['같이 돌아온 사람','미정이 좁은 계단에서 내 손을 놓지 않았다. 밖에 나온 뒤에도 내 대답을 기다렸다.\n정우가 한 일만 말할지, 내가 끝낸 통화까지 말할지. 이번에는 내 말을 들어 줄 사람이 눈앞에 있었다.',''];
- if(s.flags.storyProtectRecord)return['물에 젖지 않은 봉투','떨어질 때도 봉투를 놓지 않았다. 내 몸보다 먼저 끌어안은 기록이었다.\n밖에서는 내가 무엇을 지킨 건지, 왜 그 줄을 챙겼는지 내 말로 설명해야 했다.',''];
+ if(s.flags.storyHelpWitness)return['점검 계단','계단에서 나는 미정을 먼저 불렀다. 미정은 내 손을 잡았다.\n“같이 나가자.”\n그 말을 하는 데는 몇 초도 걸리지 않았다.',''];
+ if(s.flags.storyProtectRecord)return['방수 봉투','바닥이 내려앉을 때도 봉투를 놓지 않았다. 밖에 나오고 보니 손가락 자국이 깊게 패여 있었다.\n복도에서 나를 부르던 미정의 목소리가 뒤늦게 떠올랐다.',''];
  return null;
 }
 

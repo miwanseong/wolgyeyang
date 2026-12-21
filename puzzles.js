@@ -51,7 +51,7 @@ export class PuzzlePanel{
       const d=`M${ends[0][1]} ${ends[0][2]} L50 50 L${ends[1][1]} ${ends[1][2]}`;
       for(const [color,width]of [['#080909',20],['#747b7d',13],['#b0b5b6',3]]){const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width',width);path.setAttribute('stroke-linejoin','round');svg.append(path);}b.append(svg);
     }
-    if(this.kind==='slide'&&v){const label=document.createElement('small');label.textContent=['','접수','응답','취소','재통화','잠금','수정','원본','대조'][v];b.append(label);}
+    if(this.kind==='slide'&&v){const label=document.createElement('small');label.textContent=['','접수','응답','취소','미상','잠금','수정','원본','대조'][v];b.append(label);}
     b.setAttribute('aria-label',this.kind==='slide'?`${v||'빈칸'} 조각`:`${Math.floor(i/3)+1}행 ${i%3+1}열 관 회전`);
     b.onclick=()=>{if(this.kind==='slide'){if(!slideMove(a,i))return;}else a[i]=rotatePipe(v);this.sound(this.kind==='slide'?'puzzleSlide':'puzzleTurn');const done=this.kind==='slide'?slideSolved(a):pipesSolved(a);if(done)this.solve();else{this.render();this.root.querySelector(`[data-index="${i}"]`)?.focus();}};board.append(b);
    });

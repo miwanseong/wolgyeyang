@@ -1,6 +1,6 @@
-import {fleeActor} from './npc-threat.js?v=b4d8ef2e9d3e';
-import {advanceGait,actorStride} from './gait.js?v=b4d8ef2e9d3e';
-import {canMove,findPath} from './world.js?v=b4d8ef2e9d3e';
+import {fleeActor} from './npc-threat.js?v=9c1e78f1b9f9';
+import {advanceGait,actorStride} from './gait.js?v=9c1e78f1b9f9';
+import {canMove,findPath} from './world.js?v=9c1e78f1b9f9';
 export const CROWD_ROUTES={
  relayYard:[[[24,18],[30,18]],[[25,25],[31,25]],[[8,14],[17,14]]],
  relayEntry:[[[10,25],[20,25]],[[26,26],[36,26]],[[18.7,13],[19,15]]],

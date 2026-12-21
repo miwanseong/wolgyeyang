@@ -10,7 +10,7 @@ export function verifyShadowRecord(s){
  remember(s,'shadow-matched','아파트 탄소 인수지의23:44 지하 내선·응답석01이 해린의 숨김 전 수신 행과 일치한다. 독립된 인계 기록으로 내가 두 번째 전화를 받았음을 확인했다. 통화의 내용은 송출층 원본으로 확인해야 한다.');return true;
 }
 export function fullExportReady(s){
- const f=s.flags;return !!(f.relayIncoming&&f.relayCancel&&f.relayOverride&&s.bag.includes('relayCopy')&&f.relayErasure&&f.relayLastVoice&&f.storyVoiceReaction&&(f.storyAcceptedCall||f.storyRefusedCall));
+ const f=s.flags;return !!(f.relayIncoming&&f.relayCancel&&f.relayOverride&&s.bag.includes('relayCopy')&&f.relayErasure&&f.relayLastVoice&&f.storyVoiceReaction&&(f.storyVoiceReviewed||f.storyAcceptedCall||f.storyRefusedCall));
 }
 export function relayClosureReady(s){return !!(s.bag.includes('relayExport')&&!s.flags.relayRedacted&&fullExportReady(s));}
 export function completeRelayClosure(s,answer){
