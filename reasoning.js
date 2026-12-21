@@ -1,8 +1,8 @@
 export const EVIDENCE={callback:{name:'23:44 · 통화 목록 사본',text:'취소 1분 뒤 지하에서 관리실로 전화가 왔다.',available:s=>s.bag.includes('serviceCarbon')||s.bag.includes('auditMemo')||s.flags.relayErasure||s.flags.relayLastVoice},pump:{name:'펌프 정지 운전표',text:'아파트 지하 배수펌프가 23:40부터 23:50까지 멈춰 있었다.',available:s=>s.bag.includes('pumpLog')},key:{name:'미정의 당직 수첩',text:'열쇠는 돌았지만 문은 움직이지 않았다. 미정이 직접 적은 관찰이다.',available:s=>s.flags.relayDuty||s.bag.includes('boltSketch')},ack:{name:'관리실 화면 기록',text:'명령은 전달됐다. 열림 신호는 없었다.',available:s=>s.flags.relayCancel},lock:{name:'23:47 잠금 유지 회신',text:'정우가 수동으로 잠금 유지를 다시 명령했다.',available:s=>s.flags.relayOverride}};
 export const CASES={
- haerin:{person:'해린',role:'통화 목록 담당',meet:'접수동 안내실에서 해린과 대화한다.',question:'취소 뒤엔 정말 아무도 전화하지 않았을까?',context:'해린은 화재 당일 통화 목록을 정리했다. 목록에서 빠진 통화가 있는지 조사하자.',source:s=>!!s.flags.relayRegistered,title:'해린의 처리 보고',lines:['23:43 시설팀 출동을 취소했다.','취소 뒤 다시 걸려 온 전화는 없었다.','통화 목록을 정리해 넘겼다.'],target:1,evidence:'callback',conclusion:'취소 1분 뒤 전화가 또 왔다. 해린이 넘긴 목록에는 그 전화가 빠져 있다.'},
+ haerin:{person:'해린',role:'통화 목록 담당',meet:'접수동 안내실에서 해린과 대화한다.',question:'그날 밤, 해린은 무슨 기록을 넘겼을까?',context:'해린은 화재 당일 통화 목록을 정리했다. 목록에서 빠진 통화가 있는지 조사하자.',source:s=>!!s.flags.relayRegistered,title:'해린의 처리 보고',lines:['23:43 시설팀 출동을 취소했다.','취소 뒤 다시 걸려 온 전화는 없었다.','통화 목록을 정리해 넘겼다.'],target:1,evidence:'callback',conclusion:'취소 1분 뒤 전화가 또 왔다. 해린이 넘긴 목록에는 그 전화가 빠져 있다.'},
  dohyun:{person:'도현',role:'설비 기사',meet:'지하 설비동 정비실에서 도현에게 말을 건다.',question:'밤 11시 45분, 복도에서 무슨 소리가 났을까?',context:'도현은 처음에 사람이 문을 두드렸다고 적었다. 이튿날 바뀐 진술을 확인하자.',source:s=>!!s.flags.relayPressure,title:'도현의 수정 설비 보고',lines:['당시 복도에서 소리가 들렸다.','확인하러 문 앞으로 내려가지는 않았다.','펌프 운전 중의 규칙적인 진동이었다.'],target:2,evidence:'pump',conclusion:'펌프가 멎은 지 5분 뒤에 소리가 났다. 펌프 소리일 수는 없다. 누가 문을 두드렸는지는 이 자료로 알 수 없다.'},
- mijeong:{person:'미정',role:'야간 경비',meet:'접수동 당직실에서 미정을 만난다.',question:'열쇠가 돌아가면 문도 열렸을까?',context:'정우는 인수표를 썼고, 문 앞에서 직접 열쇠를 돌린 사람은 미정이었다.',source:s=>!!s.flags.relayDuty,title:'정우가 쓴 열쇠 인수 요약',lines:['열쇠가 돌아갔으므로 문이 열렸다.','미정이 예비 열쇠를 가져왔다.','예비 열쇠 인수를 마쳤다.'],target:0,evidence:'key',conclusion:'미정의 열쇠로 손잡이는 풀렸다. 위에 덧댄 빗장은 그대로였다. 정우가 적은 개방 기록과 다르다.'}
+ mijeong:{person:'미정',role:'야간 경비',meet:'접수동 당직실에서 미정을 만난다.',question:'미정이 서명하지 않은 이유는 뭘까?',context:'정우는 인수표를 썼고, 문 앞에서 직접 열쇠를 돌린 사람은 미정이었다.',source:s=>!!s.flags.relayDuty,title:'정우가 쓴 열쇠 인수 요약',lines:['열쇠가 돌아갔으므로 문이 열렸다.','미정이 예비 열쇠를 가져왔다.','예비 열쇠 인수를 마쳤다.'],target:0,evidence:'key',conclusion:'미정의 열쇠로 손잡이는 풀렸다. 위에 덧댄 빗장은 그대로였다. 정우가 적은 개방 기록과 다르다.'}
 };
 export function knownCases(s){return Object.keys(CASES).filter(id=>s.flags['talked_'+id]);}
 export function availableEvidence(s){return Object.keys(EVIDENCE).filter(k=>EVIDENCE[k].available(s));}
@@ -50,7 +50,7 @@ export class ReasoningPanel{
   this.state=s;this.root.hidden=false;
   this.show(knownCases(s).includes(id)?id:null);
  }
- show(id){this.id=id;this.line=null;this.proof=null;this.render();}
+ show(id){this.id=id;this.render();}
  render(){
   const {root,state:s,id}=this,book=casebook(s),c=CASES[id];
   root.replaceChildren();
@@ -109,26 +109,8 @@ export class ReasoningPanel{
     card(v.evidence.name,v.evidence.text);
     card('확인한 모순',c.conclusion);
    }else{
-    const cols=el(body,'div',null,'reasoning-columns'),left=el(cols,'div'),right=el(cols,'div');
-    const hint=el(body,'p',null,'case-hint');hint.setAttribute('role','status');
-    el(left,'strong','1   의심스러운 문장  /  '+c.title);
-    el(right,'strong','2   그 말을 반박하는 자료');
-    const pick=(parent,text,key,value)=>{
-     const b=button(parent,text,()=>{
-      this[key]=value;
-      for(const other of parent.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
-      hint.textContent='';check.disabled=this.line===null||!this.proof;
-     },false);
-    };
-    c.lines.forEach((line,i)=>pick(left,line,'line',i));
-    for(const k of availableEvidence(s))pick(right,EVIDENCE[k].name+'\n'+EVIDENCE[k].text,'proof',k);
-    if(!v.evidenceReady)el(right,'p',v.missing);
-    const check=button(body,'두 기록을 대조한다',()=>{
-     const result=confront(s,id,this.line,this.proof);
-     if(!result.ok){hint.textContent=result.reason;hint.scrollIntoView({block:'nearest'});return;}
-     this.sound('paper');this.render();
-    });
-    check.disabled=true;check.className='comparison-confirm';
+    if(!v.evidenceReady)card('더 필요한 단서',v.missing);
+    else button(body,'진술 검토  ·  의심스러운 문장 지목하기',()=>this.challenge(id)).className='comparison-confirm';
    }
   }
   tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});

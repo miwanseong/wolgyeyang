@@ -1,11 +1,11 @@
-import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=9c1e78f1b9f9';
-import {prepareExploration,explorationObjective} from './exploration.js?v=9c1e78f1b9f9';
-import {learnFamilyBinding} from './haunt-causality.js?v=9c1e78f1b9f9';
-import {prepareStoryFlow,storyObjective} from './story-flow.js?v=9c1e78f1b9f9';
-import {bodyState,pickupBlocked} from './body.js?v=9c1e78f1b9f9';
-import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=9c1e78f1b9f9";
-import { MAPS, sight, worldFor } from "./world.js?v=9c1e78f1b9f9";
-import { take, note } from "./state.js?v=9c1e78f1b9f9";
+import {SHADOW_DESCRIPTION,fullExportReady,relayEndingId,verifyShadowRecord} from './shadow-route.js?v=ebbcdc20dfbf';
+import {prepareExploration,explorationObjective} from './exploration.js?v=ebbcdc20dfbf';
+import {learnFamilyBinding} from './haunt-causality.js?v=ebbcdc20dfbf';
+import {prepareStoryFlow,storyObjective} from './story-flow.js?v=ebbcdc20dfbf';
+import {bodyState,pickupBlocked} from './body.js?v=ebbcdc20dfbf';
+import { hasOriginals,canSeekOriginal, CINEMATICS, STORY } from "./story.js?v=ebbcdc20dfbf";
+import { MAPS, sight, worldFor } from "./world.js?v=ebbcdc20dfbf";
+import { take, note } from "./state.js?v=ebbcdc20dfbf";
 export const RELAY_MAPS=['relayYard','relayEntry','relayArchive','relayPlant','relaySignal','relayDrain'];
 const arrivalNote='2026년 11월 4일 새벽 2시 13분 · 산북 시설중계소\n3년 전 월계아파트 지하 화재로 동생 서윤이가 죽었다. 그날 관리실에 있던 나는 문이 열렸다고 말하고 시설팀 출동을 취소했다. 119 신고는 그날 자정을 넘겨서야 들어갔다.\n아파트 테이프가 23시 43분에서 47분으로 건너뛴다. 그 사이 무슨 일이 있었을까? 아파트 전화를 녹음하는 이곳에 해린 씨가 원본을 보관하고 있다.';
 export function migrateStorySave(s){

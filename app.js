@@ -1,61 +1,62 @@
-import {lastRoomFrame,floodLine,floodCues} from './last-room.js?v=9c1e78f1b9f9';
-import {demolition} from './demolition.js?v=9c1e78f1b9f9';
-import {inspectSurvey,surveyLocked} from './survey.js?v=9c1e78f1b9f9';
-import {nightDisplay,nightSeconds} from './demolition-clock.js?v=9c1e78f1b9f9';
-import {lockerDate,lockerMemo,calendarClue} from './locker-date.js?v=9c1e78f1b9f9';
-import {spokenVoice} from './spoken-dialogue.js?v=9c1e78f1b9f9';
-import {crowdLine} from './crowd.js?v=9c1e78f1b9f9';
-import {caseMap,caseHallEntry,caseHallReturn,houseMap,houseEntry,nearShadowDoor,canFollowShadow,boilerObjective,caseObjective,shadowJournal,fieldCaseAction} from './field-case.js?v=9c1e78f1b9f9';
-import {rememberTitle,mountTitle} from './title-memory.js?v=9c1e78f1b9f9';
-import {shadowEntryPose,shadowReleasePose,shadowDoorAnchor,SHADOW_ENTRY_DURATION} from './shadow-entry.js?v=9c1e78f1b9f9';
-import {clearGhostOverlays} from './ghost-visual.js?v=9c1e78f1b9f9';
-import {AchievementNotifications} from './achievements.js?v=9c1e78f1b9f9';
-import {checkGoals,secretDiscovery,renderDiscoveries,GOALS} from './discoveries.js?v=9c1e78f1b9f9';
-import {conversationBeat} from './conversation-flow.js?v=9c1e78f1b9f9';
-import {dialoguePages,dialogueMode} from './dialogue.js?v=9c1e78f1b9f9';
-import {ContactPanel,contactRequirements} from './contact-test.js?v=9c1e78f1b9f9';
-import {verifyShadowRecord,completeRelayClosure,relayClosureReady} from './shadow-route.js?v=9c1e78f1b9f9';
-import {planWasherRecoil,recoilPoint,washerLanding} from './washer-reaction.js?v=9c1e78f1b9f9';
-import {ThreadWrap,threadCount,dialogGlyphs} from './play-tools.js?v=9c1e78f1b9f9';
-import {callFor} from './phone-calls.js?v=9c1e78f1b9f9';
-import {assistResident} from './npc-threat.js?v=9c1e78f1b9f9';
-import {prepareExploration,explorationGate,explorationAction,explorationBeat,explorationObjective,tickWasher,canReleaseWasher} from './exploration.js?v=9c1e78f1b9f9';
-import {learnFamilyBinding,noteManifestation} from './haunt-causality.js?v=9c1e78f1b9f9';
-import {prepareStoryFlow,nextStoryBeat,chooseStormResponse,storyExitBlocked,storyAction,replaceWetLight,useEmergencyLight} from './story-flow.js?v=9c1e78f1b9f9';
-import {ensureRun,recordDeathReturn} from './return-memory.js?v=9c1e78f1b9f9';
-import {ThresholdHorror} from './threshold-horror.js?v=9c1e78f1b9f9';
-import {MEMENTOS,MEMENTO_MONOLOGUES,collectMemento,collectedMementos,claimMementoRewards} from './mementos.js?v=9c1e78f1b9f9';
-import {chooseRecordRoute,beginLockEvent,tickLockEvent,releaseLock,TRAP_DOORS,routeFilm} from './route-events.js?v=9c1e78f1b9f9';
-import {acquireRelayMap} from './chapter.js?v=9c1e78f1b9f9';
-import {npcCorruption,startNpcScream,FEAR_LINES,protagonistReaction,noticeNpc} from './resident-corruption.js?v=9c1e78f1b9f9';
-import {advanceDistortion} from './distortion.js?v=9c1e78f1b9f9';
-import {hollowStage} from './hollow-art.js?v=9c1e78f1b9f9';
-import {isRelayGhost} from './relay-ghosts.js?v=9c1e78f1b9f9';
-import {collectRecovery,discoverThread} from './body.js?v=9c1e78f1b9f9';
-import {ArrivalScene,ROSTER,ROSTER_FOOT,routeGate,canPreserve,firstListening} from './chapter1-route.js?v=9c1e78f1b9f9';
-import {MirrorView,MIRROR_REACTION} from './mirror.js?v=9c1e78f1b9f9';
-import {mirrorVisit,canUnseal104,followsThroughExit} from './encounters.js?v=9c1e78f1b9f9';
-import {bodyState,bodyDescription,captureConsequence,recoverLimb,canHoldLight,lowerLightForPickup,isRecoveryItem,pickupBlocked,stowLight,toggleLightPower} from './body.js?v=9c1e78f1b9f9';
-import {RandomHunt} from './random-hunt.js?v=9c1e78f1b9f9';
-import {RoomHaunts,rememberHide} from './haunting.js?v=9c1e78f1b9f9';
-import {travelSound} from './audio.js?v=9c1e78f1b9f9';
-import {footContacts} from './gait.js?v=9c1e78f1b9f9';
-import {Inventory,itemIcon,itemDescription} from './inventory.js?v=9c1e78f1b9f9';
-import {ReasoningPanel,comparisonView} from './reasoning.js?v=9c1e78f1b9f9';
-import {inPuddle,witnessesEntry} from './facility.js?v=9c1e78f1b9f9';
-import {sanity,strain,Hallucinations} from './mental.js?v=9c1e78f1b9f9';
-import {Atmosphere} from './atmosphere.js?v=9c1e78f1b9f9';
-import {CHARACTER,EQUIPMENT,equip,CHECKS,checkPreview,checkRewards,resolveCheck,checkText,investigationState} from './investigation.js?v=9c1e78f1b9f9';
-import {Crowd} from './crowd.js?v=9c1e78f1b9f9';
-import {FOLLOW_UP,RESIDENT_QUESTIONS,residentQuestions,residentActions,Residents,residentDialogue,residentExpression} from './residents.js?v=9c1e78f1b9f9';
-import { PuzzlePanel } from './puzzles.js?v=9c1e78f1b9f9';
-import { CaptureAnimation, checkpoints } from './capture.js?v=9c1e78f1b9f9';
-import { STORY, CINEMATICS, ORIGINALS, canSurrender,canSeekOriginal } from "./story.js?v=9c1e78f1b9f9";
-import { Scene, facingDirection,wallFacing,portalAnchor,doorGeometry } from "./scene.js?v=9c1e78f1b9f9";
-import { MAPS, sight, canMove, clearSegment, worldFor, nearestObject, ECHO_ZONES, findPath } from "./world.js?v=9c1e78f1b9f9";
-import { locomotion, Pursuer, StillnessHaunt, ProgressHaunt } from "./mechanics.js?v=9c1e78f1b9f9";
-import { enterChapterTwo,arrivalBodyLine, relayObjective, relayAction, migrateStorySave } from "./chapter.js?v=9c1e78f1b9f9";
-import { AudioDirector, TRACKS } from "./audio.js?v=9c1e78f1b9f9";
+import {lastRoomFrame,floodLine,floodCues} from './last-room.js?v=ebbcdc20dfbf';
+import {demolition} from './demolition.js?v=ebbcdc20dfbf';
+import {inspectSurvey,surveyLocked} from './survey.js?v=ebbcdc20dfbf';
+import {nightDisplay,nightSeconds} from './demolition-clock.js?v=ebbcdc20dfbf';
+import {lockerDate,lockerMemo,calendarClue} from './locker-date.js?v=ebbcdc20dfbf';
+import {spokenVoice} from './spoken-dialogue.js?v=ebbcdc20dfbf';
+import {crowdLine} from './crowd.js?v=ebbcdc20dfbf';
+import {caseMap,caseHallEntry,caseHallReturn,houseMap,houseEntry,nearShadowDoor,canFollowShadow,boilerObjective,caseObjective,shadowJournal,fieldCaseAction} from './field-case.js?v=ebbcdc20dfbf';
+import {rememberTitle,mountTitle} from './title-memory.js?v=ebbcdc20dfbf';
+import {shadowEntryPose,shadowReleasePose,shadowDoorAnchor,SHADOW_ENTRY_DURATION} from './shadow-entry.js?v=ebbcdc20dfbf';
+import {clearGhostOverlays} from './ghost-visual.js?v=ebbcdc20dfbf';
+import {AchievementNotifications} from './achievements.js?v=ebbcdc20dfbf';
+import {checkGoals,secretDiscovery,renderDiscoveries,GOALS} from './discoveries.js?v=ebbcdc20dfbf';
+import {conversationBeat} from './conversation-flow.js?v=ebbcdc20dfbf';
+import {dialoguePages,dialogueMode} from './dialogue.js?v=ebbcdc20dfbf';
+import {ContactPanel,contactRequirements} from './contact-test.js?v=ebbcdc20dfbf';
+import {verifyShadowRecord,completeRelayClosure,relayClosureReady} from './shadow-route.js?v=ebbcdc20dfbf';
+import {planWasherRecoil,recoilPoint,washerLanding} from './washer-reaction.js?v=ebbcdc20dfbf';
+import {ThreadWrap,threadCount,dialogGlyphs} from './play-tools.js?v=ebbcdc20dfbf';
+import {callFor} from './phone-calls.js?v=ebbcdc20dfbf';
+import {assistResident} from './npc-threat.js?v=ebbcdc20dfbf';
+import {prepareExploration,explorationGate,explorationAction,explorationBeat,explorationObjective,tickWasher,canReleaseWasher} from './exploration.js?v=ebbcdc20dfbf';
+import {learnFamilyBinding,noteManifestation} from './haunt-causality.js?v=ebbcdc20dfbf';
+import {prepareStoryFlow,nextStoryBeat,chooseStormResponse,storyExitBlocked,storyAction,replaceWetLight,useEmergencyLight} from './story-flow.js?v=ebbcdc20dfbf';
+import {ensureRun,recordDeathReturn} from './return-memory.js?v=ebbcdc20dfbf';
+import {ThresholdHorror} from './threshold-horror.js?v=ebbcdc20dfbf';
+import {MEMENTOS,MEMENTO_MONOLOGUES,collectMemento,collectedMementos,claimMementoRewards} from './mementos.js?v=ebbcdc20dfbf';
+import {chooseRecordRoute,beginLockEvent,tickLockEvent,releaseLock,TRAP_DOORS,routeFilm} from './route-events.js?v=ebbcdc20dfbf';
+import {acquireRelayMap} from './chapter.js?v=ebbcdc20dfbf';
+import {npcCorruption,startNpcScream,FEAR_LINES,protagonistReaction,noticeNpc} from './resident-corruption.js?v=ebbcdc20dfbf';
+import {advanceDistortion} from './distortion.js?v=ebbcdc20dfbf';
+import {hollowStage} from './hollow-art.js?v=ebbcdc20dfbf';
+import {isRelayGhost} from './relay-ghosts.js?v=ebbcdc20dfbf';
+import {collectRecovery,discoverThread} from './body.js?v=ebbcdc20dfbf';
+import {ArrivalScene,ROSTER,ROSTER_FOOT,routeGate,canPreserve,firstListening} from './chapter1-route.js?v=ebbcdc20dfbf';
+import {MirrorView,MIRROR_REACTION} from './mirror.js?v=ebbcdc20dfbf';
+import {mirrorVisit,canUnseal104,followsThroughExit} from './encounters.js?v=ebbcdc20dfbf';
+import {bodyState,bodyDescription,captureConsequence,recoverLimb,canHoldLight,lowerLightForPickup,isRecoveryItem,pickupBlocked,stowLight,toggleLightPower} from './body.js?v=ebbcdc20dfbf';
+import {RandomHunt} from './random-hunt.js?v=ebbcdc20dfbf';
+import {RoomHaunts,rememberHide} from './haunting.js?v=ebbcdc20dfbf';
+import {travelSound} from './audio.js?v=ebbcdc20dfbf';
+import {footContacts} from './gait.js?v=ebbcdc20dfbf';
+import {Inventory,itemIcon,itemDescription} from './inventory.js?v=ebbcdc20dfbf';
+import {Testimony,testimony,canChallenge} from './testimony.js?v=ebbcdc20dfbf';
+import {ReasoningPanel,CASES} from './reasoning.js?v=ebbcdc20dfbf';
+import {inPuddle,witnessesEntry} from './facility.js?v=ebbcdc20dfbf';
+import {sanity,strain,Hallucinations} from './mental.js?v=ebbcdc20dfbf';
+import {Atmosphere} from './atmosphere.js?v=ebbcdc20dfbf';
+import {CHARACTER,EQUIPMENT,equip,CHECKS,checkPreview,checkRewards,resolveCheck,checkText,investigationState} from './investigation.js?v=ebbcdc20dfbf';
+import {Crowd} from './crowd.js?v=ebbcdc20dfbf';
+import {FOLLOW_UP,RESIDENT_QUESTIONS,residentQuestions,residentActions,Residents,residentDialogue,residentExpression} from './residents.js?v=ebbcdc20dfbf';
+import { PuzzlePanel } from './puzzles.js?v=ebbcdc20dfbf';
+import { CaptureAnimation, checkpoints } from './capture.js?v=ebbcdc20dfbf';
+import { STORY, CINEMATICS, ORIGINALS, canSurrender,canSeekOriginal } from "./story.js?v=ebbcdc20dfbf";
+import { Scene, facingDirection,wallFacing,portalAnchor,doorGeometry } from "./scene.js?v=ebbcdc20dfbf";
+import { MAPS, sight, canMove, clearSegment, worldFor, nearestObject, ECHO_ZONES, findPath } from "./world.js?v=ebbcdc20dfbf";
+import { locomotion, Pursuer, StillnessHaunt, ProgressHaunt } from "./mechanics.js?v=ebbcdc20dfbf";
+import { enterChapterTwo,arrivalBodyLine, relayObjective, relayAction, migrateStorySave } from "./chapter.js?v=ebbcdc20dfbf";
+import { AudioDirector, TRACKS } from "./audio.js?v=ebbcdc20dfbf";
 import {
   initial,
   ITEMS,
@@ -67,7 +68,7 @@ import {
   canRepair,
   collectFuse,
   finish,
-} from "./state.js?v=9c1e78f1b9f9";
+} from "./state.js?v=ebbcdc20dfbf";
 const $ = (id) => document.getElementById(id),
   canvas = $("world");
 let state = initial(),
@@ -307,7 +308,7 @@ function say(speaker, text, actions = [["계속", closeDialog]], voice = null) {
   $('speaker').nextElementSibling.textContent=state.flags.chapter2?'산북 시설중계소':'기억의 조각';
   const person=scene.npcs.find(n=>!n.ambient&&n.name===speaker),face=$("npc-portrait");
   $("portrait").hidden = speaker !== "서하";face.hidden=!person;
-  if(person){const corruption=npcCorruption(state),expression=corruption||residentExpression(state,person);face.style.backgroundImage=corruption?"url('assets/resident-corruption.png?v=9c1e78f1b9f9')":"url('assets/resident-portraits.png?v=9c1e78f1b9f9')";face.dataset.corruption=corruption;face.style.backgroundSize='400% 300%';face.style.backgroundPosition=`${expression*100/3}% ${person.column*50}%`;face.setAttribute('aria-label',person.name+' · '+(corruption?['','비명과 불안','얼굴 번짐','괴수화'][corruption]:['평상','경계','불안','후회'][expression]));face.dataset.expression=expression;face.dataset.person=person.id;}
+  if(person){const corruption=npcCorruption(state),expression=corruption||residentExpression(state,person);face.style.backgroundImage=corruption?"url('assets/resident-corruption.png?v=ebbcdc20dfbf')":"url('assets/resident-portraits.png?v=ebbcdc20dfbf')";face.dataset.corruption=corruption;face.style.backgroundSize='400% 300%';face.style.backgroundPosition=`${expression*100/3}% ${person.column*50}%`;face.setAttribute('aria-label',person.name+' · '+(corruption?['','비명과 불안','얼굴 번짐','괴수화'][corruption]:['평상','경계','불안','후회'][expression]));face.dataset.expression=expression;face.dataset.person=person.id;}
   dialogPageList=actions.length===0?[text]:dialoguePages(text);dialogPageIndex=0;dialogFinalActions=actions;
   $('dialog').hidden=false;showDialoguePage();
   updateSound();
@@ -317,7 +318,7 @@ function showDialoguePage(){
  $('dialog').dataset.advance=mode;const box=$('dialog').querySelector('.dialog-box');box.tabIndex=0;$('dialog-actions').replaceChildren();
  const hint=$('dialog').querySelector('.dialog-hint');hint.textContent=mode==='locked'?'':mode==='choice'?'대답을 고른다':'클릭 · E · Enter 다음 ▾';
  dialogAdvance=mode==='advance'?()=>{if(!lastPage){dialogPageIndex++;showDialoguePage();}else{const next=dialogFinalActions[0]?.[1];dialogAdvance=null;next?.();}}:null;
- if(mode==='choice')for(const [label,fn]of dialogFinalActions){const b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();if(typing)finishTyping();fn();};$('dialog-actions').append(b);}
+ if(mode==='choice')for(const [label,fn]of dialogFinalActions){const b=document.createElement('button');b.textContent=label;if(label.startsWith('진술 검토'))b.className='challenge-action';b.onclick=e=>{e.stopPropagation();if(typing)finishTyping();fn();};$('dialog-actions').append(b);}
  if(mode==='choice')$('dialog-actions').querySelector('button')?.focus();else box.focus();
 }
 function advanceDialogue(){if(!dialog)return;if(finishTyping())return;dialogAdvance?.();}
@@ -387,6 +388,8 @@ function openRelayAction(o,choice=null){
  }
  if(o.chapterAction==='register'){const n=scene.npcs.find(n=>n.id==='haerin');actions=[[state.flags.relayMap?'받아 둔 시설 배치도를 다시 본다':'데스크의 시설 배치도를 조사한다',()=>{if(!acquireRelayMap(state)){say('서하','이미 받은 배치도야. 휴대폰에 찍어 뒀어. 우측 상단 지도에서도 길과 기억해 둔 은신처를 확인할 수 있어.');return;}addNote('relay-map','안내 데스크에서 시설 전체 배치도를 받았다. 접수동 북쪽은 기록동, 당직실 안 계단 아래는 설비동, 설비동 동쪽 계단 위는 송출층이다.');sound.effect('paper');toast('시설 배치도를 챙겼다 · 우측 상단 지도');say('서하','접수동, 기록동, 지하 설비동, 송출층. 건물 연결이 이렇게 되는구나. 접수동의 당직실 안에 지하 계단이 표시돼 있다.');}],['사건 수첩 보기',()=>openReasoning()],['계속',closeDialog]];if(n)actions.push(['카운터 뒤 해린에게 묻는다',()=>talkResident(n)]);}
 
+ const witness={register:'haerin',dutyNote:'mijeong',pressure:'dohyun',erasure:'haerin'}[o.chapterAction];
+ if(r.record&&witness)actions=[...challengeActions(witness),...actions];
  const keyFacts={register:'이후 지하에서 걸려 온 전화는 없음',incoming:'사람 좀 불러 줘',cancel:'문이 열림 — 신호 없음',override:'잠금 유지',erasure:'시험 방송',pressure:'23:45',dutyNote:'두 손으로 밀어도 꼼짝을 안 했다',lastVoice:'관리실 01번 좌석에서 통화 종료',compare:'317번과 319번 사이'};
  const fact=r.record&&keyFacts[o.chapterAction];
  say(r.title,fact?r.text.replace(fact,'[['+fact+']]'):r.text,actions);
@@ -396,11 +399,12 @@ function talkResident(o,afterExchange=false){
  const b=bodyState(state),loss=b.leg?'leg':b.arm?'arm':null,lossKey='noticedPlayer_'+o.id+'_'+loss;
  if(loss&&!state.flags[lossKey]){state.flags[lossKey]=true;const concern=loss==='leg'?({haerin:'잠깐… 다리가…! 여기까지 기어오신 거예요? 움직이지 마세요. 어디 잡을 곳이 필요하세요?',mijeong:'서하야, 다리가 왜…! 잠깐만, 내 손 잡아. 여기까지 어떻게 온 거야?',dohyun:'바닥을 짚지 마세요. 젖은 선이 있습니다. 다리가… 도움이 필요하십니까? 우선 마른 쪽으로 오세요.'})[o.id]:({haerin:'소매가 비었어요… 다치신 거예요? 남은 손까지 떨리는데 제가 봉투를 받아 드릴까요?',mijeong:'팔이… 언제 이렇게 된 거야. 혼자 버티지 마. 남은 손 잡아 줄게.',dohyun:'팔을 다치셨군요. 장비는 제가 맡겠습니다. 힘줘서 스위치를 누르지 마세요.'})[o.id];say(o.name,concern,[['내민 손을 잡는다',()=>{o.wait=5;say('서하','고마워요. 잠깐만… 손을 놓지 말아 주세요.',[["숨을 고르고 기록 이야기를 이어 간다",()=>talkResident(o)]]);}],['아직 움직일 수 있어요. 가져온 기록을 봐 주세요',()=>talkResident(o)]]);return;}
  const shock=noticeNpc(state,o);if(shock){state.running=false;state.facing=Math.atan2(o.y-state.y,o.x-state.x);say('서하',shock,[['대답을 기다린다',()=>talkResident(o)]]);scene.focus=o;return;}
- const beat=!afterExchange&&conversationBeat(state,o.id);if(beat){const line=i=>{const [speaker,text]=beat.lines[i];say(speaker,text,[["다음 대사",()=>{if(i+1<beat.lines.length)line(i+1);else{state.flags[beat.flag]=true;state.flags['talked_'+o.id]=true;addNote(beat.flag,beat.lines.map(([who,text])=>who+': '+text).join('\n'));talkResident(o,true);}}]]);};line(0);return;}
+ const beat=!afterExchange&&!canChallenge(state,o.id)&&conversationBeat(state,o.id);if(beat){const line=i=>{const [speaker,text]=beat.lines[i];say(speaker,text,[["다음 대사",()=>{if(i+1<beat.lines.length)line(i+1);else{state.flags[beat.flag]=true;state.flags['talked_'+o.id]=true;addNote(beat.flag,beat.lines.map(([who,text])=>who+': '+text).join('\n'));talkResident(o,true);}}]]);};line(0);return;}
  const dx=state.x-o.x,dy=state.y-o.y;o.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?2:1):(dy<0?3:0);
- const text=residentDialogue(state,o);state.flags['talked_'+o.id]=true;
- addNote('person_'+o.id+'_'+o.phase,o.name+' · '+text);
- const options=residentActions(state,o.id),comparison=comparisonView(state,o.id);
+ state.flags['talked_'+o.id]=true;
+ const text=residentDialogue(state,o);
+
+ const options=residentActions(state,o.id);
  const help=[];
  if(state.flags['npcInjured_'+o.id]){
   if(state.bag.some(isRecoveryItem))help.push(['매듭실을 감아 잃은 윤곽을 되찾아 준다',()=>{if(assistResident(state,o.id,'thread',isRecoveryItem)){o.injury=null;sound.effect('item');say('서하','실이 빈 자리로 감겼다. 사라졌던 윤곽이 조금씩 돌아온다.\n손 잡아요. 이번에는 두고 가지 않을게요.');}}]);
@@ -408,17 +412,29 @@ function talkResident(o,afterExchange=false){
  }
  const questions=residentQuestions(state,o.id).map(({label,line,index:i})=>[label,()=>{state.flags['question_'+o.id+'_'+i]=true;addNote('question_'+o.id+'_'+i,o.name+' · '+line);const [reply,answer]=FOLLOW_UP[o.id][i];const back=[['다른 이야기를 묻는다',()=>talkResident(o)],['대화를 마친다',closeDialog]];
  say('서하',label,[['말을 듣는다',()=>say(o.name,line,[[reply,()=>say('서하',reply,[['답변을 듣는다',()=>{if(o.id==='dohyun'&&i===1)state.flags.contactBriefed=true;say(o.name,answer,back);}]])],...back])]]);}]);
- say(o.name,afterExchange?(o.id==='mijeong'?'더 확인할 게 있으면 지금 물어봐.':'더 확인할 게 있으세요?'):text,[...help,...questions,...(options.power?[["원본 데크의 전원 복구를 부탁한다",()=>{if(!state.bag.includes('relayCopy')){say('도현','먼저 기록동 원본 색인에서 누락된 파일 번호를 찾아 주세요. 어떤 데크를 살려야 하는지 확인되면 제가 설비를 맡겠습니다.');return;}for(const key of ['relayLogic','relayPipes','relayCooling','relayIsolated','relayPower','relayTechnicianRestored'])state.flags[key]=true;state.bag=state.bag.filter(k=>k!=='relayWheel');sound.effect('flashlightOn');say('도현','냉각과 절체는 제가 맡겠습니다. 점검표에 원본 데크 회선 어댑터의 접점 부식이 남아 있어요. 전원을 올리는 것만으로는 재생이 안 됩니다. 정비 복도 동쪽 부품실에서 같은 모델의 밀봉 어댑터를 가져오세요. 열쇠를 아직 못 받으셨다면 정비 작업대 비품 봉투에 있습니다. 그걸 송출층 원본 데크에 연결한 뒤 두 신호를 맞추면 됩니다.');}]]:[]),...(options.check?[[CHECKS[o.id].label+(state.investigation?.rolls[o.id]?'':' · 판정'),()=>say('서하',({haerin:'취소 뒤에 다시 온 전화가 빠져 있어요. 해린 씨가 숨긴 건가요?',mijeong:'열쇠가 돌아갔는데 문은 안 열렸어요. 빗장이 따로 있었던 거죠?',dohyun:'냉각 확인 뒤에 기존 입력을 분리하고 비상 회선을 투입하는 거죠?'})[o.id],[['답변을 듣는다',()=>openCheck(o.id,o.name)]])]]:[]),...(comparison.sourceReady&&comparison.evidenceReady?[['말과 기록을 나란히 본다',()=>openReasoning(o.id)]]:[]),...(options.request?[['잘린 통화를 찾기 위해 수정 전 목록을 요청한다 · 설득',()=>say('서하','제가 가져온 녹음에는 잘린 구간이 있어요. 인계 목록에서 빠진 파일이 원본에는 남았는지 확인하고 싶어요. 수정 전 목록의 사본을 주세요.',[['사본 제공을 설득한다',()=>openCheck('request','해린')],['말을 거둔다',closeDialog]])]]:[]),['대화를 마친다',closeDialog]]);
+ const challengeLine=canChallenge(state,o.id)&&({
+  haerin:'그날 정리한 보고서예요. 어디가 이상하다는 거죠?',
+  mijeong:'정우가 적은 인수표 좀 봐. 내가 본 거랑 다른 데가 있어.',
+  dohyun:'제가 이튿날 다시 쓴 보고서입니다. 무슨 문제가 있습니까?'
+ })[o.id];
+ addNote('person_'+o.id+'_'+o.phase,o.name+' · '+(challengeLine||text));
+ say(o.name,challengeLine||(afterExchange?(o.id==='mijeong'?'더 확인할 게 있으면 지금 물어봐.':'더 확인할 게 있으세요?'):text),[...challengeActions(o.id,true),...help,...questions,...(options.power?[["원본 데크의 전원 복구를 부탁한다",()=>{if(!state.bag.includes('relayCopy')){say('도현','먼저 기록동 원본 색인에서 누락된 파일 번호를 찾아 주세요. 어떤 데크를 살려야 하는지 확인되면 제가 설비를 맡겠습니다.');return;}for(const key of ['relayLogic','relayPipes','relayCooling','relayIsolated','relayPower','relayTechnicianRestored'])state.flags[key]=true;state.bag=state.bag.filter(k=>k!=='relayWheel');sound.effect('flashlightOn');say('도현','냉각과 절체는 제가 맡겠습니다. 점검표에 원본 데크 회선 어댑터의 접점 부식이 남아 있어요. 전원을 올리는 것만으로는 재생이 안 됩니다. 정비 복도 동쪽 부품실에서 같은 모델의 밀봉 어댑터를 가져오세요. 열쇠를 아직 못 받으셨다면 정비 작업대 비품 봉투에 있습니다. 그걸 송출층 원본 데크에 연결한 뒤 두 신호를 맞추면 됩니다.');}]]:[]),...(options.check?[[CHECKS[o.id].label+(state.investigation?.rolls[o.id]?'':' · 판정'),()=>say('서하',({haerin:'취소 뒤에 다시 온 전화가 빠져 있어요. 해린 씨가 숨긴 건가요?',mijeong:'열쇠가 돌아갔는데 문은 안 열렸어요. 빗장이 따로 있었던 거죠?',dohyun:'냉각 확인 뒤에 기존 입력을 분리하고 비상 회선을 투입하는 거죠?'})[o.id],[['답변을 듣는다',()=>openCheck(o.id,o.name)]])]]:[]),...(options.request?[['잘린 통화를 찾기 위해 수정 전 목록을 요청한다 · 설득',()=>say('서하','제가 가져온 녹음에는 잘린 구간이 있어요. 인계 목록에서 빠진 파일이 원본에는 남았는지 확인하고 싶어요. 수정 전 목록의 사본을 주세요.',[['사본 제공을 설득한다',()=>openCheck('request','해린')],['말을 거둔다',closeDialog]])]]:[]),['대화를 마친다',closeDialog]]);
 }
 function openCheck(key,speaker='서하'){
  if(pickupBlocked(state)){say('서하','손을 비워야 꺼낼 수 있어. R로 손전등을 내려놓자.');return;}
  if(key==='request'&&!state.flags.relayCompared&&!state.flags.relayErasure&&!state.bag.includes('relayCopy')&&!state.bag.includes('auditMemo')){say('해린','어떤 기록이 빠졌다는 건지 먼저 확인해 주세요. 기록동의 접수와 취소 녹음, 잠금 회신에는 각각 원본 파일 번호가 있어요. 제 인계 목록과 번호가 다르면… 수정 전 사본을 내드릴지 이야기하죠.');return;}
- const c=checkPreview(state,key);if(!c)return;const recorded=state.investigation?.rolls[key];if(recorded?.success){checkRewards(state,key,recorded);say(speaker,recorded.success?c.success:c.failure);return;}closeDialog();eventActive=true;keys.clear();
+ const c=checkPreview(state,key);if(!c)return;
+ const respond=r=>{
+   const id=({request:'haerin',theft:'haerin',haerin:'haerin',mijeong:'mijeong'})[key];
+   const actions=r.success?challengeActions(id,key!=='theft'):[];
+   say(speaker,r.success?c.success:c.failure,actions.length?[...actions,['계속',closeDialog]]:undefined);
+ };
+ const recorded=state.investigation?.rolls[key];if(recorded?.success){checkRewards(state,key,recorded);respond(recorded);return;}closeDialog();eventActive=true;keys.clear();
  const panel=$('roll-panel');panel.hidden=false;
  const title=$('roll-title'),die=$('roll-face'),score=$('roll-score'),result=$('roll-result'),button=$('roll-button');
  title.textContent=c.label;die.textContent='◇';score.textContent=`1d6 + ${c.skill} ${c.stat} + 증거 ${c.bonus} + 장비 ${c.gear} / 난도 ${c.dc}`;
  result.textContent=c.equipment;button.disabled=false;button.textContent=recorded?'다시 시도한다 · 실패 시 정신력 −12':'주사위 굴리기';
- const finish=r=>{die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][r.die-1];score.textContent=`${r.die} + ${c.stat} + ${r.bonus} + ${r.gear??r.spent*2} = ${r.total} / 난도 ${c.dc}`;result.textContent=r.success?'성공':'실패';panel.dataset.result=r.success?'success':'failure';button.disabled=false;button.textContent='조사로 돌아가기';button.onclick=()=>{panel.hidden=true;eventActive=false;canvas.focus();say(speaker,r.success?c.success:c.failure);};button.focus();};
+ const finish=r=>{die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][r.die-1];score.textContent=`${r.die} + ${c.stat} + ${r.bonus} + ${r.gear??r.spent*2} = ${r.total} / 난도 ${c.dc}`;result.textContent=r.success?'성공':'실패';panel.dataset.result=r.success?'success':'failure';button.disabled=false;button.textContent='조사로 돌아가기';button.onclick=()=>{panel.hidden=true;eventActive=false;canvas.focus();respond(r);};button.focus();};
   panel.dataset.result='pending';button.onclick=()=>{panel.dataset.result='rolling';button.disabled=true;const r=resolveCheck(state,key);if(!r)return;if(!r.success)strain(state,12);sound.effect('dice');state.notes=state.notes.filter(n=>n.id!=='check_'+key);addNote('check_'+key,checkText(state,key,r));let f=0;
  const timer=setInterval(()=>{die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][f++%6];},65);
  setTimeout(()=>{clearInterval(timer);sound.effect(r.success?'checkSuccess':'checkFailure',.6);finish(r);},scene.reduced?0:900);};button.focus();
@@ -433,7 +449,30 @@ function startChapterTwo(){
  }]]);
 }
 const inventory=new Inventory({sound:name=>sound.effect(name),sanity,recover:useThread});
-const reasoning=new ReasoningPanel($('reasoning-panel'),{objective:relayObjective,sound:name=>sound.effect(name),wrong:()=>strain(state,10),close:()=>{eventActive=false;$('reasoning-panel').hidden=true;keys.clear();canvas.focus();}});
+const testimonyScene=new Testimony($('testimony'),name=>sound.effect(name));
+function challengeActions(id,live=false){
+ if(!id||!canChallenge(state,id))return [];
+ return [['진술 검토  ·  '+CASES[id].title,()=>challenge(id,live)]];
+}
+function challenge(id,live=false){
+ if(!canChallenge(state,id))return;
+ const book=!$('reasoning-panel').hidden;
+ if(book)$('reasoning-panel').hidden=true;
+ if(dialog)closeDialog();
+ keys.clear();eventActive=true;
+ $('dialog').hidden=false;
+ const resume=finished=>{
+  $('dialog').hidden=true;eventActive=false;keys.clear();
+  if(book){openReasoning(id);return;}
+  if(finished&&live){say(CASES[id].person,testimony[id].reply);return;}
+  if(finished){say('사건 수첩',CASES[id].conclusion);return;}
+  const person=live&&scene.npcs.find(n=>n.id===id);
+  if(person)talkResident(person,true);
+  else canvas.focus();
+ };
+ testimonyScene.open(state,id,{live,reduced:scene.reduced,back:()=>resume(false),done:()=>resume(true)});
+}
+const reasoning=new ReasoningPanel($('reasoning-panel'),{challenge,objective:relayObjective,sound:name=>sound.effect(name),wrong:()=>strain(state,10),close:()=>{eventActive=false;$('reasoning-panel').hidden=true;keys.clear();canvas.focus();}});
 function closeContact(){contactPanel.stop();$('puzzle-modal').hidden=true;delete $('puzzle-modal').dataset.panel;eventActive=false;keys.clear();canvas.focus();}
 const contactPanel=new ContactPanel($('puzzle-modal'),{sound:name=>sound.effect(name),close:closeContact,complete:r=>{if(r.success){scene.impact();scene.focus=MAPS.relayPlant.objects.find(o=>o.equipment==='tester');say('서하',r.line+'\n도현 씨가 말한 시험기야. 저 열린 트레이에서 챙기면 돼.');}else{strain(state,8);scene.impact();say('서하',r.blocked||r.line);}}});
 const contactOpen=contactPanel.open.bind(contactPanel);contactPanel.open=s=>{$('puzzle-modal').dataset.panel='contact';contactOpen(s);};
@@ -811,7 +850,7 @@ function interact() {
   }
   if(enemy.active&&enemy.mode==='chase'&&!o.hide&&!o.barrier){toast('지금은 조사할 수 없다. 먼저 따돌려야 한다.');return;}
   if(o.deductionStation){say('서하','빈 검토용 탁자야. 가져온 기록은 휴대폰에 찍어 뒀어.');return;}
-  if(o.pumpLog){pickup('pumpLog');addNote('pump-operation','월계아파트 B1 배수펌프 원격 운전 원장: 2023.11.04 / 23:40–23:50 정지. 소음 발생 시각에도 해당 펌프는 운전하지 않았다.');sound.effect('paper');say(o.name,'월계아파트 B1 배수펌프의 원격 기록이다. 2023년11월4일23:40–23:50 정지. 같은 시각을 펌프 운전 중이었다고 적은 보고서와 맞지 않는다. 원장을 챙겼다.');return;}
+  if(o.pumpLog){pickup('pumpLog');addNote('pump-operation','월계아파트 B1 배수펌프 원격 운전 원장: 2023.11.04 / 23:40–23:50 정지. 소음 발생 시각에도 해당 펌프는 운전하지 않았다.');sound.effect('paper');say(o.name,'월계아파트 지하 배수펌프 · 화재 당일 운전 기록\n[[23:40–23:50  정지]]\n\n도현이 복도에서 소리를 들은 시각과 대조해 볼 수 있다.',[...challengeActions('dohyun'),['원장을 챙긴다',closeDialog]]);return;}
   if(o.covertDrawer){say(o.name,state.bag.includes('auditMemo')?'숨김 전 탄소 사본은 이미 챙겼다.':'해린의 수정 전 수신 목록이 보이는 봉투. 개인 인계 서랍이다.',state.bag.includes('auditMemo')?undefined:[['몰래 봉투를 꺼낸다 · 손재주 판정',()=>openCheck('theft')],['해린에게 사본을 요청한다 · 설득 판정',()=>openCheck('request','해린')],['손을 뗀다',closeDialog]]);return;}
   if(o.lostbox){if(investigationState(state).gear.includes('watch')){say(o.name,'점검용 시계의 천 주머니와 인수표가 남았다.',o.memento&&!state.bag.includes(o.memento)?[['천 주머니의 보관 쪽지를 펼친다',()=>{collectMemento(state,o.memento);say('서하',mementoText(MEMENTOS[o.memento]));}],["돌아간다",closeDialog]]:undefined);return;}say(o.name,'분실물 인수표에 점검용 손목시계가 표시돼 있다. 작은 잠금쇠가 걸려 있다.',[['걸린 잠금쇠를 푼다 · 손재주 판정',()=>openCheck('lostbox')],['손을 뗀다',closeDialog]]);return;}
   if(o.contactClue){
@@ -1514,10 +1553,10 @@ function showEvent(kind, title, caption, after = () => {}, hold = 900) {
   eventActive = true; keys.clear(); state.running = false;
   const screen = $("event-cg");
   const [src, alt] = {
-    capture: ['assets/event-capture.png?v=9c1e78f1b9f9','어두운 복도에서 붙잡힌 서하'],
-    memory: ['assets/event-memory.png?v=9c1e78f1b9f9','풀려 나온 카세트테이프와 서하'],
-    caseReplay: ['assets/case-reconstruction.png?v=9c1e78f1b9f9','바깥 조작반에서 바라본 닫힌 격리문과 비상 내선'],
-    caseSeal: ['assets/shadow-threshold-ending.png?v=9c1e78f1b9f9','지하 문턱 너머로 잠시 비치는 비 갠 옛집과 열린 빗장의 흰 매듭'],
+    capture: ['assets/event-capture.png?v=ebbcdc20dfbf','어두운 복도에서 붙잡힌 서하'],
+    memory: ['assets/event-memory.png?v=ebbcdc20dfbf','풀려 나온 카세트테이프와 서하'],
+    caseReplay: ['assets/case-reconstruction.png?v=ebbcdc20dfbf','바깥 조작반에서 바라본 닫힌 격리문과 비상 내선'],
+    caseSeal: ['assets/shadow-threshold-ending.png?v=ebbcdc20dfbf','지하 문턱 너머로 잠시 비치는 비 갠 옛집과 열린 빗장의 흰 매듭'],
   }[kind];
   $("event-image").src = src;
   $("event-image").alt = alt;
@@ -2269,6 +2308,7 @@ window.addEventListener("keydown", (e) => {
   const k = gameplayKey(e);
   if(e.repeat&&["e","enter"," "].includes(k)){e.preventDefault();return;}
   if (eventActive) {
+    if(!$('testimony').hidden){testimonyScene.key(e,k);return;}
     if(lastRoom||collapseLive){
       e.preventDefault();
       if(k==='e'||k==='enter')roomKnock();else keys.add(k);
